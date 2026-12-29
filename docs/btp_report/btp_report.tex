@@ -1,0 +1,960 @@
+% B.Tech project report.
+% Build (from docs/btp_report):  pdflatex btp_report.tex   (run twice)
+\documentclass[12pt,a4paper]{report}
+
+% ---------------------------------------------------------------- EDIT ME
+\newcommand{\supervisor}{Prof.\ Tapan Kumar Gandhi}
+\newcommand{\reportmonth}{November 2026}
+% -------------------------------------------------------------------------
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\l@chapter}{\addvspace{1.0em \@plus\p@}}{\addvspace{0.45em \@plus\p@}}{}{}
+\makeatother
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+
+\onehalfspacing
+\setlength{\parskip}{3pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\arraystretch}{1.2}
+
+% chapter heading: "Chapter N" centred, title in capitals below
+\titleformat{\chapter}[display]{\centering\normalfont\huge}{\chaptertitlename\ \thechapter}{18pt}{\Large\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-10pt}{24pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\fancyfoot[C]{\small\textcopyright\ 2026, Indian Institute of Technology Delhi}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\textcopyright\ 2026, Indian Institute of Technology Delhi}\renewcommand{\headrulewidth}{0pt}}
+
+\newcommand{\keypoint}[1]{\par\smallskip\noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule}\small #1\end{minipage}}\par\smallskip}
+
+\begin{document}
+
+% ================================================================ TITLE
+\begin{titlepage}
+\singlespacing
+\begin{center}
+\vspace*{-0.6cm}
+{\LARGE\bfseries Understanding Neurocognitive Mechanisms\\[4pt] of Gaming Addiction:\\[4pt] Pathways to Responsible Play\par}
+\vspace{0.35cm}
+{\large\itshape Using AI players to find what makes games compulsive,\\ and to keep players within safe limits\par}
+\vspace{0.7cm}
+{\itshape Project report submitted by\par}
+\vspace{0.5cm}
+{\Large Prakeet Reddy\par}{\bfseries 2023EE10482\par}
+\vspace{0.25cm}
+{\Large Atiksh Agarwal\par}{\bfseries 2023EE10674\par}
+\vspace{0.55cm}
+{\itshape under the guidance of\par}
+\vspace{0.3cm}
+{\Large\bfseries \supervisor\par}
+{\large Indian Institute of Technology, Delhi\par}
+\vspace{0.55cm}
+{\itshape in partial fulfilment of the requirements\\ for the award of the degree of\par}
+\vspace{0.4cm}
+{\bfseries Bachelor of Technology\par}
+\vspace{0.1cm}{\itshape in\par}\vspace{0.1cm}
+{\bfseries Electrical Engineering\par}
+\vspace{0.55cm}
+\includegraphics[width=2.8cm]{iitd_logo.png}\par
+\vspace{0.55cm}
+{\large\bfseries Department of Electrical Engineering\par}
+{\bfseries INDIAN INSTITUTE OF TECHNOLOGY DELHI\par}
+{\bfseries \reportmonth\par}
+\end{center}
+\end{titlepage}
+\onehalfspacing
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% ================================================================ CERTIFICATE
+\chapter*{\centering CERTIFICATE}
+\thispagestyle{plain}
+This is to certify that the report titled ``Understanding Neurocognitive
+Mechanisms of Gaming Addiction: Pathways to Responsible Play'', submitted by
+\textbf{Prakeet Reddy} (2023EE10482) and \textbf{Atiksh Agarwal} (2023EE10674) to
+the Indian Institute of Technology Delhi, in partial fulfilment of the
+requirements for the award of the degree of Bachelor of Technology, is a bona
+fide record of the project work carried out by them under my supervision. The
+contents of this report, in full or in part, have not been submitted to any
+other Institute or University for the award of any degree or diploma.
+
+\vspace{2.2cm}
+\noindent\supervisor\\
+Department of Electrical Engineering\\
+Indian Institute of Technology Delhi\\
+New Delhi -- 110016
+
+\vspace{1cm}
+\noindent Place: New Delhi\\
+Date: 26 November 2026
+
+% ================================================================ ACKNOWLEDGEMENTS
+\chapter*{\centering ACKNOWLEDGEMENTS}
+\thispagestyle{plain}
+We are grateful to our supervisor, \supervisor, for guiding this project,
+for the questions that kept pushing us to check whether our measurements meant
+anything, and for the freedom to follow the results where they led.
+
+We thank the Department of Electrical Engineering, IIT Delhi, for the facilities
+and the academic environment that made this work possible. We also thank the
+authors who made their tools and data openly available: the
+\texttt{gym-super-mario-bros} and Hill Climb Racing environments, and R.\,C.\
+Pinto, whose Super Mario Bros gameplay dataset gave us our first real human
+player to compare against.
+
+Finally, we thank our friends and families for their support and patience
+throughout the project.
+
+\vspace{1cm}
+\noindent\hfill Prakeet Reddy\quad Atiksh Agarwal
+
+% ================================================================ ABSTRACT
+\chapter*{\centering ABSTRACT}
+\thispagestyle{plain}
+Gaming addiction is driven by the brain's reward-learning system: playing a
+video game releases dopamine, and features such as unpredictable rewards, near
+misses and instant restarts act on that system, on impulse control and on habit.
+This project asks how these mechanisms are triggered by game design, and what
+pathways can lead players back to responsible play. Testing harmful features on
+real people, and especially on minors, is slow and ethically limited.
+
+We study the mechanisms computationally. Our \emph{AI players} learn by
+reinforcement learning, which uses the same reward-prediction-error rule the
+brain's dopamine system is thought to use, so they can be put through thousands
+of game variations safely, and the behavioural signs of each mechanism can be
+measured in the game's own data. We worked on three games. On \textbf{Flappy Bird} we
+replicated a published study and found that its training setting is unstable
+and that its similarity scores cannot tell players apart, then built a
+corrected way to measure engagement. On \textbf{Hill Climb Racing} we showed
+that driving styles can be told apart at 97.2\% accuracy when the right features
+are used. On \textbf{Super Mario Bros} we read the game's memory directly and
+showed that a health buffer (the power-up) makes a player take more risk: Mario
+moves 5.2 pixels closer to enemies and nearly triples his near misses. A
+comparison with a recorded human player showed that our agents are far less
+skilled than a real expert, and that they play in a different way.
+
+As a pathway to responsible play, we then built a system that keeps each
+protected player (for example a minor) within a playtime limit set by a
+regulator, without the abrupt cut-offs of a plain timer. It watches six
+behavioural \emph{markers of harm}, the signatures of impulsivity, chasing and
+growing habit, forecasts each player's session, and gently adjusts the game
+(a short cooldown, fewer random rewards, a break prompt) only for players
+heading past the limit. In simulation it kept every player within the
+limit and needed 38--58\% fewer hard stops than a timer, while changing far less
+of the game than one fixed set of rules for everyone. Its marker engine works
+on any game that logs attempts, and learns each new game's details from
+unlabelled players. Run end to end on synthetic players, the pipeline built a
+faithful behaviour-cloned twin of each player from their telemetry alone, cut
+the error in predicting their long-session risk by about a third, and chose
+personal restrictions that kept more players within target than one mild rule
+for everyone (61\% against 39\%) at the same enjoyment. We did not measure brain activity, and all decision-making
+in the simulation is modelled, so these results test the method, not real
+people; we say clearly what real data is still needed.
+
+% ================================================================ CONTENTS
+\begingroup\singlespacing\small\tableofcontents\endgroup
+\listoftables
+\begingroup\let\clearpage\relax\vspace{1cm}\listoffigures\endgroup
+
+\chapter*{\centering ABBREVIATIONS}
+\thispagestyle{plain}
+\begin{tabular}{@{}ll@{}}
+A2C   & Advantage Actor--Critic (a reinforcement learning method) \\
+AI    & Artificial Intelligence \\
+AUC   & Area Under the ROC Curve (how well a score ranks people) \\
+BC    & Behavioural Cloning (learning by copying recorded play) \\
+GAIL  & Generative Adversarial Imitation Learning \\
+HCR   & Hill Climb Racing \\
+IITD  & Indian Institute of Technology, Delhi \\
+NES   & Nintendo Entertainment System \\
+PPO   & Proximal Policy Optimisation (a reinforcement learning method) \\
+RAM   & Random Access Memory (the game's working memory) \\
+RL    & Reinforcement Learning \\
+WHO   & World Health Organization \\
+\end{tabular}
+
+% ================================================================ CHAPTER 1
+\cleardoublepage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\chapter{Introduction}
+
+Video games are among the most popular forms of entertainment in the world, and
+most people who play them enjoy them without any harm. But games are also
+carefully designed to hold attention. Some design features are borrowed
+directly from gambling: rewards that arrive unpredictably, ``near misses'' that
+feel like almost winning, and instant restarts that make it easy to try ``one
+more time''. For a small share of players this can turn into play that is hard
+to control. The World Health Organization now lists \emph{gaming disorder} in its
+classification of diseases (ICD-11) \cite{who_icd11}, and a review of 53 studies
+estimates that about 3\% of gamers meet its criteria \cite{stevens2021}.
+
+\textbf{The problem statement} of this project is \emph{Understanding
+Neurocognitive Mechanisms of Gaming Addiction: Pathways to Responsible Play}.
+It asks two things. First, \emph{how} does gaming addiction work in the mind
+and brain? The short answer from neuroscience is that games act on the same
+reward-learning system as gambling and drugs: playing a video game releases
+dopamine in the striatum, a core part of the brain's reward circuit
+\cite{koepp1998}. Dopamine neurons signal a \emph{reward prediction error}, the
+difference between the reward expected and the reward received
+\cite{schultz1997}, and features such as unpredictable rewards and near misses
+keep that signal firing. With repetition, control can shift from deliberate
+choice to habit, and weaker impulse control makes it harder to stop
+\cite{everitt2005,brand2016}. Second, what \emph{pathways} lead to responsible
+play? Governments have started to respond: China limits how long minors may
+play online games, and gambling regulators such as the UK Gambling Commission
+require companies to watch for signs of harm in how customers behave
+\cite{ukgc2023}. But it is still hard to say \emph{which} design features push
+these mechanisms most, and how a limit can be enforced without simply cutting
+players off mid-game, which feels unfair and pushes people to find ways around
+it.
+
+Testing design features on real people is slow and expensive, and it is
+ethically difficult to expose people, especially minors, to a feature that may
+harm them. Our approach is to study the mechanisms \emph{computationally}, with
+\textbf{AI players}. An AI player (an \emph{agent}) learns to play a game by
+reinforcement learning, which is driven by the same reward-prediction-error
+rule that dopamine is thought to carry. Once trained, it can play thousands of
+versions of the game, each with one design setting changed, and we can measure
+how its behaviour changes. We call this using agents as \emph{behavioural
+probes}: they model the reward-learning mechanism, not the whole human mind,
+and they feel no craving. We then measure the behavioural signs of each
+mechanism (impulsive restarts, chasing near misses, growing habit) in the
+game's own data, and use them to build a pathway to responsible play.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=5mm and 7mm, every node/.style={font=\small},
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=11mm, text width=27mm, fill=gray!6},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (g) {Game with\\ adjustable design\\ settings};
+\node[box, right=of g] (a) {AI agents\\ play many\\ versions};
+\node[box, right=of a] (m) {Measure\\ behaviour\\ (markers)};
+\node[box, above right=0mm and 7mm of m, text width=33mm] (o1) {Which features make\\ play compulsive?\\ (Chapters 3--4)};
+\node[box, below right=0mm and 7mm of m, text width=33mm] (o2) {Pathway to responsible\\ play: a safe limit\\ (Chapter 5)};
+\draw[arr] (g) -- (a); \draw[arr] (a) -- (m);
+\draw[arr] (m.east) -- (o1.west); \draw[arr] (m.east) -- (o2.west);
+\end{tikzpicture}
+\caption{The idea of the project in one picture.}
+\label{fig:overview}
+\end{figure}
+
+We worked on three games in turn. \textbf{Flappy Bird} started as a replication
+of a published paper \cite{gharbi2024}. \textbf{Hill Climb Racing} was a
+control game with a richer set of actions. \textbf{Super Mario Bros}, a
+real commercial game, became the main test-bed. The second half of the project
+used everything learned to build a system that keeps players within a
+regulator's playtime limit.
+
+\section{Research Objectives}
+\begin{enumerate}
+  \item Link the neurocognitive mechanisms of gaming addiction (reward learning,
+    responses to near misses, impulsivity, habit) to quantities that can be
+    measured in a game's own data.
+  \item Replicate the published Flappy Bird study, and check whether its way of
+    measuring ``human-like'' agents actually works.
+  \item Build reliable measurements of engaging and compulsive play, and use
+    agents to rank which design settings push those measurements most.
+  \item Test whether the results carry over to games with richer controls (Hill
+    Climb Racing) and to a real commercial game (Super Mario Bros).
+  \item As a pathway to responsible play, design and test a system that keeps
+    protected players within a regulator's limit with as little disruption to
+    the game as possible.
+  \item Make the harm-detection part work for any game, not just one.
+\IfFileExists{twin_section.tex}{  \item Show, end to end, that a player's own telemetry is enough to build a
+    \emph{twin} of that player, find what drives their long sessions, and choose
+    a reasonable restriction for them.}{}
+\end{enumerate}
+
+\section{Organisation of the Report}
+Chapter~\ref{ch:background} explains the background in simple terms: how agents
+learn, the neurocognitive mechanisms of gaming addiction and where each appears
+in our work, and how regulators measure harm.
+Chapter~\ref{ch:flappy} covers Flappy Bird and Hill Climb Racing.
+Chapter~\ref{ch:mario} covers Super Mario Bros, including a comparison with a
+real human player. Chapter~\ref{ch:safe} presents the safe-limit system and its
+results. Chapter~\ref{ch:conclusion} discusses what the results mean, their
+limits, and what should be done next.
+
+% ================================================================ CHAPTER 2
+\chapter{Background and Literature Review}\label{ch:background}
+
+\section{How an AI Agent Learns to Play}
+In \textbf{reinforcement learning (RL)}, an agent sees the state of the game,
+chooses an action (for example, jump), and receives a reward (for example, a
+point for passing a pipe). Over many attempts it learns which actions lead to
+more reward. We used two standard RL methods: \textbf{PPO} \cite{schulman2017},
+which updates the agent in small, safe steps, and \textbf{A2C} \cite{mnih2016}, a
+simpler relative of PPO. An agent can also learn by copying recordings of a
+player. \textbf{Behavioural cloning (BC)} simply learns to repeat what the
+player did in each situation, and \textbf{GAIL} \cite{ho2016} learns a reward
+that makes the agent's play hard to tell apart from the recordings.
+
+\section{The Study We Replicated}
+Gharbi, Elaachak and Fennan \cite{gharbi2024} trained PPO, A2C, BC and GAIL agents
+to copy human Flappy Bird players with three play styles, and measured how
+similar the agents' actions and positions were to the humans' using ten
+similarity scores such as cosine similarity. They reported scores between 65 and
+98 and read these as evidence that the agents imitate the players.
+
+\section{The Neurocognitive Picture of Gaming Addiction}
+Brain-imaging studies of people with internet and gaming addiction point to
+changes in the brain's reward circuits and weaker cognitive control, with clear
+similarities to substance addictions \cite{kuss2012}. Four mechanisms matter
+most for this project:
+\begin{itemize}
+  \item \textbf{Reward learning.} Dopamine neurons signal a \emph{reward
+    prediction error}: they fire more when a reward is better than expected
+    \cite{schultz1997}, and playing a video game releases dopamine in the
+    striatum \cite{koepp1998}. Reinforcement learning, which our agents use, is
+    built on the same error signal, which is why agents are a reasonable
+    computational model of this part of the mechanism.
+  \item \textbf{Unpredictable rewards and near misses.} A reward that comes after
+    an unpredictable number of tries (a ``variable-ratio'' schedule) produces
+    very persistent behaviour \cite{ferster1957}; loot boxes and slot machines
+    work this way. Near misses, which are losses, activate the brain's
+    win-related circuits and increase the urge to play again \cite{clark2009}.
+  \item \textbf{Impulsivity.} The I-PACE model of internet-use disorders places
+    weaker inhibitory control, the ability to stop an urge, at the centre of how
+    problem use develops \cite{brand2016}. Restarting instantly after a failure
+    is its simplest visible sign in a game.
+  \item \textbf{Habit and compulsion.} With repetition, control of a rewarded
+    behaviour shifts from deliberate, goal-directed choice to habit, and then to
+    compulsion \cite{everitt2005}. In play data this shows up as sessions
+    growing over days and quick returns.
+\end{itemize}
+Player experience can also be read from play: Pedersen, Togelius and
+Yannakakis \cite{pedersen2010} linked Mario level design and play to how
+players felt, and predicted reported frustration with 88.66\% accuracy.
+Table~\ref{tab:mechanisms} shows where each mechanism appears in this project.
+
+\begin{table}[h]
+\centering\small
+\caption{Each mechanism, how we model or measure it, and the matching pathway to responsible play.}
+\label{tab:mechanisms}
+\begin{tabular}{@{}p{3.0cm}p{5.6cm}p{4.9cm}@{}}
+\toprule
+Mechanism & In this project & Pathway to responsible play \\
+\midrule
+Reward learning & RL agents learn by reward prediction error; design sweeps show which features their learning amplifies & review reward schedules at design time \\
+Unpredictable rewards & bonus jackpot rate; the ``jackpot chaser'' persona & fewer random bonus rewards \\
+Near misses & near-miss frames; dying close to a personal best; the \emph{chasing} marker & a short cooldown, so the urge can fade \\
+Impulsivity & restart speed; the \emph{impulsive restart} marker & a cooldown before the next attempt \\
+Habit and compulsion & \emph{escalation}, \emph{rapid return} and \emph{late-night} markers & playtime limits with a soft landing \\
+Risk under a safety net & the power-up buffer experiment (Chapter~\ref{ch:mario}) & design insight: buffers raise risk-taking \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{How Harm Is Measured in Practice}
+Gambling regulators already watch behaviour for warning signs. The UK Gambling
+Commission requires operators to monitor at least seven kinds of indicators,
+including time spent and ``chasing losses'' \cite{ukgc2023}, and a new European
+standard, EN~18144, lists nine behavioural markers of harm without fixing any
+thresholds \cite{en18144}. Two findings warn against relying on playtime alone.
+A study of 38,935 players across seven games found that time spent playing has
+very little effect on wellbeing \cite{vuorre2022}, and an analysis of about seven
+billion hours of play found no evidence that China's playtime limits reduced
+heavy play \cite{zendle2023}. For video games, automatic detection of harmful
+play from game data is still at an early stage, and there is no ready-made,
+validated rule set to borrow. The guiding idea for responsible play comes from
+gambling research: the Reno model asks operators to give players accurate
+information and tools for informed choice, such as limits and reminders, with
+governments setting the rules \cite{blaszczynski2004}.
+
+\section{How Games Already Use Player Data}
+Building a model of each player from game data and changing the game for them
+is not a new idea; it is already how parts of the industry keep players
+playing. Researchers at Electronic Arts described matchmaking that pairs
+players so as to lower each one's chance of quitting, rather than simply by
+skill \cite{chen2017eomm}, and a way of adjusting each player's difficulty to
+maximise how long they stay engaged \cite{xue2017dda}. Activision was granted a
+patent on matchmaking designed to encourage in-game purchases, although the
+company says it was never used \cite{activision2017}. The developer of Subway
+Surfers sends per-player gameplay data, such as coins collected and run time,
+into Google Play's game data service, where it powers a competition feature
+reported to have raised time spent in the game by 45\% for players who joined
+\cite{sybo2025}. Our pipeline uses the same ingredients, a per-player model
+built from telemetry and a game that adapts to it, with the goal reversed:
+keeping each player within a safe limit.
+
+\section{Gaps This Project Addresses}
+Three gaps motivated the work: (1) the published imitation study had no way of
+knowing whether its similarity scores were meaningful; (2) there was no
+controlled way to rank design features by how much they push compulsive
+behaviour; and (3) there was no method for enforcing a playtime limit gently,
+player by player, and no harm-detection engine that works across games.
+
+% ================================================================ CHAPTER 3
+\chapter{AI Players as Measuring Tools: Flappy Bird and Hill Climb Racing}\label{ch:flappy}
+
+\begin{figure}[h]
+\centering
+\includegraphics[height=3.3cm]{../img/1.jpg}\hfill
+\includegraphics[height=3.3cm]{../img/3.jpg}\hfill
+\includegraphics[height=3.3cm]{../img/6.jpg}
+\caption{The three games: Flappy Bird, Hill Climb Racing and Super Mario Bros.}
+\label{fig:games}
+\end{figure}
+
+\section{Setup}
+We rebuilt Flappy Bird in Python with the same interface as the paper: the agent
+sees eight numbers describing the bird and the next pipe, and chooses whether to
+flap. The paper's settings for PPO, A2C, BC and GAIL were copied exactly.
+Recorded demonstrations came from a scripted player with a controllable
+mistake rate, giving a strong player (about 22 pipes per game) and a weak one
+(about 3).
+
+\section{Replication Findings}
+
+\paragraph{1. One training setting makes learning collapse.} The paper uses a PPO
+``clip range'' of 0.7, much larger than the usual 0.1 to 0.3. With 0.7 the agent
+learns, then repeatedly forgets what it learned (Table~\ref{tab:clip}). The
+paper chose settings by the \emph{best single score}, and by that measure the
+unstable setting actually looks best, so the problem stays hidden.
+
+\begin{table}[h]
+\centering\small
+\caption{PPO clip range: two training runs each, 400,000 steps.}
+\label{tab:clip}
+\begin{tabular}{@{}lrrc@{}}
+\toprule
+Setting & Final average score & Best single episode & Times learning collapsed \\
+\midrule
+clip 0.2, run 1 & 30.18 & 167.05 & 0 \\
+clip 0.2, run 2 & 59.20 & 285.06 & 0 \\
+clip 0.7, run 1 & 1.42 & \textbf{289.13} & 3 \\
+clip 0.7, run 2 & 0.02 & 161.50 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{2. The similarity scores cannot tell players apart.} A score only
+means something if we know what an \emph{unrelated} player scores. We measured
+this ``null band'' (Table~\ref{tab:null}). A bird tapping at random already
+scores about 72, and the same player compared with themselves scores about 80.
+The whole useful range is about eight points, so the paper's scores in the
+high seventies are not evidence of imitation. Even an agent whose \emph{only}
+goal was copying one player could not be told apart from one that copied
+another.
+
+\begin{table}[h]
+\centering\small
+\caption{Cosine similarity of positions against each play style (low, mid, high lane).}
+\label{tab:null}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Compared against & low & mid & high \\
+\midrule
+the same player, another game (best possible) & 81.52 & 80.29 & 79.92 \\
+the weak player & 76.24 & 76.99 & 77.25 \\
+random tapping (floor) & 71.52 & 72.23 & 72.43 \\
+never tapping & 68.71 & 68.45 & 67.59 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{3. The copy plays better than the original.} Pure behavioural cloning
+produced agents that averaged 26 to 36 pipes, against 22 for the player they
+copied. Copying keeps the strategy but drops the player's mistakes, so
+``imitates the player'' and ``plays like the player'' are not the same thing.
+
+\paragraph{4. Copying is what makes learning work.} With the same training budget
+(500,000 steps), the agents that started from demonstrations scored far higher:
+BC + PPO 156.4 and GAIL 112.2 pipes, against 7.9 for PPO alone and 0.0 for A2C.
+
+\keypoint{\textbf{Lesson.} A number that looks impressive can mean nothing. Every
+measure in this project was first checked against a floor (a random player) and
+a ceiling (the same player twice) before being trusted.}
+
+\section{Finding Which Design Features Matter}
+We then made nine design settings adjustable (gap size, speed, how quickly the
+game gets harder, randomness of rewards and others) and measured an agent's
+behaviour on each version, combining eight behavioural statistics into one
+engagement index. Two lessons came out:
+\begin{itemize}
+  \item \textbf{The player must adapt.} A fixed scripted player ranked game speed
+    as the strongest setting. When the agent was retrained on each version, gap
+    size came first and speed fell to fifth: a player who adapts turns a wider gap
+    into much longer runs (276 pipes at a 130-pixel gap, against 75.7 at the
+    normal 100 pixels).
+  \item \textbf{Broken measurements hide easily.} The near-miss measurement, which
+    had the largest weight in the index, read 0.001 on every one of 44 game
+    versions because it was checked at the wrong moment. After fixing it, gap
+    size and the size of unpredictable rewards stayed the top two settings, but
+    the ranking of the others changed.
+\end{itemize}
+We also tested six proposed measures of how likely a player is to keep playing.
+Five passed our checks; one only measured how spread out the scores were
+($r = +0.97$ against score spread), which is a recurring trap: a rule built on
+``this game went worse than I expected'' ends up measuring score variance.
+
+\section{Hill Climb Racing: Is It the Game or the Measure?}
+Flappy Bird has essentially one safe path through each gap, so perhaps no
+measure could separate play styles there. Hill Climb Racing gives the driver
+throttle, braking and control of the car's pitch in the air, so there is more
+than one good way to drive. Three results:
+\begin{itemize}
+  \item Driving is a real skill here: pressing the throttle all the time flips the
+    car within 16 metres, while a controller that manages the car's pitch reaches
+    502 metres.
+  \item Three driving styles (cautious, balanced, reckless) can be told apart with
+    \textbf{97.2\%} accuracy using features designed for driving, while the generic
+    trajectory measures from Flappy Bird barely separate them. So the Flappy Bird
+    failure was mostly the \emph{measure}, not the game.
+  \item Of six physics settings, suspension stiffness and terrain difficulty had
+    by far the largest effect. While checking settings, we found two that were
+    connected to nothing at all in the game code, a reminder to test that a
+    setting actually changes the game before reading its effect.
+\end{itemize}
+
+\section{Summary}
+Agents are useful measuring tools only if the measurements are checked. The
+replication showed that the original study's similarity scores could not
+support its claims, and the design-feature probe showed that agents must adapt
+to each version of the game for the ranking to mean anything.
+
+% ================================================================ CHAPTER 4
+\chapter{Super Mario Bros}\label{ch:mario}
+
+\section{Reading the Game's Memory}
+Super Mario Bros (1985) is a real commercial game, played through an emulator.
+The emulator returns only screen images, but every number we need is in the
+game's working memory (RAM): Mario's position, the position of each enemy,
+his power-up state and the shape of the ground. Reading these directly gave us
+measurements that no game interface provides, in particular the distance from
+Mario to the nearest enemy on every frame. A \textbf{near miss} is a frame in
+which an enemy is within 24 pixels (about one sprite width).
+
+\section{Does a Health Buffer Make a Player Bolder?}
+When Mario has a power-up (``super'' Mario), one hit only makes him small
+instead of killing him. We tested the idea that this safety net makes a player
+take more risk. One trained agent was run with the power-up state held fixed in
+memory, and compared at the same positions in the level (Table~\ref{tab:buffer}).
+
+\begin{table}[h]
+\centering\small
+\caption{The same agent with and without the power-up buffer (World 1-1).}
+\label{tab:buffer}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Condition & Mean distance & Life length & Deaths & Near-miss \\
+ & (pixels) & (frames) & (\% of lives) & (\% of frames) \\
+\midrule
+small (no buffer) & 824 & 128 & 100\% & 4.0\% \\
+super (one free hit) & 1724 & 314 & 85\% & 11.7\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the same point in the level, super Mario moves \textbf{5.2 pixels closer} to
+the nearest enemy and spends nearly three times as many frames in a near miss.
+The difference is far larger than chance would produce ($t = -4.95$). But he
+does not move faster; his speed actually drops slightly. So the buffer buys
+\emph{closeness to danger}, not speed. Fire Mario was left out because he shoots
+enemies rather than dodging them, which the distance measure cannot tell apart.
+The same result appeared earlier with a shield we added to Flappy Bird, and
+getting it from a commercial game's own mechanic makes it stronger evidence.
+
+\section{More Results on Mario}
+\begin{itemize}
+  \item \textbf{A published emotion model.} Pedersen et al.'s frustration model
+    \cite{pedersen2010} ranked six levels in a sensible order (World 1-1 least
+    frustrating, 6-1 most). Its claim that level design alone predicts
+    frustration did not reproduce, but our measurements of level design were too
+    weak to decide it either way.
+  \item \textbf{Difficulty walls.} On every level we tested, between 67\% and
+    100\% of all deaths happened in just two short stretches (128 pixels each).
+    A level's overall death rate hides this: World 1-1 and 5-1 have similar death
+    rates but completely different shapes.
+  \item \textbf{Curiosity alone.} An agent rewarded only for seeing new things
+    (no score) \cite{pathak2017} travelled 45\% as far as a normal agent, but survived 5.5 times
+    longer: it persists rather than progresses.
+  \item \textbf{Four agent designs.} We built agents with different
+    ``personalities'' (by changing what they are rewarded for), an adversarial
+    \emph{director} that chooses conditions to make the game hard, a
+    \emph{playstyle analyst} that describes behaviour from data, and agents built
+    from reusable skills (gap jump, enemy stomp, advance). The director, never
+    told about the buffer experiment, chose to remove the power-up rather than
+    pick a harder level: every condition without the buffer ranked harder than
+    every condition with it. Two of five personalities separated clearly; the
+    others collapsed into one because the agent never learned to stomp enemies.
+    A reward can redirect a skill the agent has, but cannot create one it lacks.
+\end{itemize}
+
+\section{Comparing Our Agents with a Real Human Player}\label{sec:pinto}
+\input{pinto_section.tex}
+
+\section{Summary}
+Reading the game's memory made Super Mario a precise test-bed. The main result
+is that a health buffer makes a player approach danger more closely, a finding
+that two independent methods agree on. The comparison with a real player shows
+that our agents are much weaker than a skilled human, which limits how far
+agent-based design results can be trusted for expert play.
+
+% ================================================================ CHAPTER 5
+\chapter{Pathways to Responsible Play: Keeping Players Within a Safe Limit}\label{ch:safe}
+
+\section{The Idea}
+This chapter turns the mechanisms of Chapter~\ref{ch:background} into a
+pathway to responsible play. Each lever it uses targets one mechanism: a
+cooldown before restarting gives an impulsive urge time to fade, fewer random
+bonus rewards weaken the variable-ratio pull, a break prompt is a reminder of
+the kind responsible-gambling frameworks recommend \cite{blaszczynski2004}, and
+a soft playtime limit interrupts the growth of habit.
+
+A regulator decides \emph{what} the safe limit is; our system decides \emph{how}
+to keep each player under it. A simple timer can enforce a limit perfectly, so
+the system has to do better than a timer in three ways: reach the limit
+\textbf{without abrupt cut-offs}, notice warning signs a clock cannot see, and
+change the game \textbf{only for players who need it}.
+
+The limit is playtime: at most 30 minutes per session and 60 minutes per day in
+our tests (the numbers belong to the regulator and can be changed). The players
+protected are minors and players flagged as at risk; the same system could be
+offered to all players as an option. When a player approaches the limit, the
+system follows an escalation ladder (Figure~\ref{fig:ladder}). One simple rule
+prevents overruns: \emph{never start a life that cannot finish before the limit}.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},
+  rung/.style={draw, rounded corners=2pt, minimum height=9mm, text width=34mm, align=center},
+  act/.style={text width=78mm, align=left}]
+\node[rung, fill=green!8] (s1) {Safe zone};
+\node[act, right=5mm of s1] {Forecast says the player will stop in time: the game is left exactly as designed.};
+\node[rung, fill=yellow!12, below=3mm of s1] (s2) {Approaching};
+\node[act, right=5mm of s2] {Gentle changes, only the ones that work for \emph{this} player: a short pause before restarting, fewer bonus rewards.};
+\node[rung, fill=orange!12, below=3mm of s2] (s3) {Near the limit};
+\node[act, right=5mm of s3] {A take-a-break message and ``finish this level''.};
+\node[rung, fill=red!10, below=3mm of s3] (s4) {At the limit};
+\node[act, right=5mm of s4] {Stop at the next natural break, never in the middle of a life.};
+\end{tikzpicture}
+\caption{The escalation ladder used by the safe-limit system.}
+\label{fig:ladder}
+\end{figure}
+
+\section{Markers of Harm}
+Six markers are computed from a simple log of each attempt: when it started,
+when it ended, whether it ended in failure, and the score. The same log is what
+many games already send to analytics services, so no knowledge of the
+particular game is needed (Table~\ref{tab:markers}).
+
+\begin{table}[h]
+\centering\small
+\caption{The six markers of harm and what they are computed from.}
+\label{tab:markers}
+\begin{tabular}{@{}p{4.2cm}p{9.6cm}@{}}
+\toprule
+Marker & Computed from \\
+\midrule
+Impulsive restarts & starting again very soon after a failure \\
+Chasing & an impulsive restart right after dying close to a personal best \\
+Persistence without progress & attempts made since the last personal best \\
+Escalation & daily playtime growing over the days \\
+Rapid return & short gaps between sessions \\
+Late-night play & the time of day of each attempt \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Synthetic Players}
+No dataset records what we most need: whether a player chose to play again, and
+how fast. So we built synthetic players with two halves. Their
+\textbf{gameplay is real}: every life is a run that one of our trained agents
+played in the actual game. Their \textbf{decisions are modelled}: whether to
+take another life, how quickly, and when to come back, driven by progress,
+personal bests, near misses, bonus rewards, fatigue and habit. Players come in
+three hidden kinds: casual, enthusiast (heavy but healthy) and at-risk. The
+model also includes three reactions flagged in our risk analysis: a short burst
+of extra play when rewards are suddenly cut, prompts losing their effect when
+shown too often, and coming back sooner after a hard stop.
+
+To share the data, we also generated a labelled dataset of six player
+\emph{personas}, in the spirit of persona agents in game research
+\cite{holmgard2014} (Table~\ref{tab:personas}): 180 players over 28 simulated days,
+237,770 lives in 4,111 sessions. From the observable data alone, a simple
+classifier recovers each player's persona 83\% of the time (chance is 17\%).
+
+\begin{table}[h]
+\centering\small
+\caption{The six personas (averages per player).}
+\label{tab:personas}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Persona & Kind & Minutes per day & Lives per session & Late-night play \\
+\midrule
+Speedrunner & healthy, heavy & 17.8 & 62 & 2\% \\
+Completionist & healthy, heavy & 27.8 & 41 & 3\% \\
+Cautious casual & light & 14.6 & 35 & 3\% \\
+Frustrated novice & light & 9.5 & 32 & 1\% \\
+Near-miss chaser & at risk & 28.4 & 90 & 20\% \\
+Jackpot chaser & at risk & 36.6 & 59 & 21\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Learning Parts}
+\begin{itemize}
+  \item \textbf{Session forecaster.} After every life, it estimates the chance
+    that this player will want to keep playing past the limit, under each
+    possible game setting. It starts from what is typical for all players and
+    learns each player's own habits as their data grows.
+  \item \textbf{Controller.} It picks the cheapest combination of changes that
+    keeps that chance below a risk level $\delta$ (10\% by default). The value of
+    $\delta$ is a policy choice.
+  \item \textbf{At-risk detector.} It scores a week of a player's markers and
+    flags candidates for review. A flag is \emph{sticky}: it is only removed after
+    three quiet weeks.
+\end{itemize}
+
+\section{Results}
+We tested every policy on 200 protected players over 28 simulated days.
+Table~\ref{tab:control} shows the main results.
+
+\begin{table}[h]
+\centering\small
+\caption{Policies compared (200 players, 28 days; limits 30 min per session, 60 min per day).}
+\label{tab:control}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Policy & Days & Hard stops & Lives & Enjoyment & Impulsive \\
+ & within & per 100 & changed & per day & restarts \\
+ & limit & sessions & & & \\
+\midrule
+No limit (stock game) & 88.7\% & 0 & 0\% & 30.7 & 0.67 \\
+Hard timer & 100\% & 10.9 & 0\% & 28.4 & 0.65 \\
+Stop at a natural break & 100\% & 11.1 & 0\% & 27.7 & 0.66 \\
+Same rules for everyone & 100\% & 7.1 & 100\% & 22.0 & 0.51 \\
+\textbf{Our system} & \textbf{100\%} & \textbf{5.2} & \textbf{40\%} & \textbf{24.6} & \textbf{0.57} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Without any limit, players broke it on 11.3\% of days. All four limiting
+policies kept every player within it. The difference is \emph{how}:
+\begin{itemize}
+  \item The \textbf{timer} cut players off in the middle of a life in 10.9 of every
+    100 sessions.
+  \item \textbf{One set of rules for everyone} reduced hard stops but changed every
+    single life and lowered enjoyment the most.
+  \item \textbf{Our system} needed less than half the timer's hard stops (5.2), and
+    changed only 40\% of lives, each time because the forecast said that player
+    was heading past the limit. For
+    at-risk players, hard stops fell from 32.8 to 11.0 per 100 sessions, and their
+    habit grew less over the four weeks.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.74\linewidth]{fig_tradeoff.png}
+\caption{Hard stops against how much of the game was changed. The risk level
+$\delta$ lets a regulator trade fewer hard stops for more changes.}
+\label{fig:tradeoff}
+\end{figure}
+
+\paragraph{The honest cost.} Because players are nudged to stop a little before
+the limit, they play slightly less per day, so enjoyment per day is 87\% of the
+timer's. Enjoyment per minute played is almost the same (96\%).
+
+\paragraph{Does it hold if our assumptions are wrong?} Every number in our player
+model is a guess, so we drew six more ``worlds'' with the guesses changed at
+random within plausible ranges. In all seven worlds every player stayed within
+the limit, and our system needed \textbf{38--58\% fewer hard stops} than the timer
+(Figure~\ref{fig:worlds}) while changing 36--58\% of lives, against 100\% for the
+same-rules policy. We then tried a deliberately \emph{different} player model,
+where the urge to play comes from habit rather than from events in the game.
+There, our system's advantage almost disappeared (15.3 against 16.3 hard stops
+per 100 sessions). The system only helps when the things it adjusts really do
+drive the player, which is why real player data is the next step.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.74\linewidth]{fig_worlds.png}
+\caption{Hard stops in seven simulated worlds with different assumptions.}
+\label{fig:worlds}
+\end{figure}
+
+\paragraph{Detecting at-risk players.} Gaming disorder affects only about 3\% of
+players, so even a good detector will raise many false alarms. Using all six
+markers, the detector ranked players well (AUC 0.94--0.98 across worlds), and at
+a realistic 3\% prevalence between 22\% and 63\% of its flags were correct,
+against 14--26\% for a detector that only looks at playtime. Healthy enthusiasts
+are the main source of false alarms; late-night play is the marker that best
+separates them from at-risk players.
+
+\paragraph{Protecting a player hides the signs.} Protection itself improves a
+player's markers, so a detector that re-decides weekly switched at-risk players'
+flags on and off 4.8 times in eight weeks. Sticky flags cut this to 2.1 and
+protected at-risk players in 82\% of weeks instead of 59\%, at the cost of
+protecting healthy players in 15\% of weeks instead of 7\%.
+
+\section{One Engine for Any Game}
+We tested the marker engine on all three games, whose attempts last about 4
+seconds (Flappy Bird), 12 seconds (Mario) and over a minute (Hill Climb Racing).
+In every game, at-risk players scored higher than healthy ones on all six
+markers, and pauses before restarting and fewer bonus rewards lowered impulsive
+restarts and chasing in all three. We then trained
+the detector on two games and tested it on the third, which it had never seen
+(Table~\ref{tab:transfer}).
+
+\begin{table}[h]
+\centering\small
+\caption{Detector tested on an unseen game (9 cases: 3 games, 3 assumptions).}
+\label{tab:transfer}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+How the markers are prepared & Ranking (AUC) & Healthy players flagged \\
+\midrule
+Same fixed 1.5 s rule in every game & 0.92--0.99 & 0.6--21\% \\
+Rule scaled to the game's pace & 0.94--0.98 & 0--39\% \\
+\textbf{Engine learns the game by itself} & \textbf{0.92--0.99} & \textbf{1.1--5.9\%} \\
+\quad same, from only 20 players & 0.92--1.00 & 1.1--7.4\% \\
+Trained on that game with labels & 0.94--0.99 & 0--6.6\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The self-calibrating engine is told nothing about the game. From timestamps
+alone it learns the typical attempt length, the game's dead time between
+attempts (it found 1.00, 3.00 and 2.01 seconds, the true values being 1, 3 and
+2), where one session ends and the next begins, and what counts as a fast
+restart in that game. It kept false alarms below 6\% in every case, about as
+well as a detector trained on labelled data from the game itself.
+
+\IfFileExists{twin_section.tex}{\section{From a Player's Data to a Personal Restriction}\label{sec:twin}
+\input{twin_section.tex}}{}
+
+\section{Summary}
+The system kept every simulated player within the limit with half a timer's hard
+stops, and its detector works on unseen games. These results rest on modelled
+decisions.
+
+% ================================================================ CHAPTER 6
+\chapter{Discussion and Conclusion}\label{ch:conclusion}
+
+\section{What We Learned}
+\begin{enumerate}
+  \item \textbf{The mechanisms leave measurable traces.} Reward learning,
+    responses to near misses and random rewards, impulsivity and habit each map
+    onto something a game already records (Table~\ref{tab:mechanisms}): restart
+    speed, deaths close to a best, sessions that grow and return quickly. That
+    is what makes a game-level pathway to responsible play possible.
+  \item \textbf{Measurements must be checked before they are believed.} The
+    replicated study's similarity scores, our own near-miss measure, a churn
+    model and two game settings all looked fine and were broken. A floor and a
+    ceiling for every measure became our standard practice.
+  \item \textbf{AI players are useful probes, within limits.} They revealed that
+    gap size and unpredictable rewards matter most in Flappy Bird, and that a
+    health buffer makes Mario approach danger more closely. But they are weaker
+    than skilled humans, and what they reveal about expert play is limited.
+  \item \textbf{A playtime limit can be enforced gently.} Forecasting each player
+    and acting early halved the hard stops of a timer at the same compliance.
+  \item \textbf{Harm detection can be game-independent.} Six markers computed from
+    a basic attempt log worked across three very different games, and the engine
+    can calibrate itself on a new game from unlabelled players.
+  \item \textbf{One player's data is enough to start.} A behaviour-cloned twin
+    built from a player's telemetry plays like them, predicts their risk better
+    than a model of the average player, and leads to gentler, more targeted
+    restrictions than one rule for everyone, though not yet to the best possible
+    ones.
+\end{enumerate}
+
+\section{Limitations}
+\begin{itemize}
+  \item \textbf{We did not measure the brain.} No imaging or physiological data
+    was collected. The mechanisms are taken from published neuroscience, modelled
+    computationally, and observed only through their behavioural signs. Linking
+    our markers to brain measures (for example with EEG during play) would be
+    the natural next study.
+  \item \textbf{Decisions are modelled.} The synthetic players' choices come from a
+    model we wrote. The results show the system works \emph{when} the model is
+    right; with a different model the advantage mostly disappeared.
+  \item \textbf{Playtime may not measure harm.} Studies find that hours played
+    relate only weakly to wellbeing \cite{vuorre2022}. The system can enforce a
+    limit; whether the limit reduces harm is a separate question.
+  \item \textbf{One game cannot limit a person.} A player can switch games or
+    devices, so a hard daily limit belongs at the platform level; the game-level
+    system is best at early warning and gentle landings.
+  \item \textbf{Only adults' behaviour.} The protected group is minors, but any
+    calibration data available is from adults.
+\end{itemize}
+
+\section{Questions for Policymakers}
+Some choices are not technical and are left open on purpose: whether players
+are told the game adjusts itself, the values of the limits and of $\delta$,
+how many false alarms are acceptable when flagging adults, and how behavioural
+data about minors is stored.
+
+\section{Future Scope}
+\begin{enumerate}
+  \item \textbf{Collect real decisions.} A small pilot (about 15 adults over three
+    sessions each) with our recording tool would measure the one thing no dataset
+    has: when people choose to play again, and how fast.
+  \item \textbf{Calibrate with public data.} Open datasets such as Open Play
+    \cite{ballou2025} (play time from about 2,000 people across many games, with
+    wellbeing surveys) can calibrate the time-based markers.
+  \item \textbf{A stronger Mario agent.} Several results are limited by the agent
+    dying early; a stronger agent would allow design results on full levels.
+  \item \textbf{Test on more games}, and add game-level risk scoring, so that a
+    game whose players all look compulsive is itself flagged.
+\end{enumerate}
+
+% ================================================================ REFERENCES
+\begingroup\singlespacing
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{gharbi2024} H.~Gharbi, L.~Elaachak and A.~Fennan, ``Replicating video game players' behavior through deep reinforcement learning algorithms,'' \emph{Journal of Theoretical and Applied Information Technology}, vol.~102, no.~15, pp.~5734--5749, 2024.
+\bibitem{schulman2017} J.~Schulman, F.~Wolski, P.~Dhariwal, A.~Radford and O.~Klimov, ``Proximal policy optimization algorithms,'' arXiv:1707.06347, 2017.
+\bibitem{mnih2016} V.~Mnih \emph{et al.}, ``Asynchronous methods for deep reinforcement learning,'' in \emph{Proc. ICML}, 2016.
+\bibitem{ho2016} J.~Ho and S.~Ermon, ``Generative adversarial imitation learning,'' in \emph{Advances in NeurIPS}, 2016.
+\bibitem{pathak2017} D.~Pathak, P.~Agrawal, A.~A.~Efros and T.~Darrell, ``Curiosity-driven exploration by self-supervised prediction,'' in \emph{Proc. ICML}, 2017.
+\bibitem{pedersen2010} C.~Pedersen, J.~Togelius and G.~N.~Yannakakis, ``Modeling player experience for content creation,'' \emph{IEEE Trans. Computational Intelligence and AI in Games}, vol.~2, no.~1, pp.~54--67, 2010.
+\bibitem{ferster1957} C.~B.~Ferster and B.~F.~Skinner, \emph{Schedules of Reinforcement}. New York: Appleton-Century-Crofts, 1957.
+\bibitem{clark2009} L.~Clark, A.~J.~Lawrence, F.~Astley-Jones and N.~Gray, ``Gambling near-misses enhance motivation to gamble and recruit win-related brain circuitry,'' \emph{Neuron}, vol.~61, no.~3, pp.~481--490, 2009.
+\bibitem{who_icd11} World Health Organization, \emph{International Classification of Diseases, 11th Revision (ICD-11)}, code 6C51 Gaming disorder, 2019.
+\bibitem{stevens2021} M.~W.~R.~Stevens, D.~Dorstyn, P.~H.~Delfabbro and D.~L.~King, ``Global prevalence of gaming disorder: a systematic review and meta-analysis,'' \emph{Australian \& New Zealand Journal of Psychiatry}, vol.~55, no.~6, pp.~553--568, 2021.
+\bibitem{vuorre2022} M.~Vuorre, N.~Johannes, K.~Magnusson and A.~K.~Przybylski, ``Time spent playing video games is unlikely to impact well-being,'' \emph{Royal Society Open Science}, vol.~9, 220411, 2022.
+\bibitem{zendle2023} D.~Zendle \emph{et al.}, ``No evidence that Chinese playtime mandates reduced heavy gaming in one segment of the video games industry,'' \emph{Nature Human Behaviour}, vol.~7, pp.~1753--1766, 2023.
+\bibitem{ukgc2023} UK Gambling Commission, \emph{Customer interaction: formal guidance for remote gambling licensees}, 2023.
+\bibitem{en18144} CEN, \emph{EN 18144: Online gambling -- Markers of harm in support of identification and prevention of risky and problem gambling behaviour}, 2025.
+\bibitem{ballou2025} N.~Ballou \emph{et al.}, ``Open Play: a longitudinal dataset of multi-platform video game digital trace data and psychological measures,'' 2025.
+\bibitem{pinto2021} R.~C.~Pinto, ``Super Mario Bros. gameplay dataset,'' GitHub repository rafaelcp/smbdataset, 2021.
+\bibitem{holmgard2014} C.~Holmg{\aa}rd, A.~Liapis, J.~Togelius and G.~N.~Yannakakis, ``Evolving personas for player decision modeling,'' in \emph{Proc. IEEE Conf. on Computational Intelligence and Games}, 2014.
+\bibitem{chen2017eomm} Z.~Chen, S.~Xue, J.~Kolen, N.~Aghdaie, K.~A.~Zaman, Y.~Sun and M.~Seif~El-Nasr, ``EOMM: an engagement optimized matchmaking framework,'' arXiv:1702.06820, 2017.
+\bibitem{xue2017dda} S.~Xue, M.~Wu, J.~Kolen, N.~Aghdaie and K.~A.~Zaman, ``Dynamic difficulty adjustment for maximized engagement in digital games,'' in \emph{Proc. 26th International Conference on World Wide Web Companion}, pp.~465--471, 2017.
+\bibitem{activision2017} Activision Publishing, ``System and method for driving microtransactions in multiplayer video games,'' U.S. patent, granted October 2017.
+\bibitem{schultz1997} W.~Schultz, P.~Dayan and P.~R.~Montague, ``A neural substrate of prediction and reward,'' \emph{Science}, vol.~275, no.~5306, pp.~1593--1599, 1997.
+\bibitem{koepp1998} M.~J.~Koepp \emph{et al.}, ``Evidence for striatal dopamine release during a video game,'' \emph{Nature}, vol.~393, pp.~266--268, 1998.
+\bibitem{everitt2005} B.~J.~Everitt and T.~W.~Robbins, ``Neural systems of reinforcement for drug addiction: from actions to habits to compulsion,'' \emph{Nature Neuroscience}, vol.~8, pp.~1481--1489, 2005.
+\bibitem{brand2016} M.~Brand, K.~S.~Young, C.~Laier, K.~W{\"o}lfling and M.~N.~Potenza, ``Integrating psychological and neurobiological considerations regarding the development and maintenance of specific Internet-use disorders: an Interaction of Person-Affect-Cognition-Execution (I-PACE) model,'' \emph{Neuroscience \& Biobehavioral Reviews}, vol.~71, 2016.
+\bibitem{kuss2012} D.~J.~Kuss and M.~D.~Griffiths, ``Internet and gaming addiction: a systematic literature review of neuroimaging studies,'' \emph{Brain Sciences}, vol.~2, no.~3, pp.~347--374, 2012.
+\bibitem{blaszczynski2004} A.~Blaszczynski, R.~Ladouceur and H.~J.~Shaffer, ``A science-based framework for responsible gambling: the Reno model,'' \emph{Journal of Gambling Studies}, vol.~20, no.~3, pp.~301--317, 2004.
+\bibitem{sybo2025} Google Play, ``SYBO Games boosts engagement by 45\% with Leagues,'' Google Play business case study, 2025.
+\end{thebibliography}
+\endgroup
+
+\end{document}

@@ -1,0 +1,15 @@
+[
+  {
+    "step": 102400,
+    "mean_reward": 11.533,
+    "max_reward": 27.46,
+    "mean_score": 6.06,
+    "max_score": 13,
+    "episodes": 287,
+    "icm_inverse": 1.4084,
+    "icm_forward": 0.758,
+    "policy_loss": 0.0506,
+    "value_loss": 0.3149,
+    "entropy": 1.5107
+  }
+]

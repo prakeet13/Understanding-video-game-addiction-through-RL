@@ -1,0 +1,10 @@
+# Never convert line endings in binary files
+*.pdf  binary
+*.pptx binary
+*.png  binary
+*.jpg  binary
+*.pt   binary
+*.npz  binary
+*.npy  binary
+*.pkl  binary
+*.zip  binary

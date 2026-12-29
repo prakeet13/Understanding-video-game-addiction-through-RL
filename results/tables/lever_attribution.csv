@@ -1,0 +1,10 @@
+lever,n,effect_size,best_value,best_index,spearman_rho,monotone,interior_optimum
+pipe_gap,6,2.4763,80.0,0.6402,-1.0,True,False
+vr_multiplier,4,1.468,5.0,1.3143,1.0,True,False
+gap_jitter,5,0.6977,40.0,0.1798,0.6,False,True
+death_penalty,4,0.6546,-1.0,0.1798,-0.4,False,True
+pipe_speed,5,0.5298,3.0,0.3707,-0.1,False,False
+gap_shrink_per_score,5,0.4222,0.0,0.1798,-0.9,True,False
+step_reward,4,0.3744,0.02,0.2085,0.8,False,False
+vr_probability,5,0.3681,0.8,0.4097,0.4,False,False
+combo_bonus,5,0.2521,0.0,0.1798,-0.7,False,False

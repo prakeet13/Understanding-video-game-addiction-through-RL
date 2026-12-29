@@ -1,0 +1,12 @@
+{
+  "trainer_type": "ppo",
+  "max_steps": 500000,
+  "episodes": 1114,
+  "highest_avg_reward": 145.811,
+  "best_episode_reward": 376.0,
+  "final_mean_reward": 212.712,
+  "mean_score": 10.97,
+  "best_score": 276,
+  "final_mean_score": 156.44,
+  "wall_seconds": 200.0
+}

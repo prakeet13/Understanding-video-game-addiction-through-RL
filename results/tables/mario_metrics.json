@@ -1,0 +1,1327 @@
+{
+  "run": "results/runs/mario-ppo",
+  "level": "SuperMarioBros-1-1-v0",
+  "episodes": 40,
+  "rows": {
+    "1-1": {
+      "tc": 306.4,
+      "tll": 0.36511308369825624,
+      "ts": 0.3429340731070496,
+      "tr": 0.6192885117493473,
+      "tj": 0.7378426892950392,
+      "tL": 0.014360313315926894,
+      "tR": 0.6427056135770235,
+      "tl": 0.991759138381201,
+      "tf": 0.0,
+      "tp": 0.991759138381201,
+      "J": 23.325,
+      "dg": 0.625,
+      "do": 0.2,
+      "dj": 0.7575757575757576,
+      "nm": 2.4,
+      "nr": 0.5627447780678851,
+      "C": 0.175,
+      "frames": 12256,
+      "episodes": 40,
+      "G": 2.0,
+      "gap_width_mean": 2.5,
+      "Hg": 0.0,
+      "Jd": 3.125,
+      "J_minus_G": 21.325,
+      "mean_score": 27.2,
+      "score_cv": 0.46454646370320096,
+      "censored_share": 0.17500000000000004,
+      "churn_games": 40.0,
+      "churn_frustration": 0.0,
+      "churn_boredom": 0.0,
+      "churn_games_absvar": 39.53,
+      "churn_boredom_absvar": 0.035,
+      "tail_ratio": 2.3181818181818183,
+      "cv_step": 3.2036532986805932,
+      "cv_episode": 0.596856241306802,
+      "cv_payout": 0.0,
+      "clutch_px": 0.0,
+      "clutch_frac": 0.0,
+      "hazard_early_ratio": 0.0,
+      "hazard_early_excess": -0.08018353510288995,
+      "hazard_flatness": 1.7967874567238205,
+      "hazard_support": 20,
+      "hazard_curve": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.225,
+        0.1935,
+        0.48,
+        0.1538,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0909,
+        0.3,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "flow_bits": 0.8211830718609254,
+      "flow_share": 0.0032637075718015664,
+      "behav_bits": 0.7955308280082732,
+      "behav_share": 0.06609195402298851,
+      "mean_x": 1721.2,
+      "death_rate": 0.825
+    },
+    "2-1": {
+      "tc": 371.775,
+      "tll": 0.2944856630606629,
+      "ts": 0.4583417389550131,
+      "tr": 0.4988232129648309,
+      "tj": 0.7316925559814403,
+      "tL": 0.018088897854885346,
+      "tR": 0.5235693631901015,
+      "tl": 0.9913926433999058,
+      "tf": 0.0,
+      "tp": 0.9913926433999058,
+      "J": 29.075,
+      "dg": 0.825,
+      "do": 0.1,
+      "dj": 0.8918918918918919,
+      "nm": 3.15,
+      "nr": 0.5536278663169928,
+      "C": 0.0,
+      "frames": 14871,
+      "episodes": 40,
+      "G": 2.0,
+      "gap_width_mean": 3.5,
+      "Hg": 0.0,
+      "Jd": 5.7749999999999995,
+      "J_minus_G": 27.075,
+      "mean_score": 26.5,
+      "score_cv": 0.11722433635036185,
+      "censored_share": 0.07499999999999996,
+      "churn_games": 39.3825,
+      "churn_frustration": 0.0,
+      "churn_boredom": 0.0375,
+      "churn_games_absvar": 14.0,
+      "churn_boredom_absvar": 1.0,
+      "tail_ratio": 1.244,
+      "cv_step": 2.720972600807258,
+      "cv_episode": 0.1329230785236296,
+      "cv_payout": 0.0,
+      "clutch_px": 0.004247000134825401,
+      "clutch_frac": 0.004112174733719833,
+      "hazard_early_ratio": 0.0,
+      "hazard_early_excess": -0.10243352326685659,
+      "hazard_flatness": 1.723761047150073,
+      "hazard_support": 20,
+      "hazard_curve": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.025,
+        0.3077,
+        0.4444,
+        0.3333,
+        0.4,
+        0.3333
+      ],
+      "flow_bits": 0.8254434006744615,
+      "flow_share": 0.0026897989375294197,
+      "behav_bits": 0.8017971842938059,
+      "behav_share": 0.05707762557077625,
+      "mean_x": 1597.35,
+      "death_rate": 0.925
+    },
+    "3-1": {
+      "tc": 273.25,
+      "tll": 0.3601954979508578,
+      "ts": 0.38426349496797807,
+      "tr": 0.5780420860018298,
+      "tj": 0.728636779505947,
+      "tL": 0.015279048490393413,
+      "tR": 0.6004574565416285,
+      "tl": 0.9882891125343093,
+      "tf": 0.0,
+      "tp": 0.9882891125343093,
+      "J": 20.15,
+      "dg": 0.725,
+      "do": 0.25,
+      "dj": 0.7435897435897436,
+      "nm": 2.85,
+      "nr": 0.5697163769441903,
+      "C": 0.025,
+      "frames": 10930,
+      "episodes": 40,
+      "G": 1.0,
+      "gap_width_mean": 3.0,
+      "Hg": 0.0,
+      "Jd": 2.175,
+      "J_minus_G": 19.15,
+      "mean_score": 21.6,
+      "score_cv": 0.5171733543396094,
+      "censored_share": 0.025000000000000022,
+      "churn_games": 40.0,
+      "churn_frustration": 0.0,
+      "churn_boredom": 0.0,
+      "churn_games_absvar": 39.88,
+      "churn_boredom_absvar": 0.01,
+      "tail_ratio": 1.5714285714285714,
+      "cv_step": 2.8613297675946443,
+      "cv_episode": 0.6011771021337753,
+      "cv_payout": 0.0,
+      "clutch_px": 0.006060049582223855,
+      "clutch_frac": 0.0006427325314479846,
+      "hazard_early_ratio": 0.0,
+      "hazard_early_excess": -0.08174389827615634,
+      "hazard_flatness": 2.059269236378265,
+      "hazard_support": 20,
+      "hazard_curve": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.225,
+        0.3226,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.2857,
+        0.0667,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5714
+      ],
+      "flow_bits": 0.8170315516651345,
+      "flow_share": 0.0036596523330283625,
+      "behav_bits": 0.7896556585758986,
+      "behav_share": 0.07516339869281045,
+      "mean_x": 1405.675,
+      "death_rate": 0.975
+    },
+    "4-1": {
+      "tc": 166.725,
+      "tll": 0.32801394653909594,
+      "ts": 0.21952316689158793,
+      "tr": 0.7491378017693807,
+      "tj": 0.7554355975408606,
+      "tL": 0.013945119208277103,
+      "tR": 0.766531713900135,
+      "tl": 0.9928025191183086,
+      "tf": 0.0,
+      "tp": 0.9928025191183086,
+      "J": 13.1,
+      "dg": 0.825,
+      "do": 0.175,
+      "dj": 0.825,
+      "nm": 1.15,
+      "nr": 0.5781976308292098,
+      "C": 0.0,
+      "frames": 6669,
+      "episodes": 40,
+      "G": 1.0,
+      "gap_width_mean": 2.0,
+      "Hg": 0.0,
+      "Jd": 1.65,
+      "J_minus_G": 12.1,
+      "mean_score": 20.85,
+      "score_cv": 0.6098439689590448,
+      "censored_share": 0.0,
+      "churn_games": 38.5575,
+      "churn_frustration": 0.0975,
+      "churn_boredom": 0.0,
+      "churn_games_absvar": 38.8525,
+      "churn_boredom_absvar": 0.0,
+      "tail_ratio": 2.0523809523809526,
+      "cv_step": 2.2432233142647036,
+      "cv_episode": 0.6568081215023908,
+      "cv_payout": 0.0,
+      "clutch_px": 0.002262784733745663,
+      "clutch_frac": 0.0,
+      "hazard_early_ratio": 0.0,
+      "hazard_early_excess": -0.10289388594944152,
+      "hazard_flatness": 1.6888773652947917,
+      "hazard_support": 20,
+      "hazard_curve": [
+        0.0,
+        0.0,
+        0.0,
+        0.325,
+        0.0741,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.28,
+        0.4444,
+        0.3,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.4286
+      ],
+      "flow_bits": 0.8170535995133033,
+      "flow_share": 0.00599790073474284,
+      "behav_bits": 0.8038779613267863,
+      "behav_share": 0.06289308176100629,
+      "mean_x": 1231.975,
+      "death_rate": 1.0
+    },
+    "5-1": {
+      "tc": 181.0,
+      "tll": 0.31908722445246585,
+      "ts": 0.3046961325966851,
+      "tr": 0.6693370165745857,
+      "tj": 0.7138121546961326,
+      "tL": 0.012292817679558012,
+      "tR": 0.6830110497237569,
+      "tl": 0.9843922651933702,
+      "tf": 0.0,
+      "tp": 0.9843922651933702,
+      "J": 12.6,
+      "dg": 0.775,
+      "do": 0.225,
+      "dj": 0.775,
+      "nm": 2.7,
+      "nr": 0.5672651933701658,
+      "C": 0.0,
+      "frames": 7240,
+      "episodes": 40,
+      "G": 1.0,
+      "gap_width_mean": 2.0,
+      "Hg": 0.0,
+      "Jd": 1.55,
+      "J_minus_G": 11.6,
+      "mean_score": 18.375,
+      "score_cv": 0.45266473629347803,
+      "censored_share": 0.0,
+      "churn_games": 39.9175,
+      "churn_frustration": 0.0,
+      "churn_boredom": 0.005,
+      "churn_games_absvar": 39.28,
+      "churn_boredom_absvar": 0.055,
+      "tail_ratio": 2.4166666666666665,
+      "cv_step": 2.464982249286352,
+      "cv_episode": 0.5035970464311019,
+      "cv_payout": 0.0,
+      "clutch_px": 0.0001388888888888889,
+      "clutch_frac": 0.0001388888888888889,
+      "hazard_early_ratio": 0.0,
+      "hazard_early_excess": -0.07604166666666666,
+      "hazard_flatness": 2.929955079083808,
+      "hazard_support": 30,
+      "hazard_curve": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.6,
+        0.0625,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.6667,
+        0.8
+      ],
+      "flow_bits": 0.8110771548913407,
+      "flow_share": 0.0055248618784530384,
+      "behav_bits": 0.7946221787916864,
+      "behav_share": 0.03867403314917127,
+      "mean_x": 1215.4,
+      "death_rate": 1.0
+    },
+    "6-1": {
+      "tc": 224.9,
+      "tll": 0.32691171989655543,
+      "ts": 0.5192307692307693,
+      "tr": 0.44530902623388174,
+      "tj": 0.6958648288128056,
+      "tL": 0.012561138283681637,
+      "tR": 0.4682080924855491,
+      "tl": 0.9852156514006225,
+      "tf": 0.0,
+      "tp": 0.9852156514006225,
+      "J": 17.7,
+      "dg": 0.775,
+      "do": 0.075,
+      "dj": 0.9117647058823529,
+      "nm": 3.15,
+      "nr": 0.5463539350822588,
+      "C": 0.025,
+      "frames": 8996,
+      "episodes": 40,
+      "G": 1.0,
+      "gap_width_mean": 2.0,
+      "Hg": 0.0,
+      "Jd": 1.55,
+      "J_minus_G": 16.7,
+      "mean_score": 15.25,
+      "score_cv": 0.7045366867388598,
+      "censored_share": 0.15000000000000002,
+      "churn_games": 39.39,
+      "churn_frustration": 0.04,
+      "churn_boredom": 0.0,
+      "churn_games_absvar": 35.4675,
+      "churn_boredom_absvar": 0.28,
+      "tail_ratio": 1.6500000000000001,
+      "cv_step": 3.5587108734842294,
+      "cv_episode": 0.848874430559601,
+      "cv_payout": 0.0,
+      "clutch_px": 0.025775496540950682,
+      "clutch_frac": 0.012050881499665253,
+      "hazard_early_ratio": 0.0,
+      "hazard_early_excess": -0.062000662735956856,
+      "hazard_flatness": 1.9523320138248776,
+      "hazard_support": 24,
+      "hazard_curve": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.15,
+        0.1176,
+        0.0,
+        0.0,
+        0.0,
+        0.1333,
+        0.0769,
+        0.0,
+        0.0,
+        0.375,
+        0.4,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1111,
+        0.0
+      ],
+      "flow_bits": 0.8298635524727883,
+      "flow_share": 0.004446420631391729,
+      "behav_bits": 0.8115002952960192,
+      "behav_share": 0.04330708661417323,
+      "mean_x": 948.375,
+      "death_rate": 0.85
+    }
+  },
+  "geometry": {
+    "1-1": {
+      "G": 2,
+      "gap_width_mean": 2.5,
+      "Hg": -0.0,
+      "gaps": [
+        [
+          69,
+          2
+        ],
+        [
+          86,
+          3
+        ]
+      ],
+      "linearity": 0.9594,
+      "density": 2.4211,
+      "leniency": -0.2737,
+      "gap_share": 0.0526,
+      "enemy_col_share": 0.2211,
+      "enemy_frames_per_col": 2.6947,
+      "enemy_compression": 0.625,
+      "columns": 95
+    },
+    "2-1": {
+      "G": 2,
+      "gap_width_mean": 3.5,
+      "Hg": -0.0,
+      "gaps": [
+        [
+          92,
+          4
+        ],
+        [
+          106,
+          3
+        ]
+      ],
+      "linearity": 0.9429,
+      "density": 2.6261,
+      "leniency": -0.5739,
+      "gap_share": 0.0609,
+      "enemy_col_share": 0.513,
+      "enemy_frames_per_col": 6.6609,
+      "enemy_compression": 0.4856,
+      "columns": 115
+    },
+    "3-1": {
+      "G": 1,
+      "gap_width_mean": 3.0,
+      "Hg": 0.0,
+      "gaps": [
+        [
+          45,
+          3
+        ]
+      ],
+      "linearity": 0.9619,
+      "density": 2.2593,
+      "leniency": -0.4074,
+      "gap_share": 0.0556,
+      "enemy_col_share": 0.3519,
+      "enemy_frames_per_col": 10.2222,
+      "enemy_compression": 0.625,
+      "columns": 54
+    },
+    "4-1": {
+      "G": 1,
+      "gap_width_mean": 2.0,
+      "Hg": 0.0,
+      "gaps": [
+        [
+          32,
+          2
+        ]
+      ],
+      "linearity": 0.9748,
+      "density": 2.1,
+      "leniency": -0.175,
+      "gap_share": 0.05,
+      "enemy_col_share": 0.125,
+      "enemy_frames_per_col": 4.9,
+      "enemy_compression": 0.9439,
+      "columns": 40
+    },
+    "5-1": {
+      "G": 1,
+      "gap_width_mean": 2.0,
+      "Hg": 0.0,
+      "gaps": [
+        [
+          49,
+          2
+        ]
+      ],
+      "linearity": 0.9687,
+      "density": 2.1404,
+      "leniency": -0.4211,
+      "gap_share": 0.0351,
+      "enemy_col_share": 0.386,
+      "enemy_frames_per_col": 6.9474,
+      "enemy_compression": 0.5606,
+      "columns": 57
+    },
+    "6-1": {
+      "G": 1,
+      "gap_width_mean": 2.0,
+      "Hg": 0.0,
+      "gaps": [
+        [
+          20,
+          2
+        ]
+      ],
+      "linearity": 0.9773,
+      "density": 2.0357,
+      "leniency": -0.0714,
+      "gap_share": 0.0714,
+      "enemy_col_share": 0.0,
+      "enemy_frames_per_col": 0.0,
+      "enemy_compression": 0.0,
+      "columns": 28
+    }
+  },
+  "hazard": {
+    "1-1": {
+      "curve": [
+        {
+          "x": 0,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 128,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 256,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 384,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 512,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 640,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 768,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 896,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1024,
+          "reached": 40,
+          "died": 15,
+          "hazard": 0.375
+        },
+        {
+          "x": 1152,
+          "reached": 25,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1280,
+          "reached": 25,
+          "died": 1,
+          "hazard": 0.04
+        },
+        {
+          "x": 1408,
+          "reached": 25,
+          "died": 13,
+          "hazard": 0.52
+        },
+        {
+          "x": 1536,
+          "reached": 11,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1664,
+          "reached": 11,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1792,
+          "reached": 11,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1920,
+          "reached": 11,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 2048,
+          "reached": 11,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 2176,
+          "reached": 11,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 2304,
+          "reached": 11,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 2432,
+          "reached": 11,
+          "died": 4,
+          "hazard": 0.3636
+        },
+        {
+          "x": 2560,
+          "reached": 7,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 2688,
+          "reached": 7,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 2816,
+          "reached": 7,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 2944,
+          "reached": 7,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 3072,
+          "reached": 7,
+          "died": 0,
+          "hazard": 0.0
+        }
+      ],
+      "peak_x": 1408,
+      "peak_hazard": 0.52,
+      "concentration": 0.6892037578931157
+    },
+    "2-1": {
+      "curve": [
+        {
+          "x": 0,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 128,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 256,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 384,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 512,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 640,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 768,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 896,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1024,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1152,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1280,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1408,
+          "reached": 40,
+          "died": 27,
+          "hazard": 0.675
+        },
+        {
+          "x": 1536,
+          "reached": 13,
+          "died": 4,
+          "hazard": 0.3077
+        },
+        {
+          "x": 1664,
+          "reached": 9,
+          "died": 6,
+          "hazard": 0.6667
+        }
+      ],
+      "peak_x": 1408,
+      "peak_hazard": 0.675,
+      "concentration": 0.8134473141748514
+    },
+    "3-1": {
+      "curve": [
+        {
+          "x": 0,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 128,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 256,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 384,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 512,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 640,
+          "reached": 40,
+          "died": 12,
+          "hazard": 0.3
+        },
+        {
+          "x": 768,
+          "reached": 28,
+          "died": 7,
+          "hazard": 0.25
+        },
+        {
+          "x": 896,
+          "reached": 21,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1024,
+          "reached": 21,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1152,
+          "reached": 21,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1280,
+          "reached": 21,
+          "died": 7,
+          "hazard": 0.3333
+        },
+        {
+          "x": 1408,
+          "reached": 14,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1536,
+          "reached": 14,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1664,
+          "reached": 14,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1792,
+          "reached": 14,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1920,
+          "reached": 14,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 2048,
+          "reached": 14,
+          "died": 11,
+          "hazard": 0.7857
+        }
+      ],
+      "peak_x": 2048,
+      "peak_hazard": 0.7857,
+      "concentration": 0.670461354104254
+    },
+    "4-1": {
+      "curve": [
+        {
+          "x": 0,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 128,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 256,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 384,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 512,
+          "reached": 40,
+          "died": 15,
+          "hazard": 0.375
+        },
+        {
+          "x": 640,
+          "reached": 25,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 768,
+          "reached": 25,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 896,
+          "reached": 25,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1024,
+          "reached": 25,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1152,
+          "reached": 25,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1280,
+          "reached": 25,
+          "died": 18,
+          "hazard": 0.72
+        },
+        {
+          "x": 1408,
+          "reached": 7,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1536,
+          "reached": 7,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1664,
+          "reached": 7,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1792,
+          "reached": 7,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1920,
+          "reached": 7,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 2048,
+          "reached": 7,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 2176,
+          "reached": 7,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 2304,
+          "reached": 7,
+          "died": 5,
+          "hazard": 0.7143
+        }
+      ],
+      "peak_x": 1280,
+      "peak_hazard": 0.72,
+      "concentration": 0.7927375227988724
+    },
+    "5-1": {
+      "curve": [
+        {
+          "x": 0,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 128,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 256,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 384,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 512,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 640,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 768,
+          "reached": 40,
+          "died": 25,
+          "hazard": 0.625
+        },
+        {
+          "x": 896,
+          "reached": 15,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1024,
+          "reached": 15,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1152,
+          "reached": 15,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1280,
+          "reached": 15,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1408,
+          "reached": 15,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1536,
+          "reached": 15,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1664,
+          "reached": 15,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1792,
+          "reached": 15,
+          "died": 14,
+          "hazard": 0.9333
+        }
+      ],
+      "peak_x": 1792,
+      "peak_hazard": 0.9333,
+      "concentration": 1.0
+    },
+    "6-1": {
+      "curve": [
+        {
+          "x": 0,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 128,
+          "reached": 40,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 256,
+          "reached": 40,
+          "died": 10,
+          "hazard": 0.25
+        },
+        {
+          "x": 384,
+          "reached": 30,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 512,
+          "reached": 30,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 640,
+          "reached": 30,
+          "died": 6,
+          "hazard": 0.2
+        },
+        {
+          "x": 768,
+          "reached": 24,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 896,
+          "reached": 24,
+          "died": 15,
+          "hazard": 0.625
+        },
+        {
+          "x": 1024,
+          "reached": 9,
+          "died": 0,
+          "hazard": 0.0
+        },
+        {
+          "x": 1152,
+          "reached": 9,
+          "died": 1,
+          "hazard": 0.1111
+        },
+        {
+          "x": 1280,
+          "reached": 8,
+          "died": 0,
+          "hazard": 0.0
+        }
+      ],
+      "peak_x": 896,
+      "peak_hazard": 0.625,
+      "concentration": 0.737711828682236
+    }
+  },
+  "frustration": {
+    "1-1": -0.7233,
+    "2-1": 0.3781,
+    "3-1": -0.4635,
+    "4-1": -0.1497,
+    "5-1": -0.0164,
+    "6-1": 0.9748
+  },
+  "discriminability": {
+    "churn_games": 0.6911430563390534,
+    "tail_ratio": 1.4360448433103716,
+    "cv_step": 3.2813360956627333,
+    "cv_payout": 0.0,
+    "clutch_px": 4.7657798218381435,
+    "clutch_frac": 5.381445575489013,
+    "hazard_early_excess": 1.3401955273917838,
+    "hazard_flatness": 1.8204024229973754,
+    "flow_bits": 1.2702813521052017,
+    "flow_share": 2.4186195567375868,
+    "behav_bits": 1.3645600272815064,
+    "behav_share": 1.1886450213598618
+  },
+  "redundancy": {
+    "churn_games": {
+      "r_score_cv": -0.185,
+      "worst_r": 0.668,
+      "partner": "behav_bits"
+    },
+    "tail_ratio": {
+      "r_score_cv": 0.364,
+      "worst_r": 0.62,
+      "partner": "flow_bits"
+    },
+    "cv_step": {
+      "r_score_cv": 0.274,
+      "worst_r": 0.737,
+      "partner": "flow_bits"
+    },
+    "cv_payout": {
+      "r_score_cv": 0.0,
+      "worst_r": 0.0,
+      "partner": "-"
+    },
+    "clutch_px": {
+      "r_score_cv": 0.495,
+      "worst_r": 0.954,
+      "partner": "clutch_frac"
+    },
+    "clutch_frac": {
+      "r_score_cv": 0.265,
+      "worst_r": 0.954,
+      "partner": "clutch_px"
+    },
+    "hazard_early_excess": {
+      "r_score_cv": 0.563,
+      "worst_r": 0.724,
+      "partner": "cv_step"
+    },
+    "hazard_flatness": {
+      "r_score_cv": 0.063,
+      "worst_r": 0.629,
+      "partner": "flow_bits"
+    },
+    "flow_bits": {
+      "r_score_cv": -0.003,
+      "worst_r": 0.831,
+      "partner": "clutch_frac"
+    },
+    "flow_share": {
+      "r_score_cv": 0.609,
+      "worst_r": 0.561,
+      "partner": "tail_ratio"
+    },
+    "behav_bits": {
+      "r_score_cv": 0.288,
+      "worst_r": 0.787,
+      "partner": "clutch_frac"
+    },
+    "behav_share": {
+      "r_score_cv": -0.093,
+      "worst_r": 0.588,
+      "partner": "hazard_flatness"
+    }
+  },
+  "keep": [
+    "behav_bits",
+    "behav_share",
+    "clutch_frac",
+    "cv_step",
+    "flow_bits",
+    "flow_share",
+    "hazard_early_excess",
+    "hazard_flatness",
+    "tail_ratio"
+  ],
+  "drop": {
+    "churn_games": "cannot separate builds (ratio 0.69)",
+    "cv_payout": "cannot separate builds (ratio 0.00)",
+    "clutch_px": "duplicate of clutch_frac (r 0.95), which separates better"
+  }
+}

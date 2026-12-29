@@ -1,0 +1,68 @@
+[
+  {
+    "metric": "values_similarity_short",
+    "matched_mean": 17.389,
+    "mismatched_mean": 17.208,
+    "separation_d": 1.112
+  },
+  {
+    "metric": "manhattan2",
+    "matched_mean": 8.205,
+    "mismatched_mean": 8.276,
+    "separation_d": 0.936
+  },
+  {
+    "metric": "euclidean_distance_wNorm",
+    "matched_mean": 3.653,
+    "mismatched_mean": 3.676,
+    "separation_d": 0.688
+  },
+  {
+    "metric": "dice_coefficient",
+    "matched_mean": 88.45,
+    "mismatched_mean": 88.385,
+    "separation_d": 0.371
+  },
+  {
+    "metric": "manhattan",
+    "matched_mean": 1.833,
+    "mismatched_mean": 1.843,
+    "separation_d": 0.323
+  },
+  {
+    "metric": "mahalanobis_dist",
+    "matched_mean": 3.642,
+    "mismatched_mean": 3.645,
+    "separation_d": 0.118
+  },
+  {
+    "metric": "pearson_corr",
+    "matched_mean": 51.085,
+    "mismatched_mean": 50.974,
+    "separation_d": 0.113
+  },
+  {
+    "metric": "cosine_similarity",
+    "matched_mean": 81.91,
+    "mismatched_mean": 81.878,
+    "separation_d": 0.106
+  },
+  {
+    "metric": "cosine_distance",
+    "matched_mean": 18.09,
+    "mismatched_mean": 18.122,
+    "separation_d": 0.106
+  },
+  {
+    "metric": "euclidean_distance",
+    "matched_mean": 0.944,
+    "mismatched_mean": 0.946,
+    "separation_d": 0.081
+  },
+  {
+    "metric": "dtw_distance",
+    "matched_mean": 0.393,
+    "mismatched_mean": 0.394,
+    "separation_d": 0.063
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "extrinsic": {
+    "extrinsic_strength": 1.0,
+    "curiosity_strength": 0.0,
+    "mean_score": 52.325,
+    "best_score": 82,
+    "mean_frames": 1943.875,
+    "coverage": 0.38,
+    "cells": 152,
+    "policy_bits": 0.12290116241151179,
+    "behav_bits": 0.33385963828213294,
+    "mean_intrinsic": NaN,
+    "censored_share": 0.325,
+    "total_frames": 77755,
+    "matched_coverage": 0.27975
+  },
+  "curiosity": {
+    "extrinsic_strength": 0.0,
+    "curiosity_strength": 0.05,
+    "mean_score": 1.625,
+    "best_score": 10,
+    "mean_frames": 128.075,
+    "coverage": 0.35,
+    "cells": 140,
+    "policy_bits": 0.3121543421297131,
+    "behav_bits": 0.44195648495073114,
+    "mean_intrinsic": 0.011127199977636337,
+    "censored_share": 0.0,
+    "total_frames": 5123,
+    "matched_coverage": 0.314375
+  },
+  "curiosity_unmasked": {
+    "extrinsic_strength": 0.0,
+    "curiosity_strength": 0.05,
+    "mean_score": 0.075,
+    "best_score": 2,
+    "mean_frames": 68.075,
+    "coverage": 0.35,
+    "cells": 140,
+    "policy_bits": 0.41546143616439885,
+    "behav_bits": 0.7305550231710479,
+    "mean_intrinsic": 0.002896022517234087,
+    "censored_share": 0.0,
+    "total_frames": 2723,
+    "matched_coverage": 0.35
+  },
+  "both": {
+    "extrinsic_strength": 1.0,
+    "curiosity_strength": 0.05,
+    "mean_score": 60.225,
+    "best_score": 82,
+    "mean_frames": 2224.2,
+    "coverage": 0.3325,
+    "cells": 133,
+    "policy_bits": 0.11363380835681663,
+    "behav_bits": 0.3333493747986885,
+    "mean_intrinsic": 0.002365794498473406,
+    "censored_share": 0.6,
+    "total_frames": 88968,
+    "matched_coverage": 0.263
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "arms": [
+    [
+      "1-1",
+      "small"
+    ],
+    [
+      "1-1",
+      "super"
+    ],
+    [
+      "1-1",
+      "fire"
+    ],
+    [
+      "2-1",
+      "small"
+    ],
+    [
+      "2-1",
+      "super"
+    ],
+    [
+      "2-1",
+      "fire"
+    ],
+    [
+      "3-1",
+      "small"
+    ],
+    [
+      "3-1",
+      "super"
+    ],
+    [
+      "3-1",
+      "fire"
+    ],
+    [
+      "4-1",
+      "small"
+    ],
+    [
+      "4-1",
+      "super"
+    ],
+    [
+      "4-1",
+      "fire"
+    ]
+  ],
+  "rounds": 300,
+  "results": {
+    "adversarial": {
+      "learned_mean_reward": 0.6768,
+      "late_mean_reward": 0.6878,
+      "random_mean_reward": 0.6159,
+      "oracle_mean_reward": 0.8342,
+      "worst_arm_reward": 0.3419,
+      "arm_spread": 0.4923,
+      "advantage": 0.0609,
+      "late_advantage": 0.0719,
+      "headroom": 0.2183,
+      "captured": 0.279,
+      "best": {
+        "condition": [
+          "3-1",
+          "small"
+        ],
+        "pulls": 44,
+        "mean_reward": 0.8342
+      },
+      "table": [
+        {
+          "condition": [
+            "3-1",
+            "small"
+          ],
+          "pulls": 44,
+          "mean_reward": 0.8342
+        },
+        {
+          "condition": [
+            "2-1",
+            "small"
+          ],
+          "pulls": 43,
+          "mean_reward": 0.8251
+        },
+        {
+          "condition": [
+            "1-1",
+            "small"
+          ],
+          "pulls": 33,
+          "mean_reward": 0.7488
+        },
+        {
+          "condition": [
+            "4-1",
+            "small"
+          ],
+          "pulls": 31,
+          "mean_reward": 0.7372
+        },
+        {
+          "condition": [
+            "3-1",
+            "super"
+          ],
+          "pulls": 25,
+          "mean_reward": 0.6619
+        },
+        {
+          "condition": [
+            "4-1",
+            "super"
+          ],
+          "pulls": 24,
+          "mean_reward": 0.6538
+        },
+        {
+          "condition": [
+            "3-1",
+            "fire"
+          ],
+          "pulls": 23,
+          "mean_reward": 0.6374
+        },
+        {
+          "condition": [
+            "4-1",
+            "fire"
+          ],
+          "pulls": 22,
+          "mean_reward": 0.611
+        },
+        {
+          "condition": [
+            "2-1",
+            "super"
+          ],
+          "pulls": 16,
+          "mean_reward": 0.4766
+        },
+        {
+          "condition": [
+            "2-1",
+            "fire"
+          ],
+          "pulls": 15,
+          "mean_reward": 0.4672
+        },
+        {
+          "condition": [
+            "1-1",
+            "fire"
+          ],
+          "pulls": 12,
+          "mean_reward": 0.3506
+        },
+        {
+          "condition": [
+            "1-1",
+            "super"
+          ],
+          "pulls": 12,
+          "mean_reward": 0.3419
+        }
+      ]
+    },
+    "flow": {
+      "learned_mean_reward": 0.7822,
+      "late_mean_reward": 0.781,
+      "random_mean_reward": 0.7471,
+      "oracle_mean_reward": 0.9728,
+      "worst_arm_reward": 0.3921,
+      "arm_spread": 0.5807,
+      "advantage": 0.0351,
+      "late_advantage": 0.0339,
+      "headroom": 0.2257,
+      "captured": 0.156,
+      "best": {
+        "condition": [
+          "2-1",
+          "super"
+        ],
+        "pulls": 51,
+        "mean_reward": 0.9728
+      },
+      "table": [
+        {
+          "condition": [
+            "2-1",
+            "super"
+          ],
+          "pulls": 51,
+          "mean_reward": 0.9728
+        },
+        {
+          "condition": [
+            "2-1",
+            "fire"
+          ],
+          "pulls": 50,
+          "mean_reward": 0.9687
+        },
+        {
+          "condition": [
+            "1-1",
+            "super"
+          ],
+          "pulls": 32,
+          "mean_reward": 0.8419
+        },
+        {
+          "condition": [
+            "3-1",
+            "super"
+          ],
+          "pulls": 28,
+          "mean_reward": 0.8116
+        },
+        {
+          "condition": [
+            "1-1",
+            "small"
+          ],
+          "pulls": 24,
+          "mean_reward": 0.741
+        },
+        {
+          "condition": [
+            "3-1",
+            "fire"
+          ],
+          "pulls": 23,
+          "mean_reward": 0.7251
+        },
+        {
+          "condition": [
+            "4-1",
+            "small"
+          ],
+          "pulls": 19,
+          "mean_reward": 0.6694
+        },
+        {
+          "condition": [
+            "4-1",
+            "super"
+          ],
+          "pulls": 19,
+          "mean_reward": 0.6403
+        },
+        {
+          "condition": [
+            "2-1",
+            "small"
+          ],
+          "pulls": 16,
+          "mean_reward": 0.5854
+        },
+        {
+          "condition": [
+            "4-1",
+            "fire"
+          ],
+          "pulls": 14,
+          "mean_reward": 0.5513
+        },
+        {
+          "condition": [
+            "3-1",
+            "small"
+          ],
+          "pulls": 13,
+          "mean_reward": 0.4784
+        },
+        {
+          "condition": [
+            "1-1",
+            "fire"
+          ],
+          "pulls": 11,
+          "mean_reward": 0.3921
+        }
+      ]
+    }
+  }
+}

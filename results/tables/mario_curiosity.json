@@ -1,0 +1,18 @@
+{
+  "extrinsic": {
+    "mean_x": 860.5,
+    "max_x": 3161,
+    "mean_frames": 162.5,
+    "death_rate": 0.95,
+    "behav_bits": 0.872474797736488,
+    "mean_intrinsic": NaN
+  },
+  "curiosity": {
+    "mean_x": 391.05,
+    "max_x": 722,
+    "mean_frames": 890.2,
+    "death_rate": 0.4,
+    "behav_bits": 0.7965793100900155,
+    "mean_intrinsic": 0.8474587202072144
+  }
+}

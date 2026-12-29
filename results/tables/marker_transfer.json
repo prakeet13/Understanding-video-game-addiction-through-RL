@@ -1,0 +1,609 @@
+{
+ "games": {
+  "flappy": {
+   "median_attempt_s": 3.6166666666666667,
+   "impulsive_raw_s": 1.5,
+   "impulsive_tempo_s": 0.434
+  },
+  "mario": {
+   "median_attempt_s": 12.366666666666667,
+   "impulsive_raw_s": 1.5,
+   "impulsive_tempo_s": 1.484
+  },
+  "hcr": {
+   "median_attempt_s": 80.975,
+   "impulsive_raw_s": 1.5,
+   "impulsive_tempo_s": 9.716999999999999
+  }
+ },
+ "computable": {
+  "flappy": true,
+  "mario": true,
+  "hcr": true
+ },
+ "learned_profiles": {
+  "flappy": {
+   "median_attempt_s": 5.3666666666458696,
+   "dead_time_s": 1.0021517560016946,
+   "session_gap_min": 0.735440566554191,
+   "impulsive_s": 0.25517027072874043
+  },
+  "mario": {
+   "median_attempt_s": 11.733333333359042,
+   "dead_time_s": 3.0045415292404414,
+   "session_gap_min": 1.1685321736061929,
+   "impulsive_s": 0.3709610566456832
+  },
+  "hcr": {
+   "median_attempt_s": 82.2166666666817,
+   "dead_time_s": 2.0066754534536813,
+   "session_gap_min": 2.5281092004047494,
+   "impulsive_s": 0.49902425568689074
+  }
+ },
+ "learned_profiles_20": {
+  "flappy": {
+   "median_attempt_s": 5.966666666768106,
+   "dead_time_s": 1.0022942544148918,
+   "session_gap_min": 0.540114106041861,
+   "impulsive_s": 0.23035124877279148
+  },
+  "mario": {
+   "median_attempt_s": 9.800000000086584,
+   "dead_time_s": 3.0081787368970367,
+   "session_gap_min": 0.858180441807266,
+   "impulsive_s": 0.4556973642004891
+  },
+  "hcr": {
+   "median_attempt_s": 83.13333333337596,
+   "dead_time_s": 2.0087915606612228,
+   "session_gap_min": 1.5911192730951067,
+   "impulsive_s": 0.5729817869604403
+  }
+ },
+ "separation": {
+  "flappy": {
+   "days_played": 1.1902254158116614,
+   "daily_min_mean": 0.8090139758487211,
+   "daily_min_max": 0.9217075332549677,
+   "sessions_per_day": 1.061104371303654,
+   "session_min_mean": 0.6509411475506144,
+   "impulsive": 1.862087584181716,
+   "chasing": 1.7668073942648843,
+   "persistence": 0.522598794254905,
+   "rapid_returns": 1.111035360788303,
+   "late_share": 0.9627663884247107,
+   "escalation": 0.7309423033474629
+  },
+  "mario": {
+   "days_played": 1.6434353636059422,
+   "daily_min_mean": 1.8433637952487405,
+   "daily_min_max": 2.0538635087848025,
+   "sessions_per_day": 1.0688684344924757,
+   "session_min_mean": 1.7941911263336239,
+   "impulsive": 2.2968045768697603,
+   "chasing": 1.8007336300611267,
+   "persistence": 1.345896590710599,
+   "rapid_returns": 0.9816980070753744,
+   "late_share": 1.0589073109532467,
+   "escalation": 0.32280066301096755
+  },
+  "hcr": {
+   "days_played": 2.0585513132754056,
+   "daily_min_mean": 2.079842140155593,
+   "daily_min_max": 2.334002093736884,
+   "sessions_per_day": 1.7676053462083197,
+   "session_min_mean": 2.036009637459969,
+   "impulsive": 1.283443311811532,
+   "chasing": 0.9117732426373117,
+   "persistence": 1.0350596139271098,
+   "rapid_returns": 1.2106035386783651,
+   "late_share": 1.7450796328105806,
+   "escalation": 1.1308515281760088
+  }
+ },
+ "levers": {
+  "flappy": {
+   "stock": {
+    "impulsive": 0.43113754377490643,
+    "chasing": 0.7065114068441065,
+    "session_min": 4.513993690128227,
+    "compulsive_pull": 1.2070458688212944
+   },
+   "cooldown 3 s": {
+    "impulsive": 0.33978421608570997,
+    "chasing": 0.5169811320754717,
+    "session_min": 4.629254833495406,
+    "compulsive_pull": 0.720834731445137
+   },
+   "cooldown 10 s": {
+    "impulsive": 0.24663834041489627,
+    "chasing": 0.2944322113872287,
+    "session_min": 5.398054866422851,
+    "compulsive_pull": 0.2389812767324859
+   },
+   "no jackpots": {
+    "impulsive": 0.3122474847500594,
+    "chasing": 0.5003996802557954,
+    "session_min": 3.368372352249769,
+    "compulsive_pull": 0.5856788242459029
+   }
+  },
+  "mario": {
+   "stock": {
+    "impulsive": 0.6580546607777372,
+    "chasing": 0.8592048287626296,
+    "session_min": 15.030464175428628,
+    "compulsive_pull": 1.2959511369305463
+   },
+   "cooldown 3 s": {
+    "impulsive": 0.56575039635576,
+    "chasing": 0.7170591979630808,
+    "session_min": 13.586338212094235,
+    "compulsive_pull": 0.7845093547084724
+   },
+   "cooldown 10 s": {
+    "impulsive": 0.45301752310996296,
+    "chasing": 0.5080246913580246,
+    "session_min": 12.93944198285386,
+    "compulsive_pull": 0.27166343083246797
+   },
+   "no jackpots": {
+    "impulsive": 0.5017135214956395,
+    "chasing": 0.6844725253685622,
+    "session_min": 10.32967385869987,
+    "compulsive_pull": 0.533239409338854
+   }
+  },
+  "hcr": {
+   "stock": {
+    "impulsive": 0.9525992896351307,
+    "chasing": 0.9810628892907374,
+    "session_min": 48.21484508923329,
+    "compulsive_pull": 1.7769183697286968
+   },
+   "cooldown 3 s": {
+    "impulsive": 0.910218920414131,
+    "chasing": 0.9453687766940779,
+    "session_min": 42.126507552232255,
+    "compulsive_pull": 1.002569137917526
+   },
+   "cooldown 10 s": {
+    "impulsive": 0.8340901272789818,
+    "chasing": 0.8566224303929222,
+    "session_min": 36.55654742160449,
+    "compulsive_pull": 0.32116937951722246
+   },
+   "no jackpots": {
+    "impulsive": 0.8803508096665109,
+    "chasing": 0.9424683544303798,
+    "session_min": 38.39028623583327,
+    "compulsive_pull": 0.8511944044956787
+   }
+  }
+ },
+ "directions": {
+  "cooldown 3 s -> impulsive": {
+   "signs": {
+    "flappy": -1.0,
+    "mario": -1.0,
+    "hcr": -1.0
+   },
+   "same_in_all": true
+  },
+  "cooldown 3 s -> chasing": {
+   "signs": {
+    "flappy": -1.0,
+    "mario": -1.0,
+    "hcr": -1.0
+   },
+   "same_in_all": true
+  },
+  "cooldown 3 s -> session_min": {
+   "signs": {
+    "flappy": 1.0,
+    "mario": -1.0,
+    "hcr": -1.0
+   },
+   "same_in_all": false
+  },
+  "cooldown 10 s -> impulsive": {
+   "signs": {
+    "flappy": -1.0,
+    "mario": -1.0,
+    "hcr": -1.0
+   },
+   "same_in_all": true
+  },
+  "cooldown 10 s -> chasing": {
+   "signs": {
+    "flappy": -1.0,
+    "mario": -1.0,
+    "hcr": -1.0
+   },
+   "same_in_all": true
+  },
+  "cooldown 10 s -> session_min": {
+   "signs": {
+    "flappy": 1.0,
+    "mario": -1.0,
+    "hcr": -1.0
+   },
+   "same_in_all": false
+  },
+  "no jackpots -> impulsive": {
+   "signs": {
+    "flappy": -1.0,
+    "mario": -1.0,
+    "hcr": -1.0
+   },
+   "same_in_all": true
+  },
+  "no jackpots -> chasing": {
+   "signs": {
+    "flappy": -1.0,
+    "mario": -1.0,
+    "hcr": -1.0
+   },
+   "same_in_all": true
+  },
+  "no jackpots -> session_min": {
+   "signs": {
+    "flappy": -1.0,
+    "mario": -1.0,
+    "hcr": -1.0
+   },
+   "same_in_all": true
+  }
+ },
+ "transfer": {
+  "0.0": {
+   "flappy": {
+    "raw": {
+     "auc": 0.9229714912280702,
+     "recall": 0.5,
+     "fpr": 0.03289473684210526,
+     "precision_at_3pct": 0.3197755960729313
+    },
+    "tempo": {
+     "auc": 0.9410635964912281,
+     "recall": 0.3541666666666667,
+     "fpr": 0.0,
+     "precision_at_3pct": 1.0
+    },
+    "tempo+std": {
+     "auc": 0.9214638157894737,
+     "recall": 0.75,
+     "fpr": 0.07894736842105263,
+     "precision_at_3pct": 0.22709163346613548
+    },
+    "self-calibrated": {
+     "auc": 0.9222861842105263,
+     "recall": 0.625,
+     "fpr": 0.05921052631578947,
+     "precision_at_3pct": 0.2461139896373057
+    },
+    "self-cal, 20 players": {
+     "auc": 0.9221491228070176,
+     "recall": 0.6041666666666666,
+     "fpr": 0.05921052631578947,
+     "precision_at_3pct": 0.23987810187200698
+    },
+    "trained on this game": {
+     "auc": 0.9391447368421053,
+     "recall": 0.75,
+     "fpr": 0.05921052631578947,
+     "precision_at_3pct": 0.2814814814814815
+    }
+   },
+   "mario": {
+    "raw": {
+     "auc": 0.9683388157894737,
+     "recall": 0.875,
+     "fpr": 0.09210526315789473,
+     "precision_at_3pct": 0.22709163346613548
+    },
+    "tempo": {
+     "auc": 0.9498355263157895,
+     "recall": 0.875,
+     "fpr": 0.09868421052631579,
+     "precision_at_3pct": 0.21521035598705504
+    },
+    "tempo+std": {
+     "auc": 0.9636787280701754,
+     "recall": 0.8333333333333334,
+     "fpr": 0.09868421052631579,
+     "precision_at_3pct": 0.20708446866485014
+    },
+    "self-calibrated": {
+     "auc": 0.9758771929824561,
+     "recall": 0.8333333333333334,
+     "fpr": 0.03289473684210526,
+     "precision_at_3pct": 0.43930635838150295
+    },
+    "self-cal, 20 players": {
+     "auc": 0.9739583333333334,
+     "recall": 0.8125,
+     "fpr": 0.02631578947368421,
+     "precision_at_3pct": 0.4884640738299275
+    },
+    "trained on this game": {
+     "auc": 0.9610745614035088,
+     "recall": 0.7916666666666666,
+     "fpr": 0.06578947368421052,
+     "precision_at_3pct": 0.27122464312546957
+    }
+   },
+   "hcr": {
+    "raw": {
+     "auc": 0.9728618421052632,
+     "recall": 1.0,
+     "fpr": 0.21052631578947367,
+     "precision_at_3pct": 0.12808988764044946
+    },
+    "tempo": {
+     "auc": 0.9647752192982456,
+     "recall": 1.0,
+     "fpr": 0.3881578947368421,
+     "precision_at_3pct": 0.07379834924745104
+    },
+    "tempo+std": {
+     "auc": 0.9666940789473685,
+     "recall": 0.7083333333333334,
+     "fpr": 0.006578947368421052,
+     "precision_at_3pct": 0.769047619047619
+    },
+    "self-calibrated": {
+     "auc": 0.9864309210526315,
+     "recall": 0.9166666666666666,
+     "fpr": 0.039473684210526314,
+     "precision_at_3pct": 0.418
+    },
+    "self-cal, 20 players": {
+     "auc": 0.9880756578947368,
+     "recall": 0.9166666666666666,
+     "fpr": 0.02631578947368421,
+     "precision_at_3pct": 0.5186104218362283
+    },
+    "trained on this game": {
+     "auc": 0.9751918859649122,
+     "recall": 0.7916666666666666,
+     "fpr": 0.03289473684210526,
+     "precision_at_3pct": 0.42671394799054374
+    }
+   }
+  },
+  "0.4": {
+   "flappy": {
+    "raw": {
+     "auc": 0.9504,
+     "recall": 0.64,
+     "fpr": 0.03428571428571429,
+     "precision_at_3pct": 0.3660130718954248
+    },
+    "tempo": {
+     "auc": 0.9346285714285715,
+     "recall": 0.44,
+     "fpr": 0.0,
+     "precision_at_3pct": 1.0
+    },
+    "tempo+std": {
+     "auc": 0.9540571428571428,
+     "recall": 0.76,
+     "fpr": 0.07428571428571429,
+     "precision_at_3pct": 0.24036144578313254
+    },
+    "self-calibrated": {
+     "auc": 0.9609142857142857,
+     "recall": 0.6,
+     "fpr": 0.02857142857142857,
+     "precision_at_3pct": 0.39375000000000004
+    },
+    "self-cal, 20 players": {
+     "auc": 0.9606857142857143,
+     "recall": 0.56,
+     "fpr": 0.011428571428571429,
+     "precision_at_3pct": 0.6024590163934427
+    },
+    "trained on this game": {
+     "auc": 0.9723428571428572,
+     "recall": 0.76,
+     "fpr": 0.03428571428571429,
+     "precision_at_3pct": 0.40672782874617736
+    }
+   },
+   "mario": {
+    "raw": {
+     "auc": 0.9794285714285714,
+     "recall": 0.88,
+     "fpr": 0.02857142857142857,
+     "precision_at_3pct": 0.48785638859556496
+    },
+    "tempo": {
+     "auc": 0.9574857142857143,
+     "recall": 0.8,
+     "fpr": 0.045714285714285714,
+     "precision_at_3pct": 0.3511705685618729
+    },
+    "tempo+std": {
+     "auc": 0.9712,
+     "recall": 0.96,
+     "fpr": 0.05714285714285714,
+     "precision_at_3pct": 0.3419267299864315
+    },
+    "self-calibrated": {
+     "auc": 0.9705142857142857,
+     "recall": 0.84,
+     "fpr": 0.017142857142857144,
+     "precision_at_3pct": 0.6024590163934426
+    },
+    "self-cal, 20 players": {
+     "auc": 0.9837714285714285,
+     "recall": 0.96,
+     "fpr": 0.07428571428571429,
+     "precision_at_3pct": 0.2855524079320113
+    },
+    "trained on this game": {
+     "auc": 0.9824,
+     "recall": 0.8,
+     "fpr": 0.022857142857142857,
+     "precision_at_3pct": 0.5198019801980198
+    }
+   },
+   "hcr": {
+    "raw": {
+     "auc": 0.992,
+     "recall": 0.84,
+     "fpr": 0.005714285714285714,
+     "precision_at_3pct": 0.8197026022304832
+    },
+    "tempo": {
+     "auc": 0.9414857142857143,
+     "recall": 0.88,
+     "fpr": 0.26857142857142857,
+     "precision_at_3pct": 0.09201354311890063
+    },
+    "tempo+std": {
+     "auc": 0.9844571428571428,
+     "recall": 0.72,
+     "fpr": 0.011428571428571429,
+     "precision_at_3pct": 0.6608391608391608
+    },
+    "self-calibrated": {
+     "auc": 0.9926857142857143,
+     "recall": 0.92,
+     "fpr": 0.011428571428571429,
+     "precision_at_3pct": 0.7134416543574594
+    },
+    "self-cal, 20 players": {
+     "auc": 0.9963428571428572,
+     "recall": 0.96,
+     "fpr": 0.017142857142857144,
+     "precision_at_3pct": 0.6339622641509434
+    },
+    "trained on this game": {
+     "auc": 0.9865142857142857,
+     "recall": 0.92,
+     "fpr": 0.04,
+     "precision_at_3pct": 0.41566265060240964
+    }
+   }
+  },
+  "0.8": {
+   "flappy": {
+    "raw": {
+     "auc": 0.9223521767381416,
+     "recall": 0.6842105263157895,
+     "fpr": 0.06172839506172839,
+     "precision_at_3pct": 0.2552933570389527
+    },
+    "tempo": {
+     "auc": 0.935672514619883,
+     "recall": 0.3157894736842105,
+     "fpr": 0.0,
+     "precision_at_3pct": 1.0
+    },
+    "tempo+std": {
+     "auc": 0.9296621182586094,
+     "recall": 0.6578947368421053,
+     "fpr": 0.06790123456790123,
+     "precision_at_3pct": 0.23056778503112196
+    },
+    "self-calibrated": {
+     "auc": 0.9293372319688109,
+     "recall": 0.5789473684210527,
+     "fpr": 0.043209876543209874,
+     "precision_at_3pct": 0.2929796678906122
+    },
+    "self-cal, 20 players": {
+     "auc": 0.9210526315789473,
+     "recall": 0.5,
+     "fpr": 0.012345679012345678,
+     "precision_at_3pct": 0.5560640732265446
+    },
+    "trained on this game": {
+     "auc": 0.9385964912280702,
+     "recall": 0.631578947368421,
+     "fpr": 0.05555555555555555,
+     "precision_at_3pct": 0.2601364913689282
+    }
+   },
+   "mario": {
+    "raw": {
+     "auc": 0.9532163742690059,
+     "recall": 0.6052631578947368,
+     "fpr": 0.043209876543209874,
+     "precision_at_3pct": 0.3022714981070849
+    },
+    "tempo": {
+     "auc": 0.9519168291098116,
+     "recall": 0.6842105263157895,
+     "fpr": 0.043209876543209874,
+     "precision_at_3pct": 0.32873718715854106
+    },
+    "tempo+std": {
+     "auc": 0.9569525666016894,
+     "recall": 0.6578947368421053,
+     "fpr": 0.030864197530864196,
+     "precision_at_3pct": 0.3973185088293002
+    },
+    "self-calibrated": {
+     "auc": 0.9670240415854451,
+     "recall": 0.7105263157894737,
+     "fpr": 0.018518518518518517,
+     "precision_at_3pct": 0.5426799007444169
+    },
+    "self-cal, 20 players": {
+     "auc": 0.9616634178037686,
+     "recall": 0.6052631578947368,
+     "fpr": 0.012345679012345678,
+     "precision_at_3pct": 0.6025876010781671
+    },
+    "trained on this game": {
+     "auc": 0.9623131903833658,
+     "recall": 0.6052631578947368,
+     "fpr": 0.030864197530864196,
+     "precision_at_3pct": 0.37753309916238853
+    }
+   },
+   "hcr": {
+    "raw": {
+     "auc": 0.9655620532813515,
+     "recall": 0.6052631578947368,
+     "fpr": 0.024691358024691357,
+     "precision_at_3pct": 0.4312167271043901
+    },
+    "tempo": {
+     "auc": 0.9759584145549057,
+     "recall": 0.9736842105263158,
+     "fpr": 0.1728395061728395,
+     "precision_at_3pct": 0.14837857909068405
+    },
+    "tempo+std": {
+     "auc": 0.9759584145549057,
+     "recall": 0.7894736842105263,
+     "fpr": 0.030864197530864196,
+     "precision_at_3pct": 0.4416843380793699
+    },
+    "self-calibrated": {
+     "auc": 0.9826185834957765,
+     "recall": 0.868421052631579,
+     "fpr": 0.024691358024691357,
+     "precision_at_3pct": 0.5210187772074589
+    },
+    "self-cal, 20 players": {
+     "auc": 0.9801819363222872,
+     "recall": 0.868421052631579,
+     "fpr": 0.024691358024691357,
+     "precision_at_3pct": 0.5210187772074589
+    },
+    "trained on this game": {
+     "auc": 0.975471085120208,
+     "recall": 0.631578947368421,
+     "fpr": 0.0,
+     "precision_at_3pct": 1.0
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "players": 180,
+ "attempts": 237770,
+ "sessions": 4111,
+ "days": 28,
+ "persona_stats": {
+  "speedrunner": {
+   "days_played": 0.7273809523809524,
+   "min_per_day": 17.775863497410885,
+   "session_min": 14.379081363550958,
+   "lives_per_session": 61.70225753395651,
+   "impulsive": 0.5937321421387608,
+   "chasing": 0.6988955282786935,
+   "persistence": 0.6725713143341927,
+   "late_share": 0.01979587028844607,
+   "progress": 0.41183220102212986,
+   "death_rate": 1.0,
+   "pb_rate": 0.05914945180376447,
+   "near_miss": 0.6714858759080904
+  },
+  "completionist": {
+   "days_played": 0.6916666666666667,
+   "min_per_day": 27.8114354925904,
+   "session_min": 21.58528413879844,
+   "lives_per_session": 40.63455609967777,
+   "impulsive": 0.6797172219362515,
+   "chasing": 0.7757807526296573,
+   "persistence": 0.6438511876992272,
+   "late_share": 0.030946336015722883,
+   "progress": 0.24105885172182376,
+   "death_rate": 0.45115607208228664,
+   "pb_rate": 0.0848650402661215,
+   "near_miss": 0.8510575058681565
+  },
+  "cautious casual": {
+   "days_played": 0.44523809523809527,
+   "min_per_day": 14.649892165787085,
+   "session_min": 12.955750715502631,
+   "lives_per_session": 35.11598993793731,
+   "impulsive": 0.4539567389545185,
+   "chasing": 0.5910921633521959,
+   "persistence": 0.5993503337117609,
+   "late_share": 0.025221956560338526,
+   "progress": 0.33862743983627014,
+   "death_rate": 0.8720269860870294,
+   "pb_rate": 0.10208479880502894,
+   "near_miss": 0.7477416319789116
+  },
+  "frustrated novice": {
+   "days_played": 0.45595238095238094,
+   "min_per_day": 9.461272852705228,
+   "session_min": 8.485452886833198,
+   "lives_per_session": 31.763701770451778,
+   "impulsive": 0.5171550816203518,
+   "chasing": 0.8029988960529265,
+   "persistence": 0.6355573040180459,
+   "late_share": 0.0052631514876418,
+   "progress": 0.3599490007177536,
+   "death_rate": 1.0,
+   "pb_rate": 0.10106116523169417,
+   "near_miss": 0.9137066571019332
+  },
+  "near-miss chaser": {
+   "days_played": 0.7595238095238095,
+   "min_per_day": 28.40969071412915,
+   "session_min": 20.570454065484977,
+   "lives_per_session": 90.30453220099272,
+   "impulsive": 0.8101501367836101,
+   "chasing": 0.9995857034131869,
+   "persistence": 0.7256353389115507,
+   "late_share": 0.20303984414221946,
+   "progress": 0.3886317698152106,
+   "death_rate": 1.0,
+   "pb_rate": 0.04308261715215612,
+   "near_miss": 0.7768157249285899
+  },
+  "jackpot chaser": {
+   "days_played": 0.7904761904761904,
+   "min_per_day": 36.623873879565856,
+   "session_min": 27.578338987789266,
+   "lives_per_session": 59.0723053053656,
+   "impulsive": 0.8237953939720265,
+   "chasing": 0.9648501539214749,
+   "persistence": 0.7256238159865396,
+   "late_share": 0.2072307265612636,
+   "progress": 0.23203347576517017,
+   "death_rate": 0.590146812228081,
+   "pb_rate": 0.057473355574883936,
+   "near_miss": 0.8377857337685123
+  }
+ },
+ "separability": {
+  "method": "leave-one-out nearest centroid on standardised 28-day markers plus gameplay features (observables only)",
+  "accuracy": 0.8333333333333334,
+  "chance": 0.16666666666666666,
+  "labels": [
+   "speedrunner",
+   "completionist",
+   "cautious casual",
+   "frustrated novice",
+   "near-miss chaser",
+   "jackpot chaser"
+  ],
+  "confusion": [
+   [
+    27,
+    0,
+    2,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    24,
+    1,
+    0,
+    0,
+    5
+   ],
+   [
+    4,
+    0,
+    20,
+    6,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    29,
+    0,
+    0
+   ],
+   [
+    2,
+    0,
+    0,
+    0,
+    28,
+    0
+   ],
+   [
+    0,
+    8,
+    0,
+    0,
+    0,
+    22
+   ]
+  ]
+ }
+}

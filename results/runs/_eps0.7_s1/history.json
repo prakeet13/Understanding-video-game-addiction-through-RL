@@ -1,0 +1,112 @@
+[
+  {
+    "step": 40000,
+    "mean_reward": -0.111,
+    "max_reward": 1.16,
+    "mean_score": 0.16,
+    "max_score": 1,
+    "episodes": 755,
+    "policy_loss": 0.3644,
+    "value_loss": 0.0223,
+    "entropy": 0.1863
+  },
+  {
+    "step": 80000,
+    "mean_reward": 12.591,
+    "max_reward": 66.44,
+    "mean_score": 9.48,
+    "max_score": 49,
+    "episodes": 970,
+    "policy_loss": -0.1094,
+    "value_loss": 0.8947,
+    "entropy": 0.2052
+  },
+  {
+    "step": 120000,
+    "mean_reward": 1.914,
+    "max_reward": 5.1,
+    "mean_score": 1.64,
+    "max_score": 4,
+    "episodes": 1294,
+    "policy_loss": 0.0209,
+    "value_loss": 1.9758,
+    "entropy": 0.1549
+  },
+  {
+    "step": 160000,
+    "mean_reward": -0.359,
+    "max_reward": -0.35,
+    "mean_score": 0.0,
+    "max_score": 0,
+    "episodes": 1575,
+    "policy_loss": -0.3297,
+    "value_loss": 0.0461,
+    "entropy": 0.3947
+  },
+  {
+    "step": 200000,
+    "mean_reward": -0.323,
+    "max_reward": -0.2,
+    "mean_score": 0.0,
+    "max_score": 0,
+    "episodes": 2222,
+    "policy_loss": -0.0205,
+    "value_loss": 0.0254,
+    "entropy": 0.2097
+  },
+  {
+    "step": 240000,
+    "mean_reward": 17.571,
+    "max_reward": 71.88,
+    "mean_score": 13.16,
+    "max_score": 53,
+    "episodes": 2397,
+    "policy_loss": -0.3891,
+    "value_loss": 0.2584,
+    "entropy": 0.0906
+  },
+  {
+    "step": 280000,
+    "mean_reward": -0.365,
+    "max_reward": -0.35,
+    "mean_score": 0.0,
+    "max_score": 0,
+    "episodes": 2866,
+    "policy_loss": 0.0169,
+    "value_loss": 0.0058,
+    "entropy": 0.1893
+  },
+  {
+    "step": 320000,
+    "mean_reward": -0.35,
+    "max_reward": -0.35,
+    "mean_score": 0.0,
+    "max_score": 0,
+    "episodes": 3482,
+    "policy_loss": -0.0096,
+    "value_loss": 0.0012,
+    "entropy": 0.1477
+  },
+  {
+    "step": 360000,
+    "mean_reward": -0.35,
+    "max_reward": -0.35,
+    "mean_score": 0.0,
+    "max_score": 0,
+    "episodes": 4097,
+    "policy_loss": -0.351,
+    "value_loss": 0.0002,
+    "entropy": 0.1353
+  },
+  {
+    "step": 400000,
+    "mean_reward": -0.305,
+    "max_reward": 1.01,
+    "mean_score": 0.02,
+    "max_score": 1,
+    "episodes": 4706,
+    "policy_loss": -0.2952,
+    "value_loss": 0.0739,
+    "entropy": 0.2302
+  }
+]

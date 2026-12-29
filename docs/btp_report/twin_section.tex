@@ -1,0 +1,88 @@
+The last test puts the whole idea together, the way a game company could use
+it: start from nothing but a player's own data, build a \emph{twin} of the
+player, find what drives their long sessions, and choose a reasonable
+restriction for them. We ran it on 18 synthetic players (three of each persona
+in Table~\ref{tab:personas}), because only with synthetic players can every
+step be checked against the hidden truth.
+
+\paragraph{What the pipeline sees.} One telemetry file per player, of the kind
+games already keep: the gameplay frames of 25 lives (the game's memory values
+and the button pressed at each step), and 28 days of session logs. As in live
+games, the restart delay, bonus rate and break prompts varied at random from
+session to session as routine A/B tests. The pipeline never sees the player's
+persona or any of their hidden settings.
+
+\paragraph{The twin has two halves.} A \emph{gameplay twin} is trained by
+behavioural cloning on the frames, so it presses buttons the way this player
+does. A \emph{decision twin} is the session forecaster of this chapter, fitted
+to the player's log, so it predicts when they go again. The twin then plays all
+54 versions of the game (3 levels, 2 starting power-ups, 3 bonus rates, 3
+restart delays), and for each version predicts the chance that a session runs
+past 30 minutes. A restriction may change only the restart delay and the bonus
+rate; making the game harder to end play is ruled out. The pipeline picks the
+mildest restriction that brings the predicted chance down to 10\%.
+
+\begin{table}[h]
+\centering\small
+\caption{How well the twin predicts each player's chance of a session over 30 minutes, across the 54 versions of the game (18 players).}
+\label{tab:twin}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Prediction made from & Average error in the & Ranking of the 54 \\
+ & chance of a long session & versions (agreement) \\
+\midrule
+Population model only (no personal data) & 0.154 & 0.89 \\
+Personal decisions, average gameplay & 0.095 & 0.87 \\
+\textbf{Full twin (clone + personal decisions)} & \textbf{0.105} & \textbf{0.88} \\
+Personal decisions, true gameplay & 0.094 & 0.89 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The clones play like their players.} Comparing how often each
+button is pressed, a clone's distance from its player was 0.04 (median), no
+more than the 0.05 between two halves of the player's own play, and far below
+the 0.83 between different play styles. Death rates matched as well.
+
+\paragraph{Personal data tells how much risk, not which setting.} With the
+player's own data the error in predicting their chance of a long session fell
+by about a third, from 0.154 to 0.105 (Table~\ref{tab:twin}), and replacing the
+player's true gameplay with the clone's added almost nothing (0.105 against
+0.094). But the \emph{ranking} of the 54 versions was about as good from the
+population model alone (0.89), because level and power-up change everyone's
+play in the same way.
+
+\begin{table}[h]
+\centering\small
+\caption{Restrictions, judged on the real (hidden) players. ``Within target'' means a chance of a session over 30 minutes of about 10\% or less. Mild rule: 3 s restart delay; strict rule: 10 s delay and no bonus rewards.}
+\label{tab:restrict}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Policy & Within & Of the 11 who & Changes, for & Enjoyment \\
+ & target & needed help & those needing none & vs stock \\
+\midrule
+No restriction & 44\% & 9\% & 0.0 & 100\% \\
+Mild rule for all & 39\% & 0\% & 1.0 & 84\% \\
+Strict rule for all & 72\% & 55\% & 3.0 & 57\% \\
+\textbf{Personalised, from the twin} & \textbf{61\%} & \textbf{36\%} & \textbf{0.3} & \textbf{85\%} \\
+Best possible (knows the truth) & 78\% & 64\% & 0.0 & 83\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Personal restrictions beat one mild rule, short of the best
+possible.} Restrictions chosen from the twin kept 61\% of players within target
+at 85\% of stock enjoyment, against 39\% for the same mild rule for everyone at
+a similar enjoyment, and they left the game almost untouched for players who did
+not need help (Table~\ref{tab:restrict}). The same strict rule for everyone
+reached 72\%, but cut enjoyment to 57\% and changed every player's game. The
+twin fell short of the best possible (78\%) because it under-estimated the risk
+of some players who needed help, and so left their game unchanged. Even the best
+possible restriction helps only 64\% of those players: for the rest, a cooldown
+and fewer rewards are not enough, and the time limit itself does the work.
+
+\keypoint{\textbf{What this shows.} From a player's own telemetry the pipeline
+builds a faithful clone, predicts that player's risk better than a model of the
+average player, and chooses gentler, more targeted restrictions than one rule
+for everyone. It does not yet match the best possible choice, and every number
+here rests on modelled decisions.}

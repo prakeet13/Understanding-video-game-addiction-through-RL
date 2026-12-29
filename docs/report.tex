@@ -1,0 +1,983 @@
+% Flappy Bird findings report.
+% Build:  pdflatex -interaction=nonstopmode report.tex   (run twice)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=23mm,bottom=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{1A1D23}
+\definecolor{muted}{HTML}{5C6472}
+\definecolor{rule}{HTML}{C9CFD9}
+\definecolor{green}{HTML}{2F6B4F}
+\definecolor{brick}{HTML}{9C4A3A}
+\definecolor{wash}{HTML}{F3F5F9}
+
+\color{ink}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{15pt}{5pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=3pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.22}
+% Long unbreakable typewriter paths (scripts/hcr_separability.py) push lines
+% past the margin; let TeX stretch interword space in a final pass instead.
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\note}[1]{{\small\itshape\color{muted}#1\par}}
+\newcommand{\finding}[1]{\vspace{3pt}\noindent\fcolorbox{rule}{wash}{%
+  \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule}\small #1\end{minipage}}
+  \vspace{4pt}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Replicating player-behaviour imitation\\[2pt]
+   in Flappy Bird\par}
+  \vspace{6pt}
+  {\color{muted}\small After Gharbi, Elaachak \& Fennan, \emph{Replicating Video
+   Game Players' Behavior Through Deep Reinforcement Learning Algorithms},
+   JATIT \textbf{102}(15), 2024\par}
+  \vspace{7pt}
+  {\small\textbf{Prakeet Reddy} \ 2023EE10482 \hspace{2em}
+         \textbf{Atiksh Agarwal} \ 2023EE10674 \hspace{2em}
+         {\color{muted}21 September 2026}\par}
+\end{center}
+\vspace{2pt}
+{\color{rule}\hrule height 0.6pt}
+\vspace{10pt}
+
+\section*{Summary}
+
+We set out to replicate a study that trains reinforcement- and
+imitation-learning agents to copy human Flappy Bird players, and then to extend
+it: use the resulting human-like agent as an instrument for measuring which
+design features make a game compulsive. Four findings came out, and three of
+them concern how the work is evaluated rather than how it is trained.
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.8em,itemsep=4pt]
+  \item The paper's PPO clip range of $\varepsilon = 0.7$ makes training
+    unstable, and the statistic the paper selects hyper-parameters by cannot
+    see the instability.
+  \item The similarity measures used to demonstrate imitation have almost no
+    discriminative power. An agent whose \emph{only} objective was to copy one
+    specific demonstrator is statistically indistinguishable from one that
+    copied a different demonstrator.
+  \item Behavioural cloning, evaluated greedily, produces an agent
+    substantially better than the human it cloned, so ``the agent imitates the
+    player'' and ``the agent plays like the player'' come apart.
+  \item A synthetic retention model, added to make the engagement index
+    interpretable in games-played, measures score variance rather than
+    frustration, and inverts its own prediction on our builds.
+\end{enumerate}
+
+\vspace{3pt}
+\note{All numbers below come from \texttt{results/} and are reproducible from
+the scripts named in each section. Generated tables are in
+\texttt{docs/results.pdf}, rebuilt by \texttt{scripts/report.py}.}
+
+% ==================================================================
+\section{Setup}
+
+A dependency-light Python port of Flappy Bird keeps the paper's interface shape:
+an eight-dimensional vector observation and a single discrete action. Tables
+1--4 of the paper are transcribed verbatim into \texttt{configs/}, and one
+trainer implements all four algorithms --- A2C is PPO with one epoch and no
+clipping, BC adds a cross-entropy term against the demonstrations, GAIL adds a
+learned reward. Demonstrations are synthesised by a scripted controller with a
+tunable mistiming rate, giving a strong run (\texttt{demo\_1}, about 22 pipes)
+and a weak one (\texttt{demo\_2}, about 3), in three lanes through the gap.
+
+\note{Recording genuine human demonstrations is outstanding and is the one task
+that cannot be automated. Finding 2 indicates it will not change the imitation
+result, but it is required before any claim about human behaviour is made.}
+
+% ==================================================================
+\section{Finding 1: the clip range, and the statistic that hides it}
+
+Brains 2--6 of the paper's Table 1 use a PPO clip range of $\varepsilon = 0.7$,
+against a conventional $0.1$--$0.3$. Two seeds per arm at 400k steps, everything
+else fixed (\texttt{scripts/\_eps\_check.py}):
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+\textbf{Arm} & \textbf{Final mean score} & \textbf{Best score} &
+\textbf{Highest avg reward} & \textbf{Best episode} & \textbf{Collapses} \\
+\midrule
+$\varepsilon = 0.2$, seed 0 & 30.18 & 123 & 17.44 & 167.05 & \textbf{0} \\
+$\varepsilon = 0.2$, seed 1 & 59.20 & 210 & 33.17 & 285.06 & \textbf{0} \\
+$\varepsilon = 0.7$, seed 0 &  1.42 & 213 &  5.03 & \textbf{289.13} & 3 \\
+$\varepsilon = 0.7$, seed 1 &  0.02 & 119 &  3.70 & 161.50 & 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+At $\varepsilon = 0.2$ the agent learns monotonically and keeps what it learns.
+At $0.7$ it reaches a comparable peak --- in fact the single best episode of all
+four runs, 289.13 --- then loses it, three times per run, ending near zero.
+
+\finding{\textbf{The reporting consequence.} The paper's headline statistic
+throughout Tables 5--12 is the \emph{highest} reward or highest average reward.
+That is a peak statistic and it cannot separate these rows: ranked by best
+episode, the $\varepsilon = 0.7$ arm \emph{wins}. A hyper-parameter sweep scored
+on peak reward will therefore select the configuration that cannot hold what it
+learns --- and every value the paper selects across Tables 5--12 was selected by
+that criterion.}
+
+Every run summary therefore reports the final-window mean reward and mean score
+alongside the paper's highest-average reward, and imitation is evaluated on the
+final policy rather than on the best checkpoint.
+
+\note{Open decision: \texttt{configs/ppo.yaml} still ships $\varepsilon = 0.7$,
+faithful to the paper. Whether to replicate-then-correct or correct outright
+should be stated explicitly in the final write-up.}
+
+% ==================================================================
+\section{Finding 2: the similarity measures do not discriminate}
+
+\subsection{A score needs a null band}
+
+The paper reports cosine similarities and Dice coefficients in the 65--98 range
+and reads them as evidence of imitation. A similarity score is meaningless
+without knowing what an \emph{unrelated} player scores. We measured that
+(\texttt{scripts/null\_band.py}), holding the environment fixed so every arm
+plays the same 24 pipe layouts and only the controller varies.
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+\textbf{Compared against} & \textbf{vs low} & \textbf{vs mid} & \textbf{vs high} \\
+\midrule
+the same player, a different sitting \emph{(ceiling)} & 81.52 & 80.29 & 79.92 \\
+the weak player, \texttt{demo\_2}                      & 76.24 & 76.99 & 77.25 \\
+random taps at a matched rate \emph{(floor)}           & 71.52 & 72.23 & 72.43 \\
+never tapping at all                                   & 68.71 & 68.45 & 67.59 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+The entire usable range of cosine similarity in this game is about eight points,
+from 72 for a random flapper to 80.7 for a player against themselves. Scores in
+the high seventies are not evidence of anything on their own.
+
+\subsection{The agents do not match their own demonstrator}
+
+Three BC + PPO brains at the paper's full Table 3 budget, one per play style.
+They play well --- 120 to 156 pipes, routinely hitting the 10\,000-frame episode
+cap. Margin is how much more each resembles \emph{its own} demonstrator than the
+best of the other two, over six fresh draws of the reference players.
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+\textbf{Brain} & \textbf{Final mean score} & \textbf{Margin} & \textbf{s.d.} &
+\textbf{$t$} \\
+\midrule
+\texttt{bc500-low}  & 137.14 & $-0.04$ & 0.43 & $-0.22$ \\
+\texttt{bc500-mid}  & 156.44 & $-0.43$ & 0.60 & $-1.74$ \\
+\texttt{bc500-high} & 120.80 & $+0.18$ & 0.44 & $+1.02$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+None is distinguishable from zero, against a band eight points wide.
+
+\subsection{The control: is it the objective, or the measure?}
+
+The obvious explanation is the objective. The paper's Table 3 sets
+\texttt{behavioral\_cloning.strength} to $0.3$ against a full extrinsic reward,
+making BC a mild prior rather than an objective: once PPO finds a policy better
+than the demonstration, it leaves the demonstration behind. That is consistent
+with agents clearing 137 pipes where the demonstrator dies at 22.
+
+To separate the two explanations we built a pure-imitation arm
+(\texttt{configs/bc\_pure.yaml}): extrinsic strength $0$, so the advantage
+collapses to zero, and no entropy bonus. These agents have no way to discover
+that flying better scores more. Copying is all they can do.
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+\textbf{Brain (reward off)} & \textbf{Mean score} & \textbf{Margin} &
+\textbf{s.d.} & \textbf{$t$} \\
+\midrule
+\texttt{bcpure-low}  & 36.09 & $+0.02$ & 0.56 & $+0.07$ \\
+\texttt{bcpure-mid}  & 36.23 & $-0.56$ & 0.65 & $-2.12$ \\
+\texttt{bcpure-high} & 26.29 & $+0.14$ & 0.48 & $+0.71$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+Still nothing. The raw scores show why:
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+& \textbf{vs low} & \textbf{vs mid} & \textbf{vs high} \\
+\midrule
+\texttt{bcpure-low}  & 81.10 & 81.40 & 80.27 \\
+\texttt{bcpure-mid}  & 81.12 & 81.44 & 80.38 \\
+\texttt{bcpure-high} & 80.95 & 81.82 & 80.68 \\
+\midrule
+spread across brains & 0.17 & 0.41 & 0.41 \\
+column mean & 81.06 & 81.55 & 80.44 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+Variation across \emph{brains} is 0.17 to 0.41 points. Variation across
+\emph{reference players} is 1.11. The score is determined by who you compare
+against, not by who the agent copied.
+
+\finding{\textbf{The measure is the problem, not the objective.} An agent that
+did nothing but clone demonstrator A is indistinguishable, by these measures,
+from one that cloned demonstrator B. Two consequences follow. Recording genuine
+human demonstrations will not produce a positive margin, and neither will
+training longer. The fix has to be in the measurement.}
+
+\subsection{And the separation statistic was flattered by its sample}
+
+The matched-versus-mismatched table first rested on three matched and six
+mismatched pairs, where the pooled variance in Cohen's $d$ is estimated from
+almost nothing. Taking four independent rollout batches per brain
+(\texttt{evaluate.py -{}-repeats 4}) raises that to twelve and twenty-four:
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+\textbf{Metric} & \textbf{3 / 6 pairs} & \textbf{12 / 24 pairs} &
+\textbf{Matched $-$ mismatched} \\
+\midrule
+\texttt{values\_similarity\_short}   & 1.871 & 1.112 & $+0.18$ on 0--100 \\
+\texttt{manhattan2}                  & 0.719 & 0.936 & $-0.07$ \\
+\texttt{euclidean\_distance\_wNorm}  & 0.494 & 0.688 & $-0.02$ \\
+\texttt{dice\_coefficient}           & 0.181 & 0.371 & $+0.07$ \\
+\texttt{mahalanobis\_dist}           & 0.343 & 0.118 & $-0.003$ \\
+\texttt{cosine\_similarity}          & $-0.207$ & 0.106 & $+0.03$ \\
+\texttt{dtw\_distance}               & 0.163 & 0.063 & $-0.001$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+The headline separation falls from 1.87 to 1.11, which is what a $d$ computed
+from three points does when it is given more. Every metric is now nominally
+positive, but the third column is the one that matters: the actual gap between a
+matched and a mismatched pair is at most $0.18$ points on a 0--100 scale. The
+36 pairs are also not independent --- they come from three brains and three
+demonstrators --- so even this overstates. The replicated margin test above,
+which resamples the reference players and reports a $t$, remains the honest
+version, and it says zero.
+
+\subsection{Why: the game admits one viable line}
+
+A flap sets vertical velocity to $-9$ against gravity $+1$, so every tap buys the
+same $\approx 45$\,px arc, while a 100\,px gap with a 24\,px bird leaves about
+38\,px of slack. Only flap lanes between roughly $0.0$ and $0.35$ half-gaps
+survive at all. The three ``play styles'' therefore differ by about 14\,px of
+mean height inside a 100\,px gap, and any competent player is in the same narrow
+corridor doing much the same thing.
+
+\finding{This makes the paper's Sec.~5.3 comparison \textbf{underdetermined
+rather than wrong}: Flappy Bird may simply not admit three distinguishable play
+styles. Our metric definitions are reconstructions --- the paper does not publish
+its formulas --- but the corridor is a property of the game and would constrain
+any measure computed on state trajectories. The companion Hill Climb Racing
+report tests this directly, and finds that a game with a richer action space
+does admit separable styles.}
+
+% ==================================================================
+\section{Finding 3: the clone outperforms the demonstrator}
+
+The pure-imitation agents above average 26 to 36 pipes, and one run reached 244.
+Their demonstrator averages about 22. With the environment reward switched off
+entirely, cloning alone produced a player better than the human it copied.
+
+Behavioural cloning learns the mapping from observation to action, and
+evaluating it greedily executes that mapping without the demonstrator's
+mistimed taps. The clone inherits the strategy and discards the error rate. Real
+human demonstrations have the same property, and arguably more of it.
+
+\finding{Any claim that an agent ``imitates human behaviour'' has to account for
+the clone being systematically better than the human. Skill and style are
+separable, and only one of them survives cloning.}
+
+\subsection{At a matched budget}
+
+The comparison above is only meaningful if every arm trained for the same time.
+All five arms below ran 500{,}000 steps on the vanilla build, same network,
+same seed; the three BC rows differ only in which demonstrator anchored them
+(\texttt{scripts/train.py}, configs \texttt{bc\_ppo}, \texttt{gail\_ppo},
+\texttt{ppo}, \texttt{a2c}):
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+\textbf{Arm (500k steps)} & \textbf{Final mean score} & \textbf{Best score} &
+\textbf{Highest avg reward} & \textbf{Episodes} \\
+\midrule
+BC+PPO, \texttt{mid} anchor  & \textbf{156.44} & 276 & 145.81 & 1{,}114 \\
+BC+PPO, \texttt{low} anchor  & 137.14 & 276 & 134.95 & 1{,}168 \\
+BC+PPO, \texttt{high} anchor & 120.80 & 276 & 119.59 & 1{,}281 \\
+GAIL+PPO                     & 112.22 & 276 &  71.42 & 1{,}969 \\
+PPO alone                    &   7.92 & 239 &   2.21 & 6{,}242 \\
+A2C                          &   0.00 &   1 &  $-0.42$ & 18{,}975 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+The ordering is unambiguous and the gaps are large. Anchoring PPO to a
+demonstration is worth a factor of $\sim$$17$ over the same algorithm without
+one, at identical cost. GAIL recovers most of that but not all: learning the
+reward from the demonstrations is strictly harder than being told the actions,
+and it pays about 28\% of the final score for the privilege. A2C never leaves
+the ground --- 18{,}975 episodes in the same budget means it died almost
+immediately, every time, for the whole run.
+
+Two cautions against over-reading the table. The 276 ceiling shared by four
+arms is the episode cap, not a skill plateau, so the best-score column
+saturates and should not be used to rank them. And the episode count is a
+better progress signal than any reward statistic here: an arm that is learning
+plays fewer, longer episodes, which is visible in the monotone descent from
+1{,}114 to 18{,}975 down the table.
+
+\finding{At a matched 500k budget the imitation-anchored arms beat pure
+reinforcement learning by more than an order of magnitude, and the gap is
+larger than any difference the paper's hyper-parameter sweeps produce. The
+demonstration, not the tuning, is what makes this task learnable.}
+
+% ==================================================================
+\section{Finding 4: the retention model measures variance, not frustration}
+
+The engagement index is a weighted sum of eight z-scored behavioural statistics,
+which is hard to interpret. A synthetic churn model was proposed to convert it
+into something concrete --- games played before quitting. A simulated player
+tracks their best run so far, and quits after $K = 5$ consecutive runs scoring at
+or below $\alpha = 0.20$ of that best.
+
+Implemented (\texttt{flappy.engagement.session\_length}) and measured on six
+builds, 60 runs each:
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+\textbf{Build} & \textbf{Mean score} & \textbf{s.d.} &
+\textbf{Session games} & \textbf{Churn rate} \\
+\midrule
+\texttt{gap\_shrink}$=3.0$ (steep ramp) &   8.6 &  3.6 & \textbf{60.0} & 0.00 \\
+\texttt{flat} (deliberately dull)       & 153.7 & 69.8 & \textbf{60.0} & 0.00 \\
+\texttt{maxed} (built to be compulsive) &  12.7 &  7.9 & 59.6 & 0.01 \\
+\texttt{pipe\_gap}$=150$ (easy)         & 139.8 & 93.2 & 59.6 & 0.01 \\
+\texttt{pipe\_gap}$=80$ (hard)          &   9.6 &  9.7 & 44.6 & 0.62 \\
+vanilla                                 &  13.8 & 12.7 & 42.5 & 0.64 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+The model's own worked example predicts that an aggressive difficulty ramp
+produces short sessions of six to eight games. It produces \textbf{sixty, with
+zero churn} --- the maximum possible, and the most retentive build in the set.
+The deliberately dull build scores maximally too.
+
+The reason is the anchor. Expectation is the all-time best, which ratchets
+monotonically and is set by the tail of the distribution, so one lucky run
+permanently raises the bar. High-variance builds churn; uniformly mediocre
+builds never do. The steep ramp compresses scores to a standard deviation of
+3.6, so the peak never gets far from typical and the rule never fires.
+
+Anchoring on the median of recent runs instead is the more defensible reading of
+the frustration literature, but at $\alpha = 0.20$ it never fires at all. Sweeping
+the threshold, the spread across all six builds is $0.1$ games at $\alpha = 0.3$,
+$1.9$ at $0.5$, $4.1$ at $0.7$ and $9.0$ at $0.9$ --- discrimination appears only
+when ``frustrating'' means ``slightly below my recent median'', at which point
+the metric is reading run-to-run noise.
+
+\subsection{Replacing the cliff with a survival model}
+
+The streak rule has an obvious suspect: the ratchet. So we replaced it with a
+smooth quit hazard (\texttt{flappy.engagement.hazard\_session\_length}). The
+player holds an exponentially-weighted expectation $E$ of their own score, and
+after each run of score $s$,
+\[
+  d = \max\!\left(0,\ \frac{E - s}{E + 1}\right), \qquad
+  h = h_0 + k\,d ,
+\]
+stopping with probability $h$. There is no all-time peak, no streak counter and
+no cliff: a run that meets expectation contributes nothing, and one lucky run
+cannot poison the rest of the session. The sensitivity $k$ still cannot be
+fitted without human data, so it is swept rather than defended.
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+\textbf{Build} & \textbf{c.v.} & $k = 1$ & $k = 2$ & $k = 3$ & $k = 8$ \\
+\midrule
+\texttt{flat} (dull)          & 0.45 & 5.2 & 4.3 & \textbf{4.1} & 3.6 \\
+\texttt{gap\_shrink}$=3.0$    & 0.44 & 6.0 & 4.0 & \textbf{3.8} & 3.3 \\
+\texttt{maxed}                & 0.64 & 4.7 & 3.4 & 3.5 & 3.2 \\
+\texttt{pipe\_gap}$=150$      & 0.71 & 4.0 & 3.4 & 3.3 & 3.1 \\
+\texttt{vr\_multiplier}$=5$   & 0.89 & 4.5 & 3.3 & 3.3 & 3.1 \\
+\texttt{pipe\_gap}$=80$       & 0.80 & 4.7 & 3.5 & 3.2 & 3.2 \\
+vanilla                       & 0.87 & 4.5 & 3.3 & 3.2 & 3.1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+The same two builds come out on top, and the ordering barely separates: 3.1 to
+4.1 games across the whole set at $k = 3$. Kendall's $\tau$ between the rankings
+at adjacent sensitivities falls as low as $0.43$, so the order is partly a
+property of the parameter rather than of the builds.
+
+Correlating session length against the coefficient of variation of each build's
+scores settles what it is measuring:
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+\textbf{Sensitivity $k$} & 1 & 2 & 3 & 5 & 8 \\
+\midrule
+Pearson $r$ (c.v., session length)  & $-0.75$ & $-0.90$ & $-0.92$ & $-0.87$ & $-0.74$ \\
+Spearman                            & $-0.71$ & $-0.82$ & $-0.82$ & $-0.86$ & $-0.71$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\finding{\textbf{This is structural, not a flaw in either rule.} Any model that
+defines frustration as ``this run fell below what I expected of myself'' has an
+expected disappointment proportional to the dispersion of the score
+distribution. Two quite different formulations --- a streak against a ratchet and
+a smooth survival hazard --- both land at $|r| \approx 0.9$ against the
+coefficient of variation, and both rank the same low-variance builds first. A
+synthetic churn rule built on within-player score comparison \emph{is} a
+variance measure wearing a retention unit.}
+
+\subsection{What this means for replacing human telemetry}
+
+The model was proposed as a stand-in for human playtest data --- measure session
+length in simulation instead of recruiting players. It cannot serve that role.
+It does not measure retention; it measures score dispersion, which the index
+already reports directly as \texttt{session\_cv} at weight $0.5$. Reporting it
+as ``games before quitting'' would claim a quantity we did not measure.
+
+A retention proxy that added information would have to be driven by something
+that does \emph{not} reduce to score dispersion --- near-miss rate, payout
+surprise, the ``so close'' death. The next subsection builds exactly that, on
+the instruction that the model is to stand in for human data whatever its
+limitations. It does not rescue the approach, but it fails in a more
+informative way.
+
+\note{Cost, for completeness. Simulating 100 sessions of up to 100 runs each is
+10,000 episodes per build, nineteen hours for a single row of a sweep at seven
+seconds an episode. Since both rules only read the sequence of scores,
+resampling the scores already collected gives the same statistic for free, with
+a spread across resamples as an error bar. Both implementations do that.}
+
+\subsection{The multi-channel synthetic playtester}
+
+The score-only hazard fails because disappointment defined against one's own
+expectation \emph{is} dispersion. The fix is to let the texture of a run push
+back against its score. After run $i$,
+\[
+h \;=\; h_0 \;+\; a\,d \;+\; f\,i \;-\; g\,(n\,\mathrm{nearmiss} + j\,\mathrm{jackpot} + c\,\mathrm{nearde\-ath}),
+\]
+clipped to $[0,1]$. The last three terms are the behavioural near-miss effect:
+an outcome that fell just short is more motivating than a comfortable one, and
+a build that manufactures those moments should hold a player through runs a
+score-only model would have them abandon. Implemented as
+\texttt{engagement.player\_session\_length}, driven by per-run features from
+\texttt{episode\_experience}, and run by \texttt{scripts/churn.py}.
+
+At the literature-plausible coefficients it changes nothing: Spearman $-1.00$
+against score dispersion, identical to the score-only model. The reason is
+arithmetic. Disappointment carries weight $3.0$ and ranges over $[0,1]$; the
+near-miss rate carries $0.18$ and ranges over $[0, 0.24]$. The new channels are
+two orders of magnitude too weak to be heard.
+
+Raising their gain $g$ makes them audible --- and shows that the model has no
+answer of its own:
+
+\begin{center}\small
+\begin{tabular}{@{}r r r r r r r@{}}
+\toprule
+\textbf{Gain} $g$ & $\rho$ vs dispersion &
+\texttt{flat} & \texttt{gap150} & \texttt{maxed} & \texttt{ramp3.0} & \texttt{vanilla} \\
+\midrule
+ 1 & $-1.00$ & \textbf{7.20} & 4.32 & 4.32 & 4.79 & 3.17 \\
+ 3 & $-0.96$ & \textbf{7.74} & 4.57 & 4.72 & 6.11 & 3.16 \\
+ 6 & $-0.93$ & 7.74 & 6.53 & 6.78 & \textbf{10.09} & 3.58 \\
+10 & $-0.68$ & 7.74 & \textbf{12.94} & 10.96 & 10.58 & 4.40 \\
+15 & $-0.36$ & 7.63 & \textbf{15.76} & 12.28 & 11.12 & 4.34 \\
+25 & $-0.36$ & 7.88 & \textbf{16.74} & 13.13 & 11.35 & 4.55 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smallskip
+The dull build is the best retainer at $g=1$ and the fifth best at $g=25$. The
+correlation with dispersion runs from $-1.00$ to $-0.36$. Nothing in this
+project can choose $g$: that is the coefficient human telemetry would fit.
+
+\subsection{What the playtester can still be asked}
+
+A single session length is therefore not reportable. What is reportable is the
+set of orderings that survive the whole coefficient family. Running the model
+at six gains $\times$ three overall scales --- 18 settings --- and keeping only
+the pairwise orderings that never once reverse:
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+\textbf{Build} & \textbf{Best rank} & \textbf{Worst rank} & \textbf{Median} \\
+\midrule
+\texttt{ramp3.0}         & 1 & 4 & 2.0 \\
+\texttt{gap150} (roomy)  & 1 & 4 & 2.5 \\
+\texttt{flat} (dull)     & 1 & 6 & 3.0 \\
+\texttt{maxed}           & 1 & 4 & 3.0 \\
+\texttt{gap80} (tight)   & 3 & 6 & 5.0 \\
+\texttt{vr\_mult}$=5$    & 5 & 7 & 6.0 \\
+\texttt{vanilla}         & 6 & 7 & 7.0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smallskip
+Ten of twenty-one orderings never reverse (48\%). Four builds can each take
+first place depending on the coefficients, so the top of the table is not
+resolvable; the bottom is firm --- \texttt{vanilla} is last under every setting,
+and \texttt{maxed} outlasts both \texttt{gap80} and \texttt{vr\_mult}$=5$
+everywhere. This is the usable output of the substitute: not ``this build
+retains players for 7.2 games'' but ``this build outlasts that one under every
+setting of a player model nobody has calibrated''.
+
+\subsection{The substitute disagrees with the index}
+
+Asked to do the job it was built for --- validating the engagement index
+without human data --- it returns a negative result. Across the seven builds,
+index against playtester session length at default coefficients:
+\[
+r = -0.904, \qquad \rho = -0.857 .
+\]
+
+The builds the index calls most compulsive are the ones the simulated player
+abandons fastest. This is not evidence that the index is wrong. It is a
+consequence of both models reading the same statistic with opposite signs: the
+index rewards variance (\texttt{payout\_cv} at $1.0$, \texttt{score\_tail\_ratio}
+at $0.8$, \texttt{session\_cv} at $0.5$), and every churn rule built on
+within-player comparison punishes it.
+
+\finding{The synthetic playtester is delivered and documented, and its honest
+output is ten robust orderings rather than a retention number. It cannot
+adjudicate the index, because the disagreement between them is the sign of a
+single statistic --- and which sign is right is exactly the empirical question
+that only human telemetry answers.}
+
+\section{Finding 5: the near-miss channel was measuring the wrong instant}
+\label{sec:nearmiss}
+
+\texttt{near\_miss\_rate} carries the heaviest weight in the index, $1.0$,
+because the near-miss effect is the best-evidenced mechanism in the behavioural
+literature on compulsive play. It read $0.001$ on every build --- scripted
+agent, trained agent, easy build, brutal build alike. A channel that constant
+is not measuring a rare event; it is not measuring.
+
+Two faults, and they compound.
+
+\textbf{It sampled the wrong frame.} Clearance was recorded at the instant a
+pipe's trailing edge crossed the bird --- the moment of \emph{leaving} the gap.
+That is almost never the tightest point of the pass. A competent agent dives
+through the gap and is already recovering toward the centre by the time it
+exits, so the recorded clearance describes the exit rather than the risk taken.
+The fix tracks the minimum clearance across the whole traversal, which is the
+quantity the phrase ``near miss'' refers to.
+
+\textbf{The threshold was not comparable between builds.} The band was a fixed
+fraction of the half-gap. But the bird has a radius, so death occurs at
+clearance $1 - r/(\mathrm{gap}/2)$, which depends on the gap size: in a
+150\,px gap a bird at 0.8 of the half-gap is comfortably safe, and in an 80\,px
+gap it has already crashed. A fixed cut-off therefore means a different amount
+of danger in every build of a sweep whose main lever \emph{is} the gap size.
+The band is now expressed as a fraction of the fatal margin --- 0.85, meaning
+the bird came within 15\% of clipping the pipe --- so it denotes the same risk
+whatever the geometry.
+
+\begin{center}\small
+\begin{tabular}{@{}l r r@{}}
+\toprule
+& \textbf{Before} & \textbf{After} \\
+\midrule
+Range across builds, trained sweep & $0.000$--$0.007$ & $0.000$--$0.184$ \\
+Stock build (\texttt{vanilla})     & $0.001$ & $0.030$ \\
+Tightest gap (\texttt{pipe\_gap}$=80$) & $0.006$ & $0.184$ \\
+Steepest ramp (\texttt{gap\_shrink}$=3.0$) & $0.002$ & $0.127$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+The channel now responds to exactly the levers it should: tightening the gap
+and steepening the ramp are the two ways a designer manufactures near misses,
+and they are the two builds where it is highest.
+
+\finding{A metric that returns a near-constant across every condition is not
+evidence of a rare phenomenon --- it is a failed measurement, and it should be
+treated as a bug before it is treated as a result. This one sat at weight $1.0$
+in the index through an entire 44-build sweep, contributing nothing while
+appearing to contribute the most.}
+
+\note{The same class of fault appears twice more in this report, each time as a
+quantity that was technically computed and silently meaningless: scores pinned
+to the step cap (Section~\ref{sec:sixmetrics}) and a hazard ratio whose
+denominator was legitimately zero. Each was found by asking of a suspicious
+number not ``is it plausible'' but ``what would it look like if the instrument
+were broken''.}
+
+% ==================================================================
+
+\section{The addictive-feature probe}
+
+Nine design levers --- gap size, difficulty ramp, pace, gap unpredictability,
+payout schedule and its two parameters, streak bonus, loss penalty, survival
+drip --- swept one at a time, each build scored on eight behavioural statistics
+combined into a relative index.
+
+Three passes were run, and the differences between them are the result. A
+fixed-skill scripted player confirmed the pipeline but measured little: that
+controller ignores reward, so \texttt{death\_penalty} and \texttt{step\_reward}
+returned effect sizes of exactly zero. A trained pass --- a fresh BC\,+\,PPO
+agent at 150k steps for each of 44 builds --- fixed that. It was then run a
+second time after the near-miss channel was repaired (Section~\ref{sec:nearmiss}),
+because that channel carries the heaviest weight in the index and had been
+returning 0.001 on every build.
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r c@{}}
+\toprule
+\textbf{Lever} & \textbf{Scripted} & \textbf{Trained} &
+\textbf{Trained,} & \textbf{Rank} \\
+ & & \textbf{dead NM} & \textbf{live NM} & \\
+\midrule
+\texttt{pipe\_gap}             & 0.681 & 1.921 & \textbf{2.476} & 1 $\to$ 1 \\
+\texttt{vr\_multiplier}        & 0.818 & 1.395 & \textbf{1.468} & 2 $\to$ 2 \\
+\texttt{gap\_jitter}           & 0.766 & 0.746 & 0.698 & 4 $\to$ 3 \\
+\texttt{death\_penalty}        & 0.000 & 0.612 & 0.655 & 6 $\to$ 4 \\
+\texttt{pipe\_speed}           & 1.218 & 0.688 & 0.530 & 5 $\to$ 5 \\
+\texttt{gap\_shrink\_per\_score} & 0.972 & 0.896 & \textbf{0.422} & 3 $\to$ 6 \\
+\texttt{step\_reward}          & 0.000 & 0.461 & 0.374 & 8 $\to$ 7 \\
+\texttt{vr\_probability}       & 0.392 & 0.415 & 0.368 & 9 $\to$ 8 \\
+\texttt{combo\_bonus}          & 0.060 & 0.462 & \textbf{0.252} & 7 $\to$ 9 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+\textbf{Adapting to the build changes the answer.} Pace falls from first to
+fifth and gap size rises from fifth to first once the player retrains. A
+fixed-skill player is hurt by a faster game and cannot exploit a wider gap; a
+player who adapts converts the extra room into a much longer run --- 276 pipes
+at a 130\,px gap against 75.7 at the stock 100.
+
+\finding{\textbf{The scripted pass was not merely incomplete, it was
+misleading.} Its top-ranked lever is fifth once the player adapts, and two
+levers it scored at exactly zero place fourth and seventh. Any design
+conclusion drawn from a fixed-skill agent describes how a design treats a
+player who cannot learn.}
+
+\subsection{What repairing the near-miss channel changed}
+
+Across the sweep the channel now ranges over $0$ to $0.184$ where it previously
+ranged over $0$ to $0.007$ --- a factor of twenty-six. The top of the ranking
+is unaffected: \texttt{pipe\_gap} and \texttt{vr\_multiplier} lead in both
+passes, with larger effects in the repaired one. Difficulty and payout variance
+are the two levers that move the index, and that conclusion never depended on
+the broken channel.
+
+The difficulty ramp is where it matters. Its effect size more than halves,
+0.896 to 0.422, and it drops from third to sixth --- but the drop understates
+what happened, because the measurement also stopped being noise:
+
+\begin{center}\small
+\begin{tabular}{@{}r r r r r r@{}}
+\toprule
+\texttt{gap\_shrink} & \textbf{NM before} & \textbf{NM after} &
+\textbf{Index before} & \textbf{Index after} & \textbf{Hazard} \\
+\midrule
+0.0 & 0.0013 & 0.0304 & $+0.166$ & $+0.180$ & 0.013 \\
+0.5 & 0.0015 & 0.0828 & $-0.383$ & $-0.134$ & 0.030 \\
+1.0 & 0.0000 & 0.1015 & $-0.730$ & $-0.195$ & 0.045 \\
+2.0 & 0.0057 & 0.1224 & $+0.019$ & $-0.144$ & 0.077 \\
+3.0 & 0.0023 & 0.1265 & $-0.555$ & $-0.242$ & 0.094 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smallskip
+With the channel dead the index swung between $-0.730$ and $+0.166$ with no
+order at all (Spearman $-0.50$, non-monotone). With it live the same lever
+produces a clean monotone decline, $+0.180$ to $-0.242$ (Spearman $-0.90$,
+monotone), as near-miss rises from 0.030 to 0.127 and the per-pipe hazard rises
+from 0.013 to 0.094. \texttt{pipe\_gap} sharpened the same way, from Spearman
+$-0.83$ to a perfect $-1.00$.
+
+The mechanism is now legible. A steepening ramp genuinely manufactures near
+misses --- it more than quadruples them --- and that gain partly cancels the
+penalty the ramp incurs on the survival channels. The smaller effect size is
+the two forces resolving against each other, which is a real property of the
+lever. Before the repair, neither force was being measured and the number was
+an artefact.
+
+\finding{The re-run was necessary and it did not overturn the headline. What it
+overturned was every claim about the levers ranked third through ninth: with
+the heaviest-weighted channel dead, the difficulty ramp was over-credited by
+roughly a factor of two and its dose-response curve was pure noise.}
+
+The highest index of the whole sweep is \texttt{vr\_multiplier}$\,= 5.0$ at
+$+1.314$, where the payout coefficient of variation reaches 3.76. A
+variable-ratio schedule with a large, rare payout is the most compulsive
+setting the probe finds, which is what the reinforcement literature predicts
+and is the result the extension was built to test. The tightest gap,
+\texttt{pipe\_gap}$\,= 80$, is second at $+0.640$ and carries the highest
+near-miss rate in the sweep at 0.184.
+
+\note{The repaired sweep predates the censoring diagnostic of
+Section~\ref{sec:sixmetrics}, so its rows carry no \texttt{censored\_share}
+column. Two builds of the earlier pass --- \texttt{pipe\_gap} at 130 and 150 ---
+were fully censored, every episode ending at the step cap with a score of
+exactly 276, which makes their variance, tail ratio and progression slope
+degenerate. The column is now computed and will be present on the next sweep.}
+
+\note{Scope. An agent has no craving. The index measures the \emph{structure} of
+the risk-and-reward stream a build produces, which is where the behavioural
+literature locates the mechanisms of compulsive play. It is a relative proxy for
+addictive potential, comparable only within one sweep, resting on a weighting
+taken from prior literature rather than fitted to data. Validating it against
+human session data would make it a measurement; that is a separate study and is
+out of scope.}
+
+\section{Six proposed retention metrics, tested}
+\label{sec:sixmetrics}
+
+A second set of retention metrics was specified independently of the index:
+a dual-threshold churn rule, a heavy-tail score ratio, payout volatility,
+near-miss frame density, a per-obstacle hazard function, and policy entropy.
+They are implemented in \texttt{flappy.metrics6} and run in one pass by
+\texttt{scripts/metrics6.py}, with a fixed trained brain (\texttt{bc500-mid})
+playing all seven builds so a difference between rows is a property of the
+build.
+
+``Which works best'' is not a matter of taste, so each is put to two tests.
+\textbf{Discriminability}: the between-build spread divided by the metric's own
+bootstrap spread, the same ratio the null-band test uses. Below~1 the metric
+cannot tell two builds apart. \textbf{Redundancy}: its correlation with score
+dispersion --- which is what every retention rule in this project has so far
+collapsed into --- and its largest correlation with any other metric in the set.
+
+\begin{center}\small
+\begin{tabular}{@{}l l r r l@{}}
+\toprule
+\textbf{Proposed metric} & \textbf{As implemented} & \textbf{Discrim.} &
+\textbf{$r$ vs disp.} & \textbf{Verdict} \\
+\midrule
+1. Dual-threshold churn & \texttt{churn\_games}    &  5.42 & $+0.61$ & see below \\
+2. Heavy-tail $T_{90/50}$ & \texttt{tail\_ratio}   &  3.51 & $+0.97$ & \textbf{drop} \\
+3. Payout volatility    & \texttt{cv\_payout}      & \textbf{69.19} & $+0.27$ & keep \\
+                        & \texttt{cv\_step}        & 58.41 & $+0.27$ & drop, $r=0.999$ \\
+4. Clutch density       & \texttt{clutch\_frac}    & 13.38 & $+0.13$ & keep \\
+                        & \texttt{clutch\_px}      &  9.74 & $-0.04$ & drop, $r=0.958$ \\
+5. Hazard $\lambda(t)$  & \texttt{hazard\_flatness} &  4.11 & $-0.28$ & keep \\
+                        & \texttt{hazard\_early\_excess} & 2.99 & $+0.52$ & keep \\
+6. Policy entropy       & \texttt{flow\_bits}      &  7.94 & $+0.28$ & keep \\
+                        & \texttt{behav\_bits}     & \textbf{11.70} & $+0.36$ & keep \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+\textbf{Metric 2 is the clear casualty.} At $r = +0.97$ against score dispersion
+it is not an independent instrument; it is dispersion in different units. It is
+also \texttt{score\_tail\_ratio}, already an index channel at weight $0.8$, so
+it was never new. This is the fourth distinct retention rule in this report to
+collapse into the same statistic.
+
+\textbf{Metric 3 is two metrics, and one of them is redundant.} Volatility over
+the per-step reward stream and over per-payout events correlate at $r = 0.999$.
+The per-step form is dominated by the survival drip --- the agent banks
+\texttt{step\_reward} every frame and a payout on roughly one frame in forty ---
+so it mostly reports how often pipes are cleared. The per-payout form isolates
+the schedule and separates the builds better, and it is kept.
+
+\textbf{Metric 4 confirms its own scale-free argument.} The pixel threshold and
+the fractional one correlate at $r = 0.958$, and the fractional version
+separates better, which is what the near-miss analysis of
+Section~\ref{sec:nearmiss} predicts: a fixed pixel distance means different
+amounts of danger in a 150\,px gap and an 80\,px one.
+
+\subsection{Metric 6 is the best of the set, and the observable form is better}
+
+Policy entropy is the only proposal that never reads the score distribution.
+Given that four separate retention rules here have turned out to be score
+dispersion, that independence is the property worth having, and it survives
+measurement: $r = +0.28$ against dispersion at a discriminability of 7.94.
+
+The absolute values are small --- 0.059 to 0.068, normalised by $\log_2$ of the
+action count --- because a behaviourally-cloned policy is close to
+deterministic. Small is not the same as noisy: the spread is eight times the
+bootstrap error, and it orders the builds correctly, with the hardest lowest
+(\texttt{ramp3.0} at 0.060) and the easiest highest (\texttt{gap150} at 0.068).
+
+Because there is no trained brain for Hill Climb Racing and its scripted
+drivers are deterministic, a second form was added that reads the
+\emph{realised} action stream in a sliding window rather than the policy's
+distribution. It is not the same quantity --- a controller alternating two
+actions in a rigid pattern scores high on one and zero on the other --- and it
+discriminates better here, 11.70 against 7.94.
+
+\finding{The observable form is the more useful instrument, and not only
+because it scores higher. A human player exposes no action distribution, only a
+sequence of button presses, so behavioural entropy is the only member of this
+set that could be computed identically for an agent and for a person. Every
+other metric here would need the agent's internals or a matched definition.}
+
+\subsection{Metric 1 separates the builds, but on an artefact}
+
+\texttt{churn\_games} scores 5.42, which reads as a working instrument. Its two
+extreme values are \texttt{flat} at 14.0 games and \texttt{gap150} at 24.4, and
+those are exactly the two builds that are 100\% and 93\% \emph{censored} --- the
+trained agent never dies on them, so every episode ends at the step cap with an
+identical score. Constant scores have zero window variance, so the boredom arm
+fires on 100\% and 92\% of simulated sessions respectively. The rule is
+detecting the step limit.
+
+Re-running the test on the five builds where the agent actually dies:
+
+\begin{center}\small
+\begin{tabular}{@{}l r r@{}}
+\toprule
+\textbf{Metric} & \textbf{All 7 builds} & \textbf{5 uncensored builds} \\
+\midrule
+\texttt{churn\_games}    &  5.42 & \textbf{1.26} \\
+\texttt{cv\_payout}      & 69.19 & 54.61 \\
+\texttt{clutch\_frac}    & 13.38 &  9.43 \\
+\texttt{flow\_bits}      &  7.94 &  6.28 \\
+\texttt{behav\_bits}     & 11.70 &  5.19 \\
+\texttt{hazard\_flatness} & 4.11 &  2.48 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smallskip
+Every other metric degrades gracefully. \texttt{churn\_games} falls to 1.26, at
+the boundary of not separating the builds at all: roughly four-fifths of its
+apparent power came from the two censored rows.
+
+\finding{The dual-threshold churn rule is the right idea and its boredom arm
+works --- it correctly identifies a build with no score variance. But on a
+build that a competent agent cannot lose, ``no score variance'' is a fact about
+the step cap, and the rule cannot tell the two apart. It should not be reported
+without \texttt{censored\_share} beside it.}
+
+\subsection{Censoring is not a Flappy Bird quirk}
+
+\texttt{flat} is 100\% censored at a 10{,}000-step cap and still 100\% censored
+when the cap is tripled: a competent agent is simply immortal there. Two rows of
+the earlier lever sweep were censored the same way, scoring exactly 276 on every
+episode. In Hill Climb Racing the balanced driver never flips on the easy
+builds, so those runs end at the truncation limit too.
+
+This is a general hazard for any score-distribution metric, and it is invisible
+unless measured: the numbers are all finite, all plausible, and all reporting a
+constant set by the harness. \texttt{episode\_metrics} now emits
+\texttt{censored\_share} as a diagnostic column --- excluded from the index,
+which reads only weighted keys.
+
+\note{Two further faults were found and fixed while scoring the set, both of
+the same character. \texttt{hazard\_early\_ratio} divided by a rate that is
+legitimately zero whenever a competent agent does not die early; with $10^{-9}$
+in the denominator its bootstrap spread reached 665{,}496 against a
+between-build spread of 4.7. It is replaced by the bounded difference
+\texttt{early}~$-$~\texttt{late}. Separately, $\lambda(t)$ was evaluated over
+obstacles 0--30 while the agent dies near obstacle 600 on easy builds, so the
+curve was exactly zero for four of seven builds; it is now binned over the range
+where deaths actually occur, which also makes builds of very different score
+scales comparable.}
+
+% ==================================================================
+
+\section{What remains}
+
+No step in this project requires a person at the keyboard. Demonstrations come
+from the scripted play-style controllers; the synthetic playtester of
+Finding~4 stands in for playtest telemetry. Both substitutions are in place and
+both have a stated ceiling.
+
+\subsection{Settled}
+
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item \textbf{Training comparison at a matched budget.} All arms at 500k
+    steps: BC\,+\,PPO 156.4, GAIL 112.2, PPO alone 7.9, A2C 0.0.
+  \item \textbf{The lever sweep, re-run with the near-miss channel live.}
+    The headline holds --- gap size and payout variance lead --- and the
+    difficulty ramp, previously over-credited by a factor of two, now shows a
+    monotone dose-response.
+  \item \textbf{The six proposed retention metrics, scored.} Five of six
+    survive both tests; the heavy-tail ratio does not, at $r = +0.97$ against
+    score dispersion. Behavioural entropy is the strongest member.
+  \item \textbf{The churn model as a telemetry substitute.} Built, including a
+    multi-channel version, and bounded: it reports ten robust orderings out of
+    twenty-one rather than a session length.
+\end{itemize}
+
+\subsection{Open}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Re-run the sweep with \texttt{censored\_share} recorded.} The
+    repaired sweep predates the diagnostic. Two builds of the pass before it
+    were fully censored, and the current attribution table cannot be checked
+    for the same fault without re-running it. This is the one outstanding
+    correctness item, and it is a single 80-minute job.
+  \item \textbf{Fold the surviving metrics into the index, or decide not to.}
+    Five metrics now have measured discriminability and measured redundancy,
+    which is more than can be said for the eight channels currently weighted.
+    The weights remain asserted from literature rather than fitted, and adding
+    channels does not change that.
+  \item \textbf{Retention proxies are bounded, not solved.} The playtester's
+    free coefficients decide the top of its ranking, and it anti-correlates
+    with the index at $r = -0.90$ for a reason traceable to both models reading
+    variance with opposite signs. Which sign is right is an empirical question.
+  \item \textbf{Demonstration realism.} The scripted controllers are noiseless
+    beyond an injected miss rate. Finding~3 shows a clone beats its
+    demonstrator by discarding mistimed taps; with scripted demonstrators there
+    is less error to discard, so that gap is an underestimate.
+\end{enumerate}
+
+\vspace{4pt}
+\noindent Items 3 and 4 are not liftable by more simulation. Both are liftable
+by a few hours of recorded human play, which is the single input that would
+turn the index from a structural proxy into a calibrated measure. That is a
+statement of what the numbers in this report can support, not a request.
+
+\vspace{6pt}
+{\color{rule}\hrule height 0.6pt}
+\vspace{4pt}
+\note{Code, configs and every table in this report:
+\texttt{scripts/\{train,evaluate,probe,null\_band,report\}.py}. The companion
+Hill Climb Racing report is \texttt{docs/hcr\_report.pdf}; the schedule is
+\texttt{docs/plan.pdf}.}
+
+\end{document}

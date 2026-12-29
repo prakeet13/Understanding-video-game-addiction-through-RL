@@ -1,0 +1,30 @@
+{
+  "world": 1,
+  "stage": 1,
+  "action_set": "simple",
+  "frame_skip": 4,
+  "max_steps": 1000,
+  "forced_powerup": null,
+  "powerup_refresh": 4,
+  "payout_schedule": "fixed",
+  "vr_probability": 0.35,
+  "vr_multiplier": 3.0,
+  "coin_payout": 1.0,
+  "progress_per_payout": 64.0,
+  "progress_reward": 0.02,
+  "step_reward": 0.0,
+  "death_penalty": -5.0,
+  "completion_bonus": 20.0,
+  "near_enemy_px": 24.0,
+  "pit_y": 200.0,
+  "reward_weights": {
+    "progress": 0.05,
+    "coin": 0.0,
+    "kill": -0.5,
+    "hazard": 0.0,
+    "death": -5.0,
+    "airtime": 0.0,
+    "completion": 40.0
+  },
+  "seed": null
+}

@@ -1,0 +1,66 @@
+To check how well our agents stand in for real players, we used a public
+dataset recorded by R.\,C.\ Pinto \cite{pinto2021}. One experienced player
+completed all 32 levels of the original NES game over nine sessions on three
+days: 280 level attempts (141 cleared, 139 deaths) and 737,134 frames, each
+saved with the buttons held and a copy of the game's memory. We read every
+fourth frame with exactly the same memory addresses and rules as our own
+environment, so the human and the agents are measured with the same instrument.
+(The saved memory needed a small repair described by the dataset's author;
+after it, every snapshot was readable.)
+
+\begin{table}[h]
+\centering\small
+\caption{The human and our agents on the three levels both played (World 1-1, 2-1, 4-1). Ranges are across the three levels.}
+\label{tab:pinto}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & Attempts & Seconds to cover & Jumps & Near misses \\
+ & cleared & the first 600 px & per second & per second \\
+\midrule
+Human & 13 of 13 & 9.0--11.5 & 0.60--0.76 & 0.02--0.74 \\
+Standard agent & 0 of 36 & 4.6--5.6 & 3.3--3.6 & 0.42--1.16 \\
+Cautious agent & 0 of 36 & 5.9--7.4 & 3.6--3.9 & 0.48--0.98 \\
+Collector agent & 0 of 36 & 23--30 & 3.7 & 0.12--0.52 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{How they play.} The difference in skill is large: the human cleared
+every attempt on these levels, while none of our 108 agent lives reached the
+flag (Table~\ref{tab:pinto}). The \emph{way} they play differs too. The standard
+agent rushes, covering the first 600 pixels in about 5 seconds, then dies; the
+human takes 9 to 11 seconds and survives. The human jumps rarely but long, about
+0.7 times a second and holding the button for a third of a second, while the
+agents tap jump three to four times a second. The human holds the run button
+95\% of the time, the agents only 12--56\% (Figure~\ref{fig:buttons}). On World
+1-1 the human came near an enemy only 0.02 times a second, against 0.12--0.48 for
+the agents. Almost half of the human's deaths (47\%) were falls into pits, mostly
+on the hard World 8; our agents, dying early on easy levels, fall in 0--17\% of
+their deaths.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.72\linewidth]{../figures/pinto_buttons.png}
+\caption{How long each button is held, as a share of play time: the human
+over all 32 levels against our three agent styles.}
+\label{fig:buttons}
+\end{figure}
+
+\paragraph{How they decide.} This is the half our player model assumes, and
+this dataset is our only real evidence on it so far. After a death, the human
+tried the same level again 81\% of the time, moved on to another level 14\% of
+the time, and stopped playing 5\% of the time. Dying close to their best did
+not change this (81\% retried, against 80\% after other deaths). Seven of the
+nine sessions ended right after a death, and one level took 18 deaths in a row
+before it was cleared. The recorded time from the end of one attempt to the
+start of the next had a median of 42 seconds (the fastest tenth took 10 seconds
+or less), while our player model assumes 3 to 7 seconds. Part of the recorded
+time is the game's own death-and-restart sequence and possibly the recording
+tool, so it is only an upper bound on the player's own decision time.
+
+\keypoint{\textbf{What this means.} Our agents are novices next to a skilled
+player, so design results from them describe how a design treats a
+\emph{weak} player. And the restart timing our player model assumes has to be
+measured with real players before thresholds such as ``impulsive restart'' can
+be trusted. This is one expert player, so it calibrates nothing on its own; it
+shows what the planned pilot study must measure first.}

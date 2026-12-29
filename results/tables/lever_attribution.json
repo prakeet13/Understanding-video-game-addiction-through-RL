@@ -1,0 +1,92 @@
+[
+  {
+    "lever": "pipe_gap",
+    "n": 6,
+    "effect_size": 2.4763,
+    "best_value": 80.0,
+    "best_index": 0.6402,
+    "spearman_rho": -1.0,
+    "monotone": true,
+    "interior_optimum": false
+  },
+  {
+    "lever": "vr_multiplier",
+    "n": 4,
+    "effect_size": 1.468,
+    "best_value": 5.0,
+    "best_index": 1.3143,
+    "spearman_rho": 1.0,
+    "monotone": true,
+    "interior_optimum": false
+  },
+  {
+    "lever": "gap_jitter",
+    "n": 5,
+    "effect_size": 0.6977,
+    "best_value": 40.0,
+    "best_index": 0.1798,
+    "spearman_rho": 0.6,
+    "monotone": false,
+    "interior_optimum": true
+  },
+  {
+    "lever": "death_penalty",
+    "n": 4,
+    "effect_size": 0.6546,
+    "best_value": -1.0,
+    "best_index": 0.1798,
+    "spearman_rho": -0.4,
+    "monotone": false,
+    "interior_optimum": true
+  },
+  {
+    "lever": "pipe_speed",
+    "n": 5,
+    "effect_size": 0.5298,
+    "best_value": 3.0,
+    "best_index": 0.3707,
+    "spearman_rho": -0.1,
+    "monotone": false,
+    "interior_optimum": false
+  },
+  {
+    "lever": "gap_shrink_per_score",
+    "n": 5,
+    "effect_size": 0.4222,
+    "best_value": 0.0,
+    "best_index": 0.1798,
+    "spearman_rho": -0.9,
+    "monotone": true,
+    "interior_optimum": false
+  },
+  {
+    "lever": "step_reward",
+    "n": 4,
+    "effect_size": 0.3744,
+    "best_value": 0.02,
+    "best_index": 0.2085,
+    "spearman_rho": 0.8,
+    "monotone": false,
+    "interior_optimum": false
+  },
+  {
+    "lever": "vr_probability",
+    "n": 5,
+    "effect_size": 0.3681,
+    "best_value": 0.8,
+    "best_index": 0.4097,
+    "spearman_rho": 0.4,
+    "monotone": false,
+    "interior_optimum": false
+  },
+  {
+    "lever": "combo_bonus",
+    "n": 5,
+    "effect_size": 0.2521,
+    "best_value": 0.0,
+    "best_index": 0.1798,
+    "spearman_rho": -0.7,
+    "monotone": false,
+    "interior_optimum": false
+  }
+]

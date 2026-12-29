@@ -1,0 +1,74 @@
+[
+  {
+    "step": 10000,
+    "mean_reward": -0.635,
+    "max_reward": -0.53,
+    "mean_score": 0.0,
+    "max_score": 0,
+    "episodes": 274,
+    "bc_loss": 0.2466,
+    "policy_loss": 0.081,
+    "value_loss": 0.0053,
+    "entropy": 0.6795
+  },
+  {
+    "step": 20000,
+    "mean_reward": -0.609,
+    "max_reward": -0.35,
+    "mean_score": 0.0,
+    "max_score": 0,
+    "episodes": 530,
+    "bc_loss": 0.2218,
+    "policy_loss": 0.3888,
+    "value_loss": 0.0006,
+    "entropy": 0.5937
+  },
+  {
+    "step": 30000,
+    "mean_reward": -0.426,
+    "max_reward": 1.01,
+    "mean_score": 0.02,
+    "max_score": 1,
+    "episodes": 712,
+    "bc_loss": 0.2161,
+    "policy_loss": 0.0093,
+    "value_loss": 0.0314,
+    "entropy": 0.2686
+  },
+  {
+    "step": 40000,
+    "mean_reward": -0.235,
+    "max_reward": 1.09,
+    "mean_score": 0.08,
+    "max_score": 1,
+    "episodes": 856,
+    "bc_loss": 0.2548,
+    "policy_loss": -0.1922,
+    "value_loss": 0.011,
+    "entropy": 0.2311
+  },
+  {
+    "step": 50000,
+    "mean_reward": -0.012,
+    "max_reward": 2.51,
+    "mean_score": 0.22,
+    "max_score": 2,
+    "episodes": 985,
+    "bc_loss": 0.1963,
+    "policy_loss": 0.3522,
+    "value_loss": 0.0379,
+    "entropy": 0.3552
+  },
+  {
+    "step": 60000,
+    "mean_reward": 0.53,
+    "max_reward": 3.86,
+    "mean_score": 0.62,
+    "max_score": 3,
+    "episodes": 1099,
+    "bc_loss": 0.1757,
+    "policy_loss": -0.0895,
+    "value_loss": 0.1471,
+    "entropy": 0.2292
+  }
+]

@@ -1,0 +1,30 @@
+# Paper Table 3: BC-based PPO, after the sweeps of Tables 5-9.
+# behavioral_cloning.steps: 0 is ML-Agents for 'no cutoff' -- the BC
+# term stays on for the whole run rather than pre-training only.
+# max_steps/summary_freq are not given in the paper; 500k matches the
+# step count Table 5 settles on.
+bc_ppo:
+  trainer_type: ppo
+  batch_size: 256
+  buffer_size: 10000
+  learning_rate: 0.0005
+  beta: 0.005
+  epsilon: 0.3
+  lambd: 0.95
+  num_epoch: 5
+  learning_rate_schedule: linear
+  normalize: false
+  hidden_units: 128
+  num_layers: 2
+  vis_encode_type: simple
+  gamma: 0.99
+  strength: 1.0
+  keep_checkpoints: 5
+  time_horizon: 1000
+  max_steps: 500000
+  summary_freq: 25000
+  num_envs: 1
+  behavioral_cloning:
+    steps: 0
+    strength: 0.3
+    samples_per_update: 0

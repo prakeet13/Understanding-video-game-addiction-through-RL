@@ -1,0 +1,155 @@
+{
+  "runs_per_style": 6,
+  "preset": "vanilla",
+  "skill": "demo_1",
+  "behaviour": [
+    {
+      "style": "balanced",
+      "mean_distance": 349.5522,
+      "max_distance": 389.0742,
+      "episodes": 6.0,
+      "gas_fraction": 0.4957,
+      "idle_fraction": 0.2506,
+      "reverse_fraction": 0.2537,
+      "airtime_ratio": 0.4502,
+      "mean_air_burst": 0.0421,
+      "pitch_mean": 0.5196,
+      "pitch_spread": 0.0898,
+      "near_flip_rate": 0.0,
+      "throttle_hold": 0.1025,
+      "action_switch_rate": 0.5658,
+      "mean_speed": 0.044
+    },
+    {
+      "style": "cautious",
+      "mean_distance": 305.4897,
+      "max_distance": 344.5222,
+      "episodes": 6.0,
+      "gas_fraction": 0.3469,
+      "idle_fraction": 0.4324,
+      "reverse_fraction": 0.2207,
+      "airtime_ratio": 0.4166,
+      "mean_air_burst": 0.0423,
+      "pitch_mean": 0.5134,
+      "pitch_spread": 0.0884,
+      "near_flip_rate": 0.0,
+      "throttle_hold": 0.0773,
+      "action_switch_rate": 0.5784,
+      "mean_speed": 0.039
+    },
+    {
+      "style": "reckless",
+      "mean_distance": 372.7741,
+      "max_distance": 398.5634,
+      "episodes": 6.0,
+      "gas_fraction": 0.6799,
+      "idle_fraction": 0.0533,
+      "reverse_fraction": 0.2668,
+      "airtime_ratio": 0.4527,
+      "mean_air_burst": 0.0417,
+      "pitch_mean": 0.5224,
+      "pitch_spread": 0.0914,
+      "near_flip_rate": 0.0,
+      "throttle_hold": 0.1542,
+      "action_switch_rate": 0.4521,
+      "mean_speed": 0.0468
+    },
+    {
+      "style": "random",
+      "mean_distance": 87.1068,
+      "max_distance": 289.6391,
+      "episodes": 6.0,
+      "gas_fraction": 0.52,
+      "idle_fraction": 0.2407,
+      "reverse_fraction": 0.2392,
+      "airtime_ratio": 0.7019,
+      "mean_air_burst": 0.1471,
+      "pitch_mean": 0.6336,
+      "pitch_spread": 0.2618,
+      "near_flip_rate": 0.1861,
+      "throttle_hold": 0.1095,
+      "action_switch_rate": 0.5867,
+      "mean_speed": 0.0273
+    }
+  ],
+  "style_features": {
+    "within_style": 0.0862,
+    "between_style": 0.3584,
+    "ratio": 4.158,
+    "separation_d": 1.559,
+    "n_within": 198,
+    "n_between": 432
+  },
+  "classification": {
+    "accuracy": 0.9722,
+    "labels": [
+      "balanced",
+      "cautious",
+      "reckless"
+    ],
+    "confusion": [
+      [
+        12,
+        0,
+        0
+      ],
+      [
+        0,
+        12,
+        0
+      ],
+      [
+        1,
+        0,
+        11
+      ]
+    ]
+  },
+  "generic_metrics": [
+    {
+      "metric": "cosine_similarity",
+      "within_style": 87.827,
+      "between_style": 87.252,
+      "separation_d": 0.636,
+      "n_within": 198,
+      "n_between": 432
+    },
+    {
+      "metric": "dice_coefficient",
+      "within_style": 92.798,
+      "between_style": 92.447,
+      "separation_d": 0.595,
+      "n_within": 198,
+      "n_between": 432
+    },
+    {
+      "metric": "pearson_corr",
+      "within_style": 68.247,
+      "between_style": 67.424,
+      "separation_d": 0.203,
+      "n_within": 198,
+      "n_between": 432
+    },
+    {
+      "metric": "euclidean_distance",
+      "within_style": 1.24,
+      "between_style": 1.289,
+      "separation_d": -0.816,
+      "n_within": 198,
+      "n_between": 432
+    }
+  ],
+  "feature_names": [
+    "gas_fraction",
+    "idle_fraction",
+    "reverse_fraction",
+    "airtime_ratio",
+    "mean_air_burst",
+    "pitch_mean",
+    "pitch_spread",
+    "near_flip_rate",
+    "throttle_hold",
+    "action_switch_rate",
+    "mean_speed"
+  ]
+}

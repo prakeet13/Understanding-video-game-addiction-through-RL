@@ -1,0 +1,1087 @@
+% Super Mario Bros findings report.
+% Build:  pdflatex -interaction=nonstopmode mario_report.tex   (run twice)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=23mm,bottom=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{1A1D23}
+\definecolor{muted}{HTML}{5C6472}
+\definecolor{rule}{HTML}{C9CFD9}
+\definecolor{green}{HTML}{2F6B4F}
+\definecolor{brick}{HTML}{9C4A3A}
+\definecolor{wash}{HTML}{F3F5F9}
+
+\color{ink}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{15pt}{5pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=3pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\note}[1]{{\small\itshape\color{muted}#1\par}}
+\newcommand{\finding}[1]{\vspace{3pt}\noindent\fcolorbox{rule}{wash}{%
+  \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule}\small #1\end{minipage}}
+  \vspace{4pt}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Super Mario Bros:\\[2pt]
+   does a health buffer make a player bolder?\par}
+  \vspace{6pt}
+  {\color{muted}\small Testing the loss-aversion hypothesis on the game's own
+   power-up mechanic, and curiosity on the domain it was claimed for\par}
+  \vspace{7pt}
+  {\small\textbf{Prakeet Reddy} \ 2023EE10482 \hspace{2em}
+         \textbf{Atiksh Agarwal} \ 2023EE10674 \hspace{2em}
+         {\color{muted}27 September 2026}\par}
+\end{center}
+\vspace{2pt}
+{\color{rule}\hrule height 0.6pt}
+\vspace{10pt}
+
+\section*{Summary}
+
+Super Mario Bros is the most studied environment in this literature, and two
+claims about it bear directly on the addictive-feature probe. Pathak et al.\
+(ICML 2017) report that an agent given \emph{no} score signal still learned to
+run and jump, driven only by its own prediction error. Pedersen, Togelius and
+Yannakakis (2010) map level geometry and playing behaviour onto reported
+emotion, and find frustration far more predictable (88.66\%) than fun
+(69.18\%). A third claim circulates informally --- that a power-up buffer makes
+players take more risk --- and appears to have no published source; the nearest
+evidence is Kelly and Nacke's wagering study, which shows loss aversion
+survives the move to virtual stakes. It is therefore treated here as a
+hypothesis to test.
+
+Four results. \textbf{The buffer hypothesis holds}: with one policy evaluated
+under each power-up state pinned in RAM, super Mario flies 5.2\,px closer to
+the nearest enemy at the same point in the level ($t = -4.95$) and spends
+nearly three times as many frames within a sprite-width of one. \textbf{But not
+in the way the claim states} --- forward velocity \emph{falls} rather than
+rises, so the buffer buys proximity, not speed. And \textbf{fire Mario is not a
+valid buffer condition}: it shows the opposite sign because it shoots enemies
+rather than avoiding them, which the margin metric cannot distinguish. That was
+diagnosed, not assumed, by counting enemies on screen. Finally, \textbf{a
+curiosity-only agent persists rather than progresses}: with no score signal it
+covers 45\% of the reward-driven distance but only 8\% of its progress per
+frame, surviving 5.5$\times$ longer instead of travelling faster.
+
+The second half of the report turns from the power-up experiment to
+measurement. Pedersen et al.'s 40 gameplay features and four controllable level
+parameters are implemented, and their frustration model --- the most accurate of
+their three at 88.66\%, and the only one whose inputs are all measurable here
+--- ranks six shipped levels in a face-valid order, with World 1-1 least
+frustrating and 6-1 most. Their central claim, that frustration is reachable
+from the design parameters a designer sets, does \emph{not} reproduce, and
+Section~6 argues the test is too weak to decide it rather than that they are
+wrong. Two further results stand on their own: every one of the six levels has
+a \emph{difficulty wall} --- between 67\% and 100\% of all death is carried by
+two 128\,px bins --- and of the six candidate retention metrics scored earlier
+on Flappy Bird, \texttt{clutch\_frac} is the only one that separates designs
+well in both games. Finally, 	extbf{a
+curiosity-only agent persists rather than progresses}: with no score signal it
+covers 45\% of the reward-driven distance but only 8\% of its progress per
+frame, surviving 5.5$	imes$ longer instead of travelling faster.
+
+\note{Everything here is reproducible from \texttt{src/mario/} and
+\texttt{scripts/mario\_risk.py}. Tables are written to
+\texttt{results/tables/mario\_*.json}.}
+
+% ==================================================================
+\section{What the environment gives, and what had to be added}
+
+\texttt{gym\_super\_mario\_bros} returns a $240\times256\times3$ frame. Every
+trainer, metric and similarity measure in this project consumes a small flat
+observation vector through an MLP, so pixels would have meant a second
+pipeline. The state is instead read out of the emulator's RAM, which the NES
+makes cheap and which the community map for SMB1 documents thoroughly.
+
+That choice buys the one thing the frame does not give: a \textbf{per-frame
+distance to the nearest lethal thing}. The package's info dictionary reports
+\texttt{enemy\_types} but no enemy positions, and without positions there is no
+hazard margin --- so no near-miss rate and no clutch density, which are two of
+the instruments that survived scoring on the other two games. Enemy coordinates
+live at \texttt{0x006E}/\texttt{0x0087} (x page and offset) and \texttt{0x00CF}
+(y), five slots, with draw flags at \texttt{0x000F}.
+
+\begin{center}\small
+\begin{tabular}{@{}l l@{}}
+\toprule
+\textbf{Added} & \textbf{Why} \\
+\midrule
+12-input flat observation & reuses the existing MLP trainer unchanged \\
+Per-frame enemy margin (RAM) & near-miss and clutch density need positions \\
+Power-up pinning (\texttt{0x0756}) & makes the buffer a treatment, not an outcome \\
+Our own reward stream & the ROM's mixes five weighted terms we do not control \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+The per-step info dictionary reuses the field names of the Flappy Bird
+\texttt{StepInfo} and the Hill Climb wrapper --- \texttt{scored},
+\texttt{payout}, \texttt{near\_miss}, \texttt{clearance}, \texttt{margin},
+\texttt{margin\_frac}, \texttt{died}, \texttt{in\_gap} --- so
+\texttt{flappy.engagement}, \texttt{flappy.metrics6} and \texttt{flappy.risk}
+read this game without modification. The shared trainer was generalised to take
+an environment factory and the two widths, so Mario trains through the same
+PPO, behavioural-cloning, GAIL and curiosity loop at 12 inputs and 7 actions
+while Flappy Bird continues to train at 8 and 2.
+
+\note{The reward is ours, not the ROM's. The package's own signal already
+combines progress, time, score, coins and death with fixed weights, so using it
+would put the economy levers in competition with a reward we cannot see. It is
+discarded and rebuilt from observable quantities.}
+
+\subsection{A threshold anchored to geometry, not tuned to a rate}
+
+\texttt{near\_enemy\_px} is set to 24. Mario and most enemies are 16\,px wide,
+so centres within 24\,px means near-contact --- the number comes from sprite
+geometry rather than from adjusting until the rate looked reasonable. Measured
+on a random policy it fires on 1.4\% of frames, with enemy distance at the
+10th percentile of 49\,px and a median of 104.
+
+This matters because of how the same channel failed twice before. In Flappy
+Bird the near-miss band was a fraction of the half-gap, which meant a different
+amount of danger in every build of a sweep whose main lever was gap size. In
+Hill Climb Racing the near-flip threshold was $60^\circ$ when the drivers
+rarely exceed $25^\circ$, so it read exactly zero everywhere.
+
+\note{One bug worth recording because it had the same signature. Pit proximity
+was first folded into the margin as distance below a floor line at $y = 200$.
+Mario's normal standing $y$ in 1-1 is 176, so the margin sat at $\approx 24$ on
+solid ground and 91\% of frames were reported as inside a hazard. A pit is a
+\emph{horizontal} absence of floor, not a vertical offset; falling is now its
+own flag and the margin is enemy distance alone.}
+
+% ==================================================================
+\section{Finding 1: the buffer is a real intervention}
+
+One agent, 200k PPO steps on World 1-1 with the power-up left alone so that it
+experiences all three states. The same weights are then evaluated with each
+state pinned every four frames.
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+\textbf{Pinned state} & \textbf{Mean $x$} & \textbf{Max $x$} &
+\textbf{Frames} & \textbf{Death rate} \\
+\midrule
+\texttt{small} (no buffer) &  824 & 1782 & 128 & \textbf{1.00} \\
+\texttt{super} (one hit)   & 1724 & 3161 & 314 & 0.85 \\
+\texttt{fire} (one hit + weapon) & 1712 & 3161 & 317 & 0.85 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+Small Mario dies in every single episode and covers less than half the ground.
+The buffer is doing what a buffer should, which is the precondition for asking
+anything about risk --- and also the confound that shapes the rest of the
+analysis, because a buffered Mario reaches later parts of the level where the
+hazards are different. Every comparison below is therefore binned by
+$x$-position, with only bins populated under both conditions contributing.
+
+\finding{Pinning the state rather than waiting for it is what makes this a
+controlled comparison. Power-ups come from item blocks, which an agent reaches
+at a rate set by its own skill, so an unpinned contrast of small against super
+would largely be a contrast of weak runs against strong ones.}
+
+% ==================================================================
+\section{Finding 2: buffered Mario flies closer, and slower}
+
+Within-band differences against the zero-buffer state, 60 episodes per
+condition, 96\,px bands, 15 shared bands:
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+\textbf{Pair} & \textbf{Margin} & $t$ & \textbf{Near-miss} & $t$ &
+\textbf{Velocity} & $t$ \\
+\midrule
+\texttt{super} $-$ \texttt{small} & $\mathbf{-5.16}$ & $\mathbf{-4.95}$ &
+  $\mathbf{+0.054}$ & $\mathbf{+2.43}$ & $-0.055$ & $-2.07$ \\
+\texttt{fire} $-$ \texttt{small}  & $+1.75$ & $+0.62$ & $+0.015$ & $+0.95$ &
+  $-0.015$ & $-0.96$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+The near-miss rate rises from 0.040 to 0.117: buffered Mario spends nearly three
+times as many frames within a sprite-width of an enemy, at matched positions in
+the level. The margin effect is 5.2\,px on a mean of 98, so about 5\% closer.
+
+\textbf{The claim's stated mechanism does not survive.} The informal version of
+this hypothesis has buffered players ``sprinting through hazard zones''.
+Velocity moves the other way ($-0.055$, $t = -2.07$): Mario gets closer while
+moving \emph{more slowly}. Proximity and pace are separable, and only proximity
+responds to the buffer.
+
+\finding{The direction replicates the shield experiment run on Flappy Bird
+($-0.0123$ margin, $t = -3.21$), which used a buffer invented for the purpose.
+Getting the same sign from a commercial game's own mechanic is the stronger
+version of that result, because the mechanic was not designed by us to produce
+it.}
+
+\subsection{What this is not}
+
+A reinforcement learner has no loss aversion. The buffer lowers the expected
+cost of contact, so flying closer is arithmetic, not nerve. What these numbers
+establish is that \emph{the mechanic creates the gradient} --- the incentive
+half of the hypothesis. Whether a person feels it is a question for human play,
+and nothing in this report speaks to it.
+
+Two statistical caveats. The bands come from shared episodes, so the paired $t$
+is an upper bound on confidence rather than a proper significance test. And
+small Mario dies in 100\% of episodes, so its frames within any band are drawn
+from runs that survived to reach it --- a survivorship asymmetry that binning
+controls for position but not for selection.
+
+% ==================================================================
+\section{Finding 3: fire Mario is not a buffer condition}
+
+\texttt{super} and \texttt{fire} both absorb exactly one hit, so as buffers they
+are equivalent and should agree. They do not: \texttt{super} shows $-5.16$ and
+\texttt{fire} $+1.75$. Rather than pick the convenient one, the disagreement
+was traced.
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+\textbf{State} & \textbf{Enemies per frame} &
+\textbf{Frames with none} & \textbf{B-press fraction} \\
+\midrule
+\texttt{small} & 1.264 & 0.179 & 0.549 \\
+\texttt{super} & 1.553 & 0.164 & 0.565 \\
+\texttt{fire}  & \textbf{1.086} & \textbf{0.314} & \textbf{0.629} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+Fire Mario has the fewest enemies on screen, nearly double the fraction of
+enemy-free frames, and the highest rate of pressing B --- which in the
+\texttt{SIMPLE\_MOVEMENT} action set throws a fireball. Its larger margin is
+hazards \textbf{removed}, not hazards avoided.
+
+\finding{The margin metric cannot distinguish ``dodged it'' from ``shot it''.
+That is a limitation of the instrument, and it disqualifies \texttt{fire} as a
+buffer condition: the only clean contrast is \texttt{super} against
+\texttt{small}, identical abilities plus one hit. A power-up that also changes
+what the player can \emph{do} is not a health buffer.}
+
+% ==================================================================
+\section{Finding 4: curiosity survives, but does not travel}
+
+Pathak et al.\ give the agent no score signal and reward it for its own
+prediction error, in a feature space learned by an inverse model so that
+unpredictable-but-irrelevant detail cannot be farmed. Their reported result on
+this game is that the agent nevertheless learned to run right and clear
+obstacles. Two arms at 100k PPO steps on World 1-1, identical but for the two
+reward weights:
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+\textbf{Arm} & \textbf{Mean $x$} & \textbf{Max $x$} & \textbf{Frames} &
+\textbf{px/frame} & \textbf{Death rate} \\
+\midrule
+extrinsic only  & 860 & 3161 & 162 & \textbf{5.31} & 0.95 \\
+curiosity only  & 391 &  722 & 890 & \textbf{0.44} & \textbf{0.40} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+Reported as distance, curiosity reaches 45\% of what the reward achieves with no
+score signal at all, which sounds like a partial replication. Reported as
+progress \emph{per frame} it is 8\%. The difference between those two numbers is
+the whole result: the curiosity agent covers ground by staying alive for
+5.5$\times$ as long, not by moving faster.
+
+And it does stay alive. Its death rate is 0.40 against 0.95 for the reward-driven
+arm, and it typically reaches the step cap rather than dying. So the failure is
+not the one diagnosed on Flappy Bird, where an unmasked intrinsic reward paid
+the agent to crash --- masking terminal transitions there doubled survival, and
+here the masked agent is the one that survives best of all. It has instead found
+somewhere its forward model stays uncertain and stopped, with a behavioural
+entropy of 0.797 against 0.872, meaning varied actions going nowhere.
+
+\finding{``Curiosity learned to play'' and ``curiosity learned to persist'' are
+different claims, and only the second is supported here. A distance figure
+cannot tell them apart, which is why the rate is reported alongside it. The same
+error in a different costume appeared in the Flappy Bird curiosity arm, where
+raw state coverage credited the reward-driven agent for having simply seen more
+frames.}
+
+\subsection{What would settle it}
+
+This is an underpowered test and should not be read as refuting the original.
+Pathak's agents train for millions of frames; 100k PPO steps at a frame skip of
+four is roughly 400k emulator frames, well short. The honest statement is that
+at this budget curiosity alone does not reproduce the running behaviour, and
+that the failure mode is dwelling rather than dying.
+
+Two cheap checks would separate ``needs longer'' from ``will not work here''.
+Longer training is the obvious one. The other is to log where the intrinsic
+reward is highest along the level: if it peaks at a fixed $x$ the agent has
+found a noisy-TV --- a spot whose unpredictability it can consume without
+moving --- and more training will not help.
+
+% ==================================================================
+\section{A published affect model, and what transfers}
+\label{sec:affect}
+
+The engagement index used on the other two games asserts eight weights from the
+behavioural literature and has never been checked against a person. Pedersen,
+Togelius and Yannakakis fitted models to 480 sessions of reported emotion on
+this game, which makes theirs a strictly better instrument wherever it can be
+applied. Their 40 gameplay features and four controllable level parameters are
+implemented in \texttt{mario.features}; their three models are not all usable.
+
+\begin{center}\small
+\begin{tabular}{@{}l r l@{}}
+\toprule
+\textbf{Their model} & \textbf{Accuracy} & \textbf{Status here} \\
+\midrule
+Frustration & \textbf{88.66\%} & \textbf{fully reproducible} --- all four inputs measurable \\
+Challenge   & 77.77\% & needs coin-block presses, cannonballs, stomp ratio \\
+Fun         & 69.18\% & needs the stomp-kill ratio \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+The obstacle for the other two is kill attribution. Telling a stomp from a
+fireball kill means watching an enemy slot empty and inferring why, and the
+honest options are a brittle heuristic or nothing. Nothing is reported. The
+happy accident is that the model we \emph{can} reproduce is the most accurate of
+the three, which is itself their finding: frustration is far more predictable
+than fun.
+
+\subsection{The features, across six levels}
+
+One agent, trained on World 1-1, playing six overworld stages with the power-up
+pinned to \texttt{super}. A fixed player meeting different designs is the same
+logic as the scripted pass on Flappy Bird, and levels are the right conditions
+because levels are what their study varied.
+
+\begin{center}\scriptsize
+\begin{tabular}{@{}l r r r r r r r r r r r@{}}
+\toprule
+\textbf{Level} & $t_s$ & $t_r$ & $t_j$ & $t_{ll}$ & $J$ & $d_g$ & $d_o$ &
+$d_j$ & $J_d$ & $n_m$ & $C$ \\
+\midrule
+1-1 & 0.343 & 0.619 & 0.738 & 0.365 & 23.3 & 0.63 & 0.20 & 0.758 & 3.13 & 2.40 & \textbf{0.175} \\
+2-1 & 0.458 & 0.499 & 0.732 & 0.294 & 29.1 & 0.83 & 0.10 & 0.892 & 5.78 & 3.15 & 0.000 \\
+3-1 & 0.384 & 0.578 & 0.729 & 0.360 & 20.2 & 0.73 & 0.25 & 0.744 & 2.18 & 2.85 & 0.025 \\
+4-1 & \textbf{0.220} & \textbf{0.749} & 0.755 & 0.328 & 13.1 & 0.83 & 0.18 & 0.825 & 1.65 & 1.15 & 0.000 \\
+5-1 & 0.305 & 0.669 & 0.714 & 0.319 & 12.6 & 0.78 & 0.23 & 0.775 & 1.55 & 2.70 & 0.000 \\
+6-1 & \textbf{0.519} & \textbf{0.445} & 0.696 & 0.327 & 17.7 & 0.78 & 0.08 & \textbf{0.912} & 1.55 & 3.15 & 0.025 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+Deaths are overwhelmingly gap deaths: $d_j$ runs from 0.744 to 0.912. That is a
+consequence of the pinned buffer rather than of the level design --- super Mario
+survives enemy contact and a pit remains fatal --- and it is the clearest
+behavioural signature of the intervention in Finding~1.
+
+\note{Two of their features do not survive the move unchanged, and both were
+caught by the numbers rather than by reading. $t_{ll}$, the share of time on the
+last life, presumes several lives inside one attempt; our environment
+terminates on death, so an episode \emph{is} a life and the naive reading
+returned exactly 1.000 for every level. Episodes are now grouped into
+three-life sessions. And $t_l, t_f, t_p$ are constants when the power-up is
+pinned, so they are a check that the pinning held rather than behaviour --- all
+six read $t_p \geq 0.984$.}
+
+\subsection{The frustration index}
+
+Their four inputs, z-scored across the six levels and combined with their
+reported signs: time standing still $(+)$, share of time on the last life
+$(-)$, jump difficulty $(-)$, and gap deaths as a share of all deaths $(+)$.
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+\textbf{Level} & $t_s$ $(+)$ & $t_{ll}$ $(-)$ & $J_d$ $(-)$ & $d_j$ $(+)$ &
+\textbf{Index} \\
+\midrule
+6-1 & 0.519 & 0.327 & 1.55 & 0.912 & $\mathbf{+0.975}$ \\
+2-1 & 0.458 & 0.294 & 5.78 & 0.892 & $+0.378$ \\
+5-1 & 0.305 & 0.319 & 1.55 & 0.775 & $-0.016$ \\
+4-1 & 0.220 & 0.328 & 1.65 & 0.825 & $-0.150$ \\
+3-1 & 0.384 & 0.360 & 2.18 & 0.744 & $-0.464$ \\
+1-1 & 0.343 & 0.365 & 3.13 & 0.758 & $\mathbf{-0.723}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+World 1-1 comes out least frustrating and 6-1 most, which is the ordering a
+player would expect: 1-1 is the game's tutorial and the only level in the set
+the agent ever completes ($C = 0.175$). That is weak corroboration, not
+validation --- the ranking is face-valid, and no human reported anything.
+
+\finding{This is the first instrument in the project whose feature set and
+signs come from a model validated against human reports rather than from our
+own reading of the literature. The weights are still not ours to reuse --- the
+fitted magnitudes are not published in a form we can apply, so each feature
+enters at unit weight --- so the index remains a ranking in units of population
+standard deviations, comparable only within this table.}
+
+% ==================================================================
+\section{Level design, measured off the ROM}
+
+Their controllable features were known to them because they generated the
+levels. Here they are recovered from the emulator's tile buffer as the agent
+traverses, along with the generator-evaluation metrics of Horn et al.\ (FDG
+2014) --- linearity, density and leniency.
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r r r r r r@{}}
+\toprule
+\textbf{Level} & $G$ & \textbf{Width} & $H_g$ & \textbf{Linearity} &
+\textbf{Density} & \textbf{Leniency} & \textbf{Enemy} & \textbf{Cols} \\
+\midrule
+1-1 & 2 & 2.50 & 0 & 0.959 & 2.421 & $-0.274$ & 0.221 & 95 \\
+2-1 & 2 & 3.50 & 0 & 0.943 & \textbf{2.626} & $\mathbf{-0.574}$ & 0.513 & 115 \\
+3-1 & 1 & 3.00 & 0 & 0.962 & 2.259 & $-0.407$ & 0.352 & 54 \\
+4-1 & 1 & 2.00 & 0 & 0.975 & 2.100 & $-0.175$ & 0.125 & 40 \\
+5-1 & 1 & 2.00 & 0 & 0.969 & 2.140 & $-0.421$ & 0.386 & 57 \\
+6-1 & 1 & 2.00 & 0 & \textbf{0.977} & 2.036 & $-0.071$ & 0.000 & 28 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+Leniency ranks 2-1 as the harshest of the six and 6-1 as the mildest, both
+driven by enemy density. Linearity sits between 0.943 and 0.977, which is what
+overworld Mario should look like --- flat ground with occasional pipes and
+stairs.
+
+\textbf{Two of these columns cannot be used, and the reason matters.}
+Gap-placement entropy $H_g$ is identically zero on all six levels. Their formula
+histograms gaps over $G$ equally-spaced segments, and with only one or two gaps
+detected per level the entropy degenerates --- their generated levels had many
+more. And the \textbf{Cols} column is the sample size: it ranges from 115
+columns on 2-1 down to 28 on 6-1, because the agent dies earlier on harder
+levels and the tile buffer only answers for ground it has reached. The design
+features for 6-1 therefore describe its opening stretch, which is also why its
+enemy density reads exactly zero.
+
+\finding{Measuring the independent variable is not free. On a generated level
+the designer knows the geometry; on a shipped ROM it has to be recovered by
+playing, and a weak agent recovers less of it. The levels where frustration is
+highest are precisely the levels whose design we have measured least well.}
+
+\subsection{Does the design predict the frustration ranking?}
+
+Spearman against the frustration index, $n = 6$ levels. This is a direction, not
+a test.
+
+\begin{center}\small
+\begin{tabular}{@{}l r l@{}}
+\toprule
+\textbf{Feature} & $\rho$ & \textbf{Source} \\
+\midrule
+Enemy compression  & $\mathbf{-0.771}$ & design \\
+Linearity          & $+0.371$ & design \\
+Density            & $-0.371$ & design \\
+Gap count $G$      & $+0.143$ & design \\
+Leniency           & $+0.029$ & design \\
+Mean gap width     & $-0.029$ & design \\
+$H_g$              & --- & constant, not computable \\
+\midrule
+$t_j$ (jumping)    & $-0.600$ & behaviour, not an index input \\
+$t_r$ (running)    & $-0.543$ & behaviour, not an index input \\
+Mean $x$ reached   & $-0.657$ & behaviour, not an index input \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+No design feature shows a convincing association. The strongest, enemy
+compression at $-0.771$, is confounded by the sample-size problem above: 6-1
+scores zero on it because no enemy was ever seen, and 6-1 is the most frustrated
+level. The two gap features that carried their result --- width and entropy ---
+are flat or unusable here.
+
+The index's own four inputs are omitted from the table. They correlate with it
+by construction and are not evidence; $d_j$ at $\rho = +0.886$ is arithmetic,
+not a finding.
+
+\finding{Their central claim --- that frustration is reachable from the
+controllable features a designer sets --- does not reproduce on six shipped
+levels. The honest reading is that the test is too weak to decide it: six
+points, one gap or two per level where their generator placed many, and a
+geometry sample that shrinks exactly where the effect should be largest. This is
+a null from insufficient instrumentation, not evidence against them.}
+
+% ==================================================================
+\section{Where the dying happens}
+
+Frustration in this literature attaches to repeated deaths in a narrow spatial
+window, which a scalar death rate cannot express. $\lambda(x)$ is the
+probability of dying in a 128\,px bin given that the bin was reached.
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r l@{}}
+\toprule
+\textbf{Level} & \textbf{Peak $x$} & \textbf{Peak $\lambda$} &
+\textbf{Top-2 share} & \textbf{Reading} \\
+\midrule
+1-1 & 1408 & 0.520 & 69\% & two pits, 1024 and 1408 \\
+2-1 & 1408 & 0.675 & 81\% & one wall at 1408 \\
+3-1 & 2048 & 0.786 & 67\% & late spike, only 14 runs reach it \\
+4-1 & 1280 & 0.720 & 79\% & \\
+5-1 & 1792 & \textbf{0.933} & \textbf{100\%} & 14 of 15 runs die there \\
+6-1 &  896 & 0.625 & 74\% & earliest wall of the six \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+Every level has a wall. Between 67\% and 100\% of all hazard is carried by two
+bins out of the twenty-odd reached, so death is not spread over the level ---
+it is concentrated at one or two places. On 5-1 the concentration is total: 14
+of the 15 runs that reach $x = 1792$ die there.
+
+\finding{This is the measurement the scalar death rate was hiding. 1-1 and 5-1
+have similar overall death rates (0.82 and 1.00) and completely different
+shapes: 1-1 spreads its deaths over two pits with a peak of 0.52, while 5-1
+puts everything at one place with a peak of 0.93. A difficulty curve and a
+difficulty wall are different design objects, and only the spatial form
+separates them.}
+
+\note{Read the late-level spikes with care. The 3-1 peak at $x = 2048$ rests on
+14 runs reaching it and 11 dying, and the deeper a bin sits the fewer runs reach
+it, so the far end of every curve is noisier than the near end. The top-2 share
+is reported because it is less sensitive to that than the peak alone.}
+
+% ==================================================================
+\section{The six candidate metrics, on a third game}
+
+The six proposed retention metrics were scored on Flappy Bird. Running them on
+a second game separates a property of a metric from a property of one game's
+geometry. Conditions are the six levels; discriminability is between-level
+spread over the metric's own bootstrap spread.
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r l@{}}
+\toprule
+\textbf{Metric} & \textbf{Mario} & \textbf{Flappy} & $r$ \textbf{vs disp.} &
+\textbf{Verdict here} \\
+\midrule
+\texttt{clutch\_frac}       & \textbf{5.38} & 13.38 & $+0.27$ & keep \\
+\texttt{cv\_step}           & 3.28 & 58.41 & $+0.27$ & keep \\
+\texttt{flow\_share}        & 2.42 & 6.46 & $+0.61$ & keep \\
+\texttt{hazard\_flatness}   & 1.82 & 4.11 & $+0.06$ & keep \\
+\texttt{tail\_ratio}        & 1.44 & 3.51 & $+0.36$ & keep \\
+\texttt{behav\_bits}        & 1.36 & 11.70 & $+0.29$ & keep \\
+\texttt{hazard\_early\_excess} & 1.34 & 2.99 & $+0.56$ & keep \\
+\texttt{flow\_bits}         & 1.27 & 7.94 & $-0.00$ & keep \\
+\texttt{clutch\_px}         & 4.77 & 9.74 & $+0.50$ & duplicate of \texttt{clutch\_frac} \\
+\texttt{churn\_games}       & \textbf{0.69} & 5.42 & $-0.19$ & \textbf{cannot separate} \\
+\texttt{cv\_payout}         & \textbf{0.00} & 69.19 & --- & \textbf{cannot separate} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+Three results worth separating.
+
+\textbf{\texttt{tail\_ratio} survives here and was dropped on Flappy Bird.}
+There it correlated with score dispersion at $+0.97$ and was discarded as a
+restatement of it; here the correlation is $+0.36$. The metric is not the
+problem --- the relationship between a score tail and score variance is a
+property of the game, and in a corridor game where progress is distance it is
+much weaker.
+
+\textbf{\texttt{cv\_payout} is identically zero across all six levels.} The
+payout schedule is fixed in these conditions, so every payout is the same size
+and its coefficient of variation is zero by construction. That is the metric
+reporting correctly on a variable that was not varied, not a failure.
+
+\textbf{\texttt{churn\_games} fails again, for a second distinct reason.} On
+Flappy Bird its apparent power came from two fully-censored builds; its
+discriminability fell from 5.42 to 1.26 once those were removed. Here it is
+0.69 outright. Two games, two mechanisms, same conclusion: the dual-threshold
+churn rule does not separate designs.
+
+\finding{\texttt{clutch\_frac} is the one metric that separates well in both
+games and stays nearly independent of score dispersion in both. It is also the
+one that required the most instrumentation --- a per-frame distance to the
+nearest lethal thing, which neither game's own interface provides. The
+best-travelling metric was the most expensive to measure, and in Mario it was
+only possible by reading RAM.}
+
+% ==================================================================
+\section{Extending the agent architecture}
+\label{sec:arch}
+
+Four additions were specified: goal-conditioned personalities, an adversarial
+boss, an LLM playstyle analyst, and hierarchical options. Three are built as
+asked. One is not buildable on this stack, and the substitution is stated here
+rather than quietly made.
+
+\subsection{Goal-conditioned personalities}
+
+The environment's reward is replaced by $R(s,a) = \mathbf{w}^{\!\top}\mathbf{r}$
+over seven named components --- new ground covered, coins, estimated kills,
+frames spent inside the hazard buffer, death, airtime and level completion.
+A personality is a weight vector; the physics are untouched.
+
+\begin{center}\small
+\begin{tabular}{@{}l l@{}}
+\toprule
+\textbf{Personality} & \textbf{Weighting} \\
+\midrule
+\texttt{speedrunner} & progress high, kills penalised, completion 40 \\
+\texttt{hunter}      & kills 4.0, progress near zero \\
+\texttt{collector}   & coins 4.0, airtime rewarded \\
+\texttt{cautious}    & hazard frames penalised, death $-20$ \\
+\texttt{baseline}    & the weighting every earlier Mario result used \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+The conditioning demonstrably bites: replaying one identical trajectory under
+three vectors returns $9.26$, $1.83$ and $-7.54$. Same frames, same actions, a
+different thing worth doing.
+
+Whether the \emph{behaviours} separate is a different question, and it is
+answered below. A reward vector states an intention; it does not guarantee a
+distinct policy. If World 1-1 only pays for running right and jumping, a hunter
+and a speedrunner converge and the weights buy nothing. Separation is measured
+with the same within-versus-between distance statistic used on the Hill Climb
+driving styles, so the two games' numbers are directly comparable.
+
+\note{One fault worth recording. The eleven style features are rates and
+shares on very different scales --- \texttt{jump\_rate} runs near 9 and
+\texttt{coin\_rate} near 6, while every share sits in $[0,1]$ --- so an
+unscaled Euclidean distance is dominated by whichever feature has the largest
+units. On an untrained pair those two alone carried almost the entire distance,
+which would have made the separability statistic a statement about jumping.
+Features are now standardised before any distance is taken.}
+
+\subsection{Which personalities actually separated}
+
+Five policies at 100k steps each, three independent rollout batches per
+personality, scored on the eleven behavioural features.
+
+\begin{center}\scriptsize
+\begin{tabular}{@{}l r r r r r r r r@{}}
+\toprule
+\textbf{Personality} & \textbf{Forward} & \textbf{Backtrack} & \textbf{Idle} &
+\textbf{Run} & \textbf{Kills/100f} & \textbf{Coins/100f} & \textbf{Hazard} &
+\textbf{Mean $x$} \\
+\midrule
+\texttt{speedrunner} & 0.581 & 0.021 & 0.268 & 0.474 & 0.651 & 0.326 & 0.039 & 759 \\
+\texttt{hunter}      & 0.551 & 0.039 & 0.231 & 0.412 & 0.636 & 0.275 & 0.031 & 830 \\
+\texttt{baseline}    & 0.619 & 0.022 & 0.232 & 0.558 & 0.666 & 0.382 & 0.032 & 868 \\
+\midrule
+\texttt{cautious}    & 0.347 & 0.093 & \textbf{0.366} & 0.324 & 0.475 & 0.228 & \textbf{0.025} & 740 \\
+\texttt{collector}   & \textbf{0.118} & \textbf{0.304} & 0.245 & \textbf{0.113} & 0.172 & 0.114 & \textbf{0.010} & 609 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+\begin{center}\small
+\begin{tabular}{@{}l r@{}}
+\toprule
+Within-style distance & 2.491 \\
+Between-style distance & 4.819 \\
+Ratio & 1.934 \\
+Separation $d$ & 1.254 \\
+Leave-one-out accuracy & \textbf{60.0\%} \ (chance 20\%, $n = 15$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+The confusion matrix is where the result is. \texttt{cautious} and
+\texttt{collector} classify perfectly, three of three each. The other three ---
+\texttt{speedrunner}, \texttt{hunter} and \texttt{baseline} --- are each
+correct once in three and are confused with one another. They are not three
+personalities; they are one, three times.
+
+\subsection{Reward shaping redirects competence; it does not create it}
+
+Look at the kill rates. \texttt{hunter} carries a kill weight of $+4.0$ and
+\texttt{speedrunner} a penalty of $-0.5$, a swing of 4.5 in the component that
+is supposed to separate them. Their kill rates are 0.636 and 0.651 per hundred
+frames --- the hunter kills very slightly \emph{less}. The objective asked for
+something the agent cannot do.
+
+Killing an enemy in Mario means landing on it from above: a precise, timed
+manoeuvre. In 100k steps the agent never acquires it, so the kill component
+almost never fires and a large weight on a term that stays near zero changes
+nothing. The two objectives collapse onto the policy that was going to be
+learned anyway, which is the \texttt{baseline} --- and that is exactly who they
+are confused with.
+
+\texttt{cautious} and \texttt{collector} separate because their objectives ask
+for things the agent can already do. Moving more slowly and pausing is
+available from the first step; so is turning around. \texttt{collector}
+backtracks on 30.4\% of frames against 2.1--3.9\% for the three that collapsed,
+and runs at a fifth of their forward speed.
+
+\finding{Goal conditioning works where the behaviour it asks for is already in
+the agent's repertoire. A reward vector can redirect competence the policy has;
+it cannot summon competence it lacks. Two of our four personalities named a
+skill the agent does not possess, and those two are indistinguishable from the
+default.}
+
+\subsection{A broken channel was inflating the separation}
+
+Run with the original coin feature the same five policies classified at
+\textbf{80\%}, not 60\%, with a ratio of 2.63 rather than 1.93. The difference
+is one feature.
+
+The wrapper sets \texttt{scored} on a coin \emph{or} on crossing a 64-pixel
+progress milestone, and the style vector counted \texttt{scored} events as
+coins. Milestones are frequent and coins are rare, so the channel was mostly a
+second progress measure --- and it read 9.95, 8.74 and 10.59 for the three
+policies that are otherwise identical, separating them on a difference in
+progress while appearing to separate them on acquisitiveness. Counting coins
+from the game's own counter puts all three at 0.27--0.38 and the spurious
+separation disappears.
+
+\finding{The symptom that exposed it was a sign error nobody would believe: the
+\texttt{collector} was collecting \emph{less} than the \texttt{speedrunner},
+1.93 against 9.95. A measure that ranks a collector last at collecting is
+either a discovery or a bug, and it was worth more than the 80\% it was
+producing.}
+
+\subsection{The adversary that could not be built, and the one that could}
+
+The proposal was a reinforcement-learned Bowser that times fireballs to
+intercept Mario. That is not buildable here, and the reasons are structural
+rather than a matter of effort: Bowser appears only in castle stages, his
+behaviour is ROM code rather than anything the environment exposes, and enemy
+spawn logic is not addressable. Driving him would mean writing enemy state into
+RAM every frame in competition with the game's own routines --- ROM hacking
+rather than wrapping --- and the result would be an opponent we wrote, not one
+the game has.
+
+What \emph{is} controllable is what this project already manipulates: which
+level is played, the power-up state, and the economy weights. A director over
+those is the same idea one level up, and it is the setup the experience-driven
+PCG literature actually uses. Two objectives, because they ask different
+questions:
+
+\begin{center}\small
+\begin{tabular}{@{}l l@{}}
+\toprule
+\textbf{Objective} & \textbf{Director reward} \\
+\midrule
+\texttt{adversarial} & $1 - \text{progress}/\text{scale}$ --- the pure opponent \\
+\texttt{flow} & $1$ inside a target progress band, falling off outside it \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+The \texttt{flow} objective is the dynamic-difficulty controller, and it
+differs from the adversary in a way that matters: too easy is as much a failure
+as too hard. A pure adversary has no such notion.
+
+With a dozen conditions this is a UCB1 bandit over arms, not a deep policy, and
+saying so is more honest than wrapping a two-layer network around twelve
+choices. The reported comparison is against a uniform-random director over the
+same budget, plus an oracle that always pulls the best arm --- because an
+advantage over random is unreadable alone. A small gap can mean the director
+failed, or that every condition is equally punishing and there was nothing to
+win. The fraction of the oracle's headroom captured separates those.
+
+\subsection{What the director learned}
+
+300 rounds over twelve conditions --- four levels crossed with three power-up
+states --- against a fixed trained player, with a uniform-random director over
+the same budget as the control.
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+\textbf{Objective} & \textbf{Arm spread} & \textbf{Random} &
+\textbf{Director} & \textbf{Late} & \textbf{Captured} \\
+\midrule
+\texttt{adversarial} & 0.492 & 0.6159 & 0.6768 \,($+0.061$) & 0.6878 \,($+0.072$) & 28\% \\
+\texttt{flow}        & 0.581 & 0.7471 & 0.7822 \,($+0.035$) & 0.7810 \,($+0.034$) & 16\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+The advantage is real and it grew with budget: at 60 rounds the adversarial
+director beat random by $+0.048$, at 300 rounds by $+0.061$, and the late-phase
+figure is higher still. Pull counts show why --- the best arm drew 44 pulls
+against 19 for the worst, so UCB concentrated where it should.
+
+It is also modest, and two things cap it. UCB1 is obliged to keep sampling
+weaker arms at a logarithmic rate, so a bandit that has identified the best
+condition still spends a substantial share of its budget elsewhere; a
+greedy-after-burn-in policy would capture more of the headroom and learn less
+about the rest. And the oracle is the maximum of twelve noisy arm means, which
+is optimistically biased, so the true headroom is smaller than 0.49 and the
+captured fraction correspondingly better than 28\%.
+
+\subsection{The director rediscovers the buffer}
+
+The ranking is the result, not the margin.
+
+\begin{center}\small
+\begin{tabular}{@{}l r l r@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textbf{Adversarial: hardest conditions}} &
+\multicolumn{2}{l@{}}{\textbf{Flow: best-balanced conditions}} \\
+\midrule
+3-1 \texttt{small} & 0.834 & 2-1 \texttt{super} & 0.973 \\
+2-1 \texttt{small} & 0.825 & 2-1 \texttt{fire}  & 0.969 \\
+1-1 \texttt{small} & 0.749 & 1-1 \texttt{super} & 0.842 \\
+4-1 \texttt{small} & 0.737 & 3-1 \texttt{super} & 0.812 \\
+\midrule
+3-1 \texttt{super} & 0.662 & 4-1 \texttt{small} & 0.669 \\
+4-1 \texttt{fire}  & 0.611 & 4-1 \texttt{super} & 0.640 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+Under the adversarial objective the four \texttt{small} conditions occupy the
+top four places and \emph{every} buffered condition sits below \emph{every}
+unbuffered one --- a clean separation, with no overlap between the groups. The
+director was free to choose levels and chose the power-up state instead.
+
+\finding{The power-up buffer dominates level selection as a difficulty lever.
+An agent given twelve ways to make the game harder, with no knowledge of
+Finding~1, converged on removing the buffer rather than on picking a harder
+stage. That is the risk result arriving from the opposite direction: the
+buffer is not a detail of the character's state, it is the strongest single
+control over difficulty this game exposes.}
+
+The \texttt{flow} objective inverts it for the same reason. Holding progress
+inside a target band requires the player to survive long enough to reach it, so
+buffered conditions dominate there --- the top four are all \texttt{super} or
+\texttt{fire}. One lever, read two ways by two objectives.
+
+\subsection{The playstyle analyst}
+
+Telemetry in, a described profile out. Two things are separated before any of
+it is built.
+
+\textbf{It is a presentation layer, not a measurement.} Everything it says is
+derived from numbers the style, risk and feature modules already compute. A
+sentence about ``reckless spatial proximity under the mushroom buffer'' is
+\texttt{hazard\_dwell} and \texttt{powerup\_level} in prose. It can make a
+profile legible; it cannot make it true, and it will narrate a broken channel
+as confidently as a working one. Every claim it emits therefore carries the
+statistic it came from, and a thresholds table is exposed in one place so there
+is somewhere to argue with it.
+
+\textbf{An external model is opt-in.} The default renderer is local and
+deterministic and sends nothing anywhere. Passing a backend callable hands the
+structured profile to a model of your choosing; that is a decision to send
+gameplay data off the machine, so it is never implicit.
+
+As a check on whether it describes anything real, it was pointed at the small
+and super conditions with no knowledge of the risk experiment. Asked what
+separates them, it ranked \texttt{hazard\_dwell} first --- $0.025$ against
+$0.123$, a spread-to-mean ratio of 1.33 --- recovering Finding~2 from the
+telemetry alone. It also names the features that do \emph{not} separate the two
+(\texttt{run\_share}, \texttt{jump\_rate}), which is the failure mode of this
+kind of narration: describing a shared trait as a distinguishing one.
+
+\subsection{Hierarchical options}
+
+Three options, each a reward vector plus a termination rule read from the same
+per-frame fields the metrics use --- the tile-map gap lookahead and the RAM
+enemy margin --- so an option ends on an observable condition, with a step cap
+as backstop.
+
+\begin{center}\small
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\textbf{Option} & \textbf{Paid for} & \textbf{Terminates when} \\
+\midrule
+\texttt{GAP\_JUMP}    & crossing missing floor & solid ground underfoot, not airborne \\
+\texttt{ENEMY\_STOMP} & estimated kills, closing distance & no enemy within 72\,px \\
+\texttt{ADVANCE}      & new ground only & a gap or an enemy appears \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+Two controls carry the experiment. The first is a \textbf{scripted chooser} of
+three if-statements over the same two fields: a learned meta-controller that
+cannot beat that has not learned hierarchical credit assignment, it has added
+parameters. The second is the \textbf{flat policy at a matched budget} --- the
+options' combined training spent on one ordinary network.
+
+\finding{Options help when sub-problems are separable, and World 1-1 is a
+corridor where running right and jumping solves most of it. Losing to the flat
+policy is a real possible outcome of this experiment, not a failure of it, and
+is reported as a result either way.}
+
+\subsection{What the options bought}
+
+Three option policies at 40k steps each, against a flat policy given their
+combined 120k so the budgets match. Forty episodes per controller.
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+\textbf{Controller} & \textbf{Mean $x$} & \textbf{s.d.} & \textbf{Max $x$} &
+\textbf{Frames} & \textbf{Switches/100f} \\
+\midrule
+scripted chooser & \textbf{892} & 360 & 2008 & \textbf{230} & 2.4 \\
+flat, matched budget & 840 & 421 & 1669 & 126 & --- \\
+random option choice & 718 & 394 & 1768 & 218 & 5.8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+\begin{center}\small
+\begin{tabular}{@{}l r r l@{}}
+\toprule
+\textbf{Comparison} & \textbf{$\Delta$ px} & \textbf{Welch $t$} & \\
+\midrule
+scripted vs \textbf{flat}   & $+52$  & $\mathbf{+0.60}$ & no difference \\
+scripted vs random          & $+174$ & $+2.06$ & the chooser matters \\
+flat vs random              & $+122$ & $+1.33$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+\textbf{The hierarchy does not beat the flat policy.} Fifty-two pixels on a
+per-episode spread of roughly 400 is nothing, and $t = 0.60$ says so. This was
+flagged as a possible outcome before the experiment ran, and it is the outcome.
+
+What \emph{did} separate is the comparison between the two option controllers.
+Choosing options on the gap lookahead and the enemy margin beats choosing them
+uniformly by 174\,px at $t = 2.06$, and the usage tells you why: the random
+chooser fires \texttt{GAP\_JUMP} on 17.2\% of frames against the scripted
+chooser's 2.0\%, running a gap-clearing skill where there is no gap. It also
+switches 5.8 times per 100 frames against 2.4 --- it is not decomposing the
+problem, it is thrashing.
+
+\finding{Having options is worth nothing; choosing them coherently is worth
+something; and neither is worth more than one ordinary network trained for the
+same total. World 1-1 is a corridor where running right and jumping solves most
+of it, so the sub-problems the architecture separates are not separable enough
+to pay for the separation.}
+
+\subsection{One difference the distance hides}
+
+The option controllers survive far longer than the flat policy --- 230 and 218
+frames against 126 --- while covering a similar distance. The flat policy
+advances faster and dies sooner; the option controllers are slower and more
+durable.
+
+That is a real behavioural difference and it is the second time this project
+has found one hiding behind a distance measure, after the curiosity arm, where
+45\% of the distance turned out to be 8\% of the progress rate. It is reported
+as a mean difference only: per-episode frame counts were not retained for this
+run, so unlike the distance comparison it carries no test, and it should be
+read as a direction to check rather than a result.
+
+% ==================================================================
+\section{What remains}
+
+\subsection{Settled}
+
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item \textbf{The power-up buffer shifts risk.} Super Mario flies 5.2\,px
+    closer to the nearest enemy at matched positions ($t = -4.95$) and triples
+    its near-miss rate. Fire Mario is disqualified for a reason that was
+    measured rather than argued.
+  \item \textbf{The director reaches the same conclusion independently.} Given
+    twelve conditions and no knowledge of that result, it removed the buffer
+    rather than choosing a harder level, and every unbuffered condition
+    outranks every buffered one.
+  \item \textbf{Curiosity persists rather than progresses}, at this budget.
+  \item \textbf{The frustration model is implemented} and ranks six levels in a
+    face-valid order; challenge and fun are not reproducible here, and the
+    missing ingredient is named.
+  \item \textbf{Every level has a wall} --- 67--100\% of all death in two bins.
+  \item \textbf{\texttt{clutch\_frac} travels across games}; the dual-threshold
+    churn rule fails in both, for two different reasons.
+  \item \textbf{Goal conditioning is bounded by the agent's repertoire.} Two of
+    four personalities separate perfectly; two name a skill the agent does not
+    have and collapse onto the default.
+  \item \textbf{Hierarchical options do not beat a flat policy} at a matched
+    budget ($t = 0.60$), though coherent option choice beats random choice
+    ($t = 2.06$).
+\end{itemize}
+
+\subsection{Open}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{A stronger agent, which is now the binding constraint.} It
+    gates three separate results: the design features are recovered by
+    traversal, so the levels whose frustration is highest are the ones whose
+    geometry is measured worst; the kill-conditioned personalities fail because
+    stomping is never learned; and the option layer has nothing to decompose
+    while the agent dies in the first corridor.
+  \item \textbf{Kill attribution.} It unlocks the challenge and fun models,
+    lets the fire condition be analysed instead of discarded, and would make
+    the \texttt{hunter} objective measurable rather than merely stated.
+  \item \textbf{A learned meta-controller}, deliberately not trained. The
+    scripted chooser already loses to a flat policy, so a learned chooser would
+    be optimising inside a losing architecture. It is worth training on a stage
+    whose sub-problems actually separate --- a castle level, not a corridor.
+  \item \textbf{Gap entropy needs levels with more gaps.} $H_g$ is identically
+    zero on all six stages because their formula histograms gaps over $G$
+    segments and $G$ is one or two here. Testing it means generated levels.
+  \item \textbf{More seeds.} Every number in this report is one training seed.
+    Signs replicate across conditions within a run, which is not replication
+    across runs.
+  \item \textbf{Curiosity at length}, with intrinsic reward logged against
+    position, to separate ``needs longer'' from a noisy-TV.
+\end{enumerate}
+
+\vspace{4pt}
+\noindent A closing note on what this report is mostly made of. Of the claims
+taken from the literature, the ones that reproduced did so cleanly and the one
+that did not failed for a reason we could name and locate. But the larger share
+of the work was establishing when a number means anything: a channel reading
+0.001 everywhere, scores pinned to a step cap, four churn rules collapsing into
+score dispersion, a safety margin that was hazards deleted, a gap entropy that
+is identically zero, two levers wired to nothing, and a coin counter that was
+secretly counting progress and inflating a separability result from 60\% to
+80\%. None of these raised an error. Each was found by an identical-output,
+impossible-value or wrong-sign signature, and each would have become a
+confident sentence in a report if it had not been.
+
+\vspace{6pt}
+{\color{rule}\hrule height 0.6pt}
+\vspace{4pt}
+\note{Code in \texttt{src/mario/} --- \texttt{config}, \texttt{env},
+\texttt{rollout}, \texttt{features} --- and in \texttt{scripts/}, as
+\texttt{mario\_risk}, \texttt{mario\_curiosity}, \texttt{mario\_metrics} and
+\texttt{mario\_link}. Tables are in \texttt{results/tables/mario\_*.json}.
+The Flappy Bird report is
+\texttt{docs/report.pdf}; the schedule is \texttt{docs/plan.pdf}.}
+
+\end{document}

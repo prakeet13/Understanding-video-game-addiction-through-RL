@@ -1,0 +1,62 @@
+[
+  {
+    "lever": "suspension_frequency",
+    "n": 5,
+    "effect_size": 1.1656,
+    "best_value": 3.5,
+    "best_index": 0.4941,
+    "spearman_rho": 0.1,
+    "monotone": false,
+    "interior_optimum": true
+  },
+  {
+    "lever": "terrain_difficulty",
+    "n": 5,
+    "effect_size": 0.8525,
+    "best_value": -120.0,
+    "best_index": 0.7938,
+    "spearman_rho": 0.5,
+    "monotone": false,
+    "interior_optimum": true
+  },
+  {
+    "lever": "gravity",
+    "n": 5,
+    "effect_size": 0.4646,
+    "best_value": 14.0,
+    "best_index": 0.3292,
+    "spearman_rho": 0.9,
+    "monotone": true,
+    "interior_optimum": false
+  },
+  {
+    "lever": "motor_torque_rear",
+    "n": 5,
+    "effect_size": 0.2511,
+    "best_value": 500.0,
+    "best_index": -0.0347,
+    "spearman_rho": 0.9,
+    "monotone": true,
+    "interior_optimum": false
+  },
+  {
+    "lever": "suspension_damping",
+    "n": 4,
+    "effect_size": 0.1813,
+    "best_value": 0.2,
+    "best_index": 0.0565,
+    "spearman_rho": -0.4,
+    "monotone": false,
+    "interior_optimum": true
+  },
+  {
+    "lever": "wheel_friction",
+    "n": 4,
+    "effect_size": 0.039,
+    "best_value": 0.35,
+    "best_index": -0.0306,
+    "spearman_rho": -0.4,
+    "monotone": false,
+    "interior_optimum": true
+  }
+]

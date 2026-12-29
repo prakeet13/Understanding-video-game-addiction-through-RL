@@ -1,0 +1,309 @@
+% Project plan.
+% Build:  pdflatex -interaction=nonstopmode plan.tex   (run twice)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=22mm,bottom=24mm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{ink}{HTML}{1A1D23}
+\definecolor{muted}{HTML}{5C6472}
+\definecolor{rule}{HTML}{C9CFD9}
+\definecolor{gold}{HTML}{8A5A12}
+\definecolor{green}{HTML}{2F6B4F}
+\definecolor{brick}{HTML}{9C4A3A}
+\definecolor{wash}{HTML}{F3F5F9}
+
+\color{ink}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{5pt}
+\setlist[itemize]{leftmargin=1.1em,itemsep=2.5pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.25}
+% Long unbreakable typewriter paths (scripts/hcr_separability.py) push lines
+% past the margin; let TeX stretch interword space in a final pass instead.
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\note}[1]{{\small\itshape\color{muted}#1\par}}
+\newcommand{\lead}[1]{{\color{muted}\textit{#1}}\par\vspace{2pt}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Agents that play the game,\\[2pt]
+   and find its addictive features\par}
+  \vspace{5pt}
+  {\color{muted}\small 21 September 2026\par}
+  \vspace{7pt}
+  {\small\textbf{Prakeet Reddy} \ 2023EE10482 \hspace{2em}
+         \textbf{Atiksh Agarwal} \ 2023EE10674\par}
+\end{center}
+\vspace{2pt}
+{\color{rule}\hrule height 0.6pt}
+\vspace{9pt}
+
+% ---------------------------------------------------------------- objective
+\section{Objective}
+
+Train agents to play a game the way a person does, then rebuild the game many
+times over --- one design feature changed on each pass --- and use the agent to
+identify which of those features reshape the risk-and-reward stream that players
+experience.
+
+\vspace{3pt}
+Three contributions:
+
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=1.9em,itemsep=4pt]
+  \item \textbf{The addictive-feature probe.} Design levers swept one at a time
+    with a retrained agent, producing a ranked attribution table: how far each
+    feature moves the structure of play, in which direction, and whether its
+    strongest setting is an extreme or a middle value. Nine levers in Flappy
+    Bird; eight physics and seven economy levers in Hill Climb Racing.
+
+  \item \textbf{An evaluation protocol for behavioural imitation.} A null band
+    --- what a random player scores, and what a player scores against themselves
+    --- plus a matched-versus-mismatched separation test with replicates.
+    Applied to our own agents it shows the paper's similarity scores carry no
+    information about who was copied.
+
+  \item \textbf{Purpose-built style features, and a second game to test them in.}
+    Generic trajectory distances measure the game more than the player.
+    Replacing them with interpretable driving features --- airtime, pitch
+    spread, throttle hold, near-flip rate --- and moving to Hill Climb Racing
+    separates whether the Flappy Bird failure was the \emph{measure} or the
+    \emph{game}.
+\end{enumerate}
+
+\vspace{4pt}
+\note{Scope. An agent has no craving and no evening to lose. What it can measure
+is the structure of the reward stream, so the index is a relative proxy for
+addictive potential, not a measurement of addiction, and it is comparable only
+within a single sweep. Human playtest validation is out of scope: it needs
+ethics approval, recruitment and a power calculation, and is a separate study.}
+
+% ---------------------------------------------------------- what we now know
+\section{Current status}
+
+\begin{center}\small
+\begin{tabular}{@{}p{44mm} p{68mm} p{32mm}@{}}
+\toprule
+\textbf{Question} & \textbf{Answer} & \textbf{Status} \\
+\midrule
+Why did PPO collapse? &
+  The paper's clip range of $\varepsilon = 0.7$. At $0.2$, two seeds learn
+  monotonically with no collapse; at $0.7$, both collapse three times --- while
+  \emph{winning} on the peak statistic the paper tunes by. &
+  {\color{green}settled} \\
+Does a high similarity score show imitation? &
+  No. In Flappy Bird a random flapper scores 72 on cosine where a player against
+  themselves scores 80.7. The whole usable band is 8 points wide. &
+  {\color{green}settled} \\
+Is that the training objective's fault? &
+  No. A pure-imitation agent, extrinsic reward switched off, is still
+  indistinguishable from one that copied a different demonstrator. &
+  {\color{green}settled} \\
+Measure, or game? &
+  Mostly the measure. In Hill Climb Racing, style features classify the driver
+  at 97.2\% where generic trajectory metrics reach a separation of only
+  $0.2$--$0.6$ on the same rollouts. &
+  {\color{green}measured} \\
+Which design levers matter? &
+  Gap size and the variable-ratio multiplier lead in Flappy Bird; suspension
+  stiffness and terrain difficulty in Hill Climb. The scripted pass ranked them
+  differently, so a fixed-skill agent is not enough. &
+  {\color{green}measured} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{3pt}
+\note{Numbers and derivations in \texttt{docs/report.pdf}; generated tables in
+\texttt{docs/results.pdf}, rebuilt from \texttt{results/} by
+\texttt{scripts/report.py}.}
+
+% ------------------------------------------------------------ architecture
+\section{Architecture}
+\lead{One pipeline, two games. Everything right of the trainer is shared; only
+the environment and the style features are game-specific.}
+
+\vspace{2pt}
+\begin{center}
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style  = {draw=rule, line width=0.6pt, text width=36mm, inner sep=4pt,
+                 align=left, anchor=north west},
+  game/.style = {draw=gold, line width=1pt, text width=36mm, inner sep=4pt,
+                 align=left, anchor=north west},
+  dark/.style = {draw=none, fill=ink, text=white, text width=46mm,
+                 inner sep=5.5pt, align=left, anchor=north west},
+  ctrl/.style = {draw=green, line width=1pt, fill=wash, text width=38mm,
+                 inner sep=4pt, align=left, anchor=north west},
+  hdr/.style  = {font=\scriptsize\bfseries, anchor=base west},
+  ar/.style   = {-{Latex[length=1.8mm,width=1.4mm]}, line width=0.65pt, draw=ink},
+  loop/.style = {-{Latex[length=1.8mm,width=1.4mm]}, line width=0.65pt, draw=gold},
+]
+\node[hdr] at (0,0.3)    {ENVIRONMENTS};
+\node[hdr] at (4.75,0.3) {SHARED TRAINER};
+\node[hdr] at (10.9,0.3) {EVALUATION};
+
+\node[game] (fb) at (0,0)
+  {\textbf{Flappy Bird}\ {\color{gold}(ours)}\\[1pt]
+   8-D state, 1 action, 9 design levers. One viable line.};
+\node[game] (hc) at ([yshift=-3mm]fb.south west)
+  {\textbf{Hill Climb Racing}\\[1pt]
+   Box2D via \texttt{HillRacing-v0}; our 13-D wrapper adds angular velocity,
+   velocity and terrain gradient.};
+\node[box] (dem) at ([yshift=-3mm]hc.south west)
+  {\textbf{Demonstrations}\\[1pt] strong and weak runs, three styles per game};
+
+\node[dark] (tr) at (4.75,0)
+  {\textbf{One trainer, four switches}\\[3pt]
+   \textbf{PPO} clipped surrogate with GAE\\[2pt]
+   \textbf{A2C} one epoch, clipping off\\[2pt]
+   \textbf{BC} cross-entropy on the demos\\[2pt]
+   \textbf{GAIL} discriminator, $-\log(1-D)$\\[4pt]
+   {\color{green!45!white}\itshape control arm: extrinsic strength $0$,\\
+    so imitation is all that is left}};
+
+\node[box] (gen) at (10.9,0)
+  {\textbf{Generic similarity}\\[1pt] the paper's ten measures on raw state
+   vectors};
+\node[ctrl] (sty) at ([yshift=-3mm]gen.south west)
+  {\textbf{Style features}\ {\color{green}(new)}\\[1pt] airtime, pitch spread,
+   throttle hold, near-flip; null band and classifier};
+\node[box] (eng) at ([yshift=-3mm]sty.south west)
+  {\textbf{Engagement metrics}\\[1pt] near-miss, payout spread, hazard, tail};
+
+\draw[ar] (fb.east)  -- ++(0.3,0) |- ([yshift=-6mm]tr.north west);
+\draw[ar] (hc.east)  -- ++(0.3,0) |- ([yshift=-18mm]tr.north west);
+\draw[ar] (dem.east) -- ++(0.3,0) |- ([yshift=-30mm]tr.north west);
+\draw[ar] ([yshift=-18mm]tr.north east) -- ([yshift=-18mm]gen.north west);
+
+\path let \p1=(dem.south), \p2=(tr.south), \p3=(eng.south) in
+  coordinate (bot) at (0, {min(\y1,min(\y2,\y3)) - 7mm});
+\coordinate (ret) at (-0.4,0);
+\draw[loop] (eng.south) -- (eng.south |- bot) -- (ret |- bot)
+            -- (ret |- fb.west) -- (fb.west);
+\node[anchor=north, font=\scriptsize\itshape, text=gold] at ($(bot)+(6.4,-0.03)$)
+  {lever attribution writes the next build of the game, and the sweep runs again};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+% ----------------------------------------------------------- output tables
+\section{What comes out}
+
+\begin{center}\small
+\begin{tabular}{@{}p{24mm} p{58mm} p{50mm} l@{}}
+\toprule
+\textbf{Table} & \textbf{Columns} & \textbf{The question it answers} & \\
+\midrule
+T1 \ Training results &
+  brain $\times$ highest average reward, best score, \emph{final} mean score &
+  Does each brain reach what the paper reports --- and hold it? &
+  {\scriptsize\color{green}repl.}\\
+T2--T3 \ Similarity &
+  pair $\times$ ten measures, on action and state vectors &
+  The paper's Tables 13 and 14. &
+  {\scriptsize\color{green}repl.}\\
+T4 \ Null band &
+  arm $\times$ score against each reference player &
+  What does a random player score, and a player against themselves? &
+  {\scriptsize\color{brick}new}\\
+T5 \ Imitation margin &
+  brain $\times$ margin, s.d., $t$, over replicates &
+  Does a brain resemble \emph{its own} demonstrator more than the others? &
+  {\scriptsize\color{brick}new}\\
+T6 \ Style separability &
+  game $\times$ within-style distance, between-style distance, classifier
+  accuracy &
+  Does the game admit distinguishable styles at all, and can we detect them? &
+  {\scriptsize\color{brick}new}\\
+T7 \ Lever sweep &
+  build $\times$ mean score, near-miss rate, payout spread, hazard, tail, index &
+  What does each setting of each lever do to the shape of play? &
+  {\scriptsize\color{brick}new}\\
+T8 \ Lever attribution &
+  lever $\times$ effect size, best value, rank correlation, interior optimum &
+  Which features drive addictive potential, and by how much. &
+  {\scriptsize\color{brick}new}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\note{T6 decides whether T5 is worth computing: a game that does not admit
+distinguishable styles cannot show an agent reproducing one. It is run before
+any imitation learning, not after.}
+
+\vspace{6pt}
+\note{\textbf{A caveat that must travel with the Hill Climb lever table.} The
+upstream environment has no fuel, no coins and no configurable crash penalty, so
+those levers are a reward layer we wrote. A sweep over them measures our design,
+not the shipped game. The physics levers --- gravity, terrain difficulty, motor
+torque, suspension, wheel friction --- are the game's own.
+\texttt{src/hcr/config.py} keeps the two groups separate for exactly this
+reason.}
+
+% ---------------------------------------------------------------- timeline
+\section{Timeline}
+\lead{Eight weeks, 21 September to 15 November. Replication and the
+separability check come first, so the probe has a control it can trust.}
+
+\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, x=14.2mm, y=6.4mm]
+
+\foreach \i/\d in {0/21 Sep,1/28 Sep,2/5 Oct,3/12 Oct,4/19 Oct,5/26 Oct,
+                   6/2 Nov,7/9 Nov}{
+  \draw[rule,line width=0.4pt] (\i,0.6) -- (\i,-8.6);
+  \node[anchor=south,font=\scriptsize\bfseries] at (\i+0.5,0.75) {W\the\numexpr\i+1\relax};
+  \node[anchor=south,font=\scriptsize,text=muted] at (\i+0.5,0.28) {\d};
+}
+\draw[rule,line width=0.4pt] (8,0.6) -- (8,-8.6);
+
+\foreach \r/\s/\e/\c/\lab/\nt in {%
+  0/0/1/green/{Flappy Bird: env, demos, metrics}/{done},
+  1/0/1/green/{Flappy Bird: clip study, null band}/{done},
+  2/0/1/green/{Hill Climb: wrapper, styles}/{done},
+  3/0/2/brick/{Flappy Bird: trained sweep}/{running},
+  4/1/3/brick/{Hill Climb: demos and BC}/{styles first},
+  5/2/5/gold/{Hill Climb: imitation margin}/{margin test},
+  6/3/7/brick/{Hill Climb: lever sweeps}/{physics, then economy},
+  7/5/8/gold/{Cross-game write-up, freeze}/{}}{
+  \node[anchor=east,font=\scriptsize] at (-0.15,-\r-0.45) {\lab};
+  \fill[\c] (\s+0.03,-\r-0.16) rectangle (\e-0.03,-\r-0.74);
+  \node[anchor=west,font=\scriptsize,text=white] at (\s+0.14,-\r-0.45) {\nt};
+}
+
+\foreach \w/\m in {3/{HCR BC trained},5/{margin known},8/{report}}{
+  \draw[gold,line width=1pt] (\w,-8.7) -- (\w,-9.05);
+  \node[anchor=north east,font=\scriptsize,text=gold,align=right]
+    at (\w+0.05,-9.1) {\m};
+}
+\end{tikzpicture}
+\end{center}
+
+\vspace{12pt}
+\note{The critical path is week~3: does a behavioural-cloning agent trained on a
+Hill Climb demonstration reproduce that demonstrator's \emph{style}, as measured
+by features that classify the scripted styles at 97.2\%? Flappy Bird cannot
+answer this, because its measures cannot see style at all. Hill Climb can, so a
+negative result there is about imitation learning rather than about
+instrumentation --- which is the question the paper is actually asking.}
+
+\vspace{6pt}
+\note{Recording real human demonstrations is the one task neither of us can
+automate. Upstream ships a \texttt{hill-climb-play} keyboard mode, so the Hill
+Climb demos are cheap to record; do them in week~2 rather than late.}
+
+\end{document}

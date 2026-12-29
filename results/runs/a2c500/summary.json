@@ -1,0 +1,12 @@
+{
+  "trainer_type": "a2c",
+  "max_steps": 500000,
+  "episodes": 18975,
+  "highest_avg_reward": -0.415,
+  "best_episode_reward": 1.09,
+  "final_mean_reward": -0.77,
+  "mean_score": 0.0,
+  "best_score": 1,
+  "final_mean_score": 0.0,
+  "wall_seconds": 245.1
+}

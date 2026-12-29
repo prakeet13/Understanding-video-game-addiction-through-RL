@@ -1,0 +1,116 @@
+# Intrinsic curiosity (Pathak et al., ICML 2017), in ML-Agents' vocabulary.
+#
+# Three arms, meant to be compared against each other:
+#
+#   extrinsic   the game reward only -- the control
+#   curiosity   NO game reward at all (strength: 0.0), curiosity only. This is
+#               the Mario experiment: can an agent learn to play with no score
+#               signal, purely to resolve its own prediction error?
+#   both        game reward plus a curiosity bonus, the practical setting
+#
+# `strength` is ML-Agents' weight on the extrinsic reward signal and
+# `curiosity.strength` the weight on the intrinsic one, so the three arms
+# differ only in those two numbers.
+
+extrinsic:
+  trainer_type: ppo
+  batch_size: 256
+  buffer_size: 10000
+  learning_rate: 0.0005
+  beta: 0.005
+  epsilon: 0.2
+  lambd: 0.95
+  num_epoch: 5
+  learning_rate_schedule: linear
+  normalize: false
+  hidden_units: 128
+  num_layers: 2
+  gamma: 0.99
+  strength: 1.0
+  time_horizon: 1000
+  max_steps: 300000
+  summary_freq: 50000
+  num_envs: 1
+
+curiosity:
+  trainer_type: ppo
+  batch_size: 256
+  buffer_size: 10000
+  learning_rate: 0.0005
+  beta: 0.005
+  epsilon: 0.2
+  lambd: 0.95
+  num_epoch: 5
+  learning_rate_schedule: linear
+  normalize: false
+  hidden_units: 128
+  num_layers: 2
+  gamma: 0.99
+  strength: 0.0            # no game reward whatsoever
+  time_horizon: 1000
+  max_steps: 300000
+  summary_freq: 50000
+  num_envs: 1
+  curiosity:
+    strength: 0.05
+    learning_rate: 0.001
+    feature_dim: 32
+    hidden_units: 128
+    beta: 0.2              # Pathak's weighting: the inverse model dominates
+
+both:
+  trainer_type: ppo
+  batch_size: 256
+  buffer_size: 10000
+  learning_rate: 0.0005
+  beta: 0.005
+  epsilon: 0.2
+  lambd: 0.95
+  num_epoch: 5
+  learning_rate_schedule: linear
+  normalize: false
+  hidden_units: 128
+  num_layers: 2
+  gamma: 0.99
+  strength: 1.0
+  time_horizon: 1000
+  max_steps: 300000
+  summary_freq: 50000
+  num_envs: 1
+  curiosity:
+    strength: 0.05
+    learning_rate: 0.001
+    feature_dim: 32
+    hidden_units: 128
+    beta: 0.2
+
+# Identical to `curiosity`, but the intrinsic reward is NOT masked on terminal
+# transitions. If curiosity-only fails because dying is the most surprising
+# event in the game, this arm should fail harder -- shorter episodes, lower
+# score -- and that difference is the diagnosis.
+curiosity_unmasked:
+  trainer_type: ppo
+  batch_size: 256
+  buffer_size: 10000
+  learning_rate: 0.0005
+  beta: 0.005
+  epsilon: 0.2
+  lambd: 0.95
+  num_epoch: 5
+  learning_rate_schedule: linear
+  normalize: false
+  hidden_units: 128
+  num_layers: 2
+  gamma: 0.99
+  strength: 0.0
+  time_horizon: 1000
+  max_steps: 300000
+  summary_freq: 50000
+  num_envs: 1
+  curiosity:
+    strength: 0.05
+    learning_rate: 0.001
+    feature_dim: 32
+    hidden_units: 128
+    beta: 0.2
+    mask_terminal: false

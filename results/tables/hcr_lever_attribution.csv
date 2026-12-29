@@ -1,0 +1,7 @@
+lever,n,effect_size,best_value,best_index,spearman_rho,monotone,interior_optimum
+suspension_frequency,5,1.1656,3.5,0.4941,0.1,False,True
+terrain_difficulty,5,0.8525,-120.0,0.7938,0.5,False,True
+gravity,5,0.4646,14.0,0.3292,0.9,True,False
+motor_torque_rear,5,0.2511,500.0,-0.0347,0.9,True,False
+suspension_damping,4,0.1813,0.2,0.0565,-0.4,False,True
+wheel_friction,4,0.039,0.35,-0.0306,-0.4,False,True

@@ -1,0 +1,12 @@
+metric,matched_mean,mismatched_mean,separation_d
+values_similarity_short,17.389,17.208,1.112
+manhattan2,8.205,8.276,0.936
+euclidean_distance_wNorm,3.653,3.676,0.688
+dice_coefficient,88.45,88.385,0.371
+manhattan,1.833,1.843,0.323
+mahalanobis_dist,3.642,3.645,0.118
+pearson_corr,51.085,50.974,0.113
+cosine_similarity,81.91,81.878,0.106
+cosine_distance,18.09,18.122,0.106
+euclidean_distance,0.944,0.946,0.081
+dtw_distance,0.393,0.394,0.063

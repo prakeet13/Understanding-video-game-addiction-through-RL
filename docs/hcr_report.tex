@@ -1,0 +1,395 @@
+% Hill Climb Racing findings report.
+% Build:  pdflatex -interaction=nonstopmode hcr_report.tex   (run twice)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=23mm,bottom=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{1A1D23}
+\definecolor{muted}{HTML}{5C6472}
+\definecolor{rule}{HTML}{C9CFD9}
+\definecolor{green}{HTML}{2F6B4F}
+\definecolor{brick}{HTML}{9C4A3A}
+\definecolor{wash}{HTML}{F3F5F9}
+
+\color{ink}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{15pt}{5pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=3pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.22}
+% Long unbreakable typewriter paths (scripts/hcr_separability.py) push lines
+% past the margin; let TeX stretch interword space in a final pass instead.
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\note}[1]{{\small\itshape\color{muted}#1\par}}
+\newcommand{\finding}[1]{\vspace{3pt}\noindent\fcolorbox{rule}{wash}{%
+  \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule}\small #1\end{minipage}}
+  \vspace{4pt}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Hill Climb Racing:\\[2pt]
+   do games admit distinguishable play styles?\par}
+  \vspace{6pt}
+  {\color{muted}\small Extending the addictive-feature probe to a second game,
+   and testing the diagnosis reached in Flappy Bird\par}
+  \vspace{7pt}
+  {\small\textbf{Prakeet Reddy} \ 2023EE10482 \hspace{2em}
+         \textbf{Atiksh Agarwal} \ 2023EE10674 \hspace{2em}
+         {\color{muted}21 September 2026}\par}
+\end{center}
+\vspace{2pt}
+{\color{rule}\hrule height 0.6pt}
+\vspace{10pt}
+
+\section*{Summary}
+
+The Flappy Bird replication ended on a negative result: no similarity measure
+could tell which demonstrator an agent had copied, even when copying was the
+agent's only objective. Two explanations were available. The measures might be
+too blunt, or Flappy Bird might not admit distinguishable play styles at all ---
+a flap buys a fixed arc, and only one line through each gap survives.
+
+Those explanations are separable, and this second game separates them. Hill
+Climb Racing gives the driver throttle modulation, pitch control and airtime, so
+there is more than one way down the hill. Three findings:
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.8em,itemsep=4pt]
+  \item Driving here is a genuine skill: naive throttle reaches 16\,m, a
+    controller that manages pitch reaches 502\,m.
+  \item Driving styles \emph{are} separable --- purpose-built style features
+    classify the driver at 97.2\%, where the generic trajectory measures that
+    failed in Flappy Bird manage a separation of 0.2 to 0.6 on the same
+    rollouts. The Flappy Bird failure was mostly the measure.
+  \item Of six physics levers, suspension stiffness and terrain difficulty
+    dominate; the rest are inside the run-to-run noise at the sample size used.
+\end{enumerate}
+
+\vspace{3pt}
+\note{Numbers come from \texttt{results/tables/}, reproducible via
+\texttt{scripts/hcr\_separability.py} and \texttt{scripts/hcr\_probe.py}.
+Generated tables are in \texttt{docs/hcr\_results.pdf}.}
+
+% ==================================================================
+\section{What the environment provides, and what had to be added}
+
+The base environment is \texttt{alexzh3/hillclimbracing} (GPL-3.0), a Gymnasium
+environment with Box2D physics, a ragdoll driver and Perlin-noise terrain. It is
+considerably less complete than the project plan assumed.
+
+\begin{center}\small
+\begin{tabular}{@{}p{26mm} p{56mm} p{58mm}@{}}
+\toprule
+& \textbf{Upstream} & \textbf{Our wrapper} \\
+\midrule
+Observation &
+  \texttt{Dict}: chassis position (2), chassis angle (1), wheel speeds (2),
+  on-ground flags (2) &
+  flat 13-vector, adding angular velocity, chassis velocity and the gradient of
+  the terrain ahead \\
+Action & \texttt{Discrete(3)}: idle, gas, reverse & unchanged \\
+Physics levers &
+  gravity and terrain difficulty are module constants; motor torque, suspension
+  and wheel friction are hard-coded &
+  six patched per reset --- on the module before the world is built, on the
+  Box2D objects after \\
+Fuel, coins, crash penalty &
+  none of the three exist &
+  added as a reward layer, so a sweep over them measures our design rather than
+  the shipped game \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+\note{The original plan specified an eight-value observation including fuel level
+and terrain gradient, and nine levers including \texttt{fuel\_depletion\_rate},
+\texttt{coin\_payout\_multiplier} and \texttt{vr\_payout\_probability}. None of
+those existed in either candidate environment. \texttt{src/hcr/config.py} keeps
+\textsc{physics} levers (the game's own) separate from \textsc{economy} levers
+(ours) for exactly this reason.}
+
+\note{Install: the package pins \texttt{box2d-py}, which needs SWIG at build
+time and fails on Windows. Install \texttt{swig}, then \texttt{box2d}, then the
+package with \texttt{-{}-no-deps}; the \texttt{box2d} wheel supplies the same
+\texttt{Box2D} module.}
+
+% ==================================================================
+\section{Finding 1: driving is a skill}
+
+Full throttle wheelies the car and flips it inside 100 steps, at 16\,m. A
+controller that levels the chassis while airborne and lifts off the throttle
+when the nose starts rising reaches 502\,m on the same terrain --- a factor of
+thirty.
+
+\finding{This is the property Flappy Bird lacked. There, a flap set vertical
+velocity to $-9$ against gravity $+1$, so every tap bought the same 45\,px arc
+and only flap lanes between roughly 0.0 and 0.35 half-gaps survived. Skill had
+almost nowhere to express itself. Here it has throttle timing, pitch management
+and airtime.}
+
+\subsection{Three styles, all viable}
+
+Each style is the same control law with a different appetite for throttle,
+airtime and braking. The random driver is the floor.
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+\textbf{Style} & \textbf{Distance (m)} & \textbf{Gas} & \textbf{Airtime} &
+\textbf{Throttle hold} & \textbf{Switch rate} & \textbf{Near-flip} \\
+\midrule
+cautious & 305.5 & 0.35 & 0.42 & 0.08 & 0.58 & 0.00 \\
+balanced & 349.6 & 0.50 & 0.45 & 0.10 & 0.57 & 0.00 \\
+reckless & 372.8 & 0.68 & 0.45 & 0.15 & 0.45 & 0.00 \\
+\midrule
+random   &  87.1 & 0.52 & 0.70 & 0.11 & 0.59 & 0.19 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==================================================================
+\section{Finding 2: the styles are separable, and the measure is what mattered}
+
+The question that decides whether the imitation half of the project is worth
+continuing --- answered before any behavioural cloning is trained, which is the
+sequencing mistake Flappy Bird made. Two families of measure are applied to
+\emph{the same} rollouts.
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+\textbf{Measure family} & \textbf{Within style} & \textbf{Between styles} &
+\textbf{Separation $d$} \\
+\midrule
+\textbf{driving-style features} & \textbf{0.086} & \textbf{0.358} &
+  $\mathbf{+1.56}$ \\
+\midrule
+cosine similarity   & 87.83 & 87.25 & $+0.64$ \\
+Dice coefficient    & 92.80 & 92.45 & $+0.59$ \\
+Pearson correlation & 68.25 & 67.42 & $+0.20$ \\
+Euclidean distance  &  1.24 &  1.29 & $-0.82$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+Between-style distance is 4.2 times within-style distance for the style
+features. Leave-one-out nearest-centroid classification of held-out runs reaches
+\textbf{97.2\%} against a 33.3\% chance rate, with a single confusion:
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+\textbf{actual \textbackslash\ predicted} & \textbf{balanced} &
+\textbf{cautious} & \textbf{reckless} \\
+\midrule
+balanced & 12 & 0 & 0 \\
+cautious & 0 & 12 & 0 \\
+reckless & 1 & 0 & 11 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\finding{\textbf{The Flappy Bird failure was mostly the measure.} Generic
+trajectory distances are weak even in a game that demonstrably admits distinct
+styles, and Euclidean distance has the wrong sign. Purpose-built features reach
+97.2\% on identical data. The game mattered too, but secondarily: Flappy Bird's
+single viable line meant there was less style to find \emph{and} a blunt
+instrument to find it with.}
+
+\note{One limit. These three styles differ by construction, being different
+controller parameters, so this shows that the game admits distinguishable styles
+and that the features detect them. It does not yet show that a \emph{trained}
+agent reproduces one. That is the next test, and unlike in Flappy Bird it is now
+worth running.}
+
+% ==================================================================
+\section{Finding 3: design levers}
+
+One lever at a time against the vanilla build, scored by the same engagement
+index as Flappy Bird --- the wrapper emits the same per-step fields, so one
+module scores both games. Effect size is in units of the sweep's own standard
+deviation.
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r c c@{}}
+\toprule
+\textbf{Lever} & \textbf{Values} & \textbf{Effect size} & \textbf{Best value} &
+\textbf{Monotone} & \textbf{Interior optimum} \\
+\midrule
+suspension frequency & 5 & \textbf{1.166} & 3.5    & no  & yes \\
+terrain difficulty   & 5 & \textbf{0.853} & $-120$ & no  & yes \\
+gravity              & 5 & 0.465 & 14.0   & yes & no  \\
+motor torque, rear   & 5 & 0.251 & 500    & yes & no  \\
+suspension damping   & 4 & 0.181 & 0.2    & no  & yes \\
+wheel friction       & 4 & 0.039 & 0.35   & no  & yes \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+Suspension stiffness dominates, and the effect is not subtle: at a frequency of
+2.0 the car cannot move at all, scoring zero with a hazard rate of 1.000; at 5.0
+it scores 10.8. Terrain difficulty behaves as expected, score falling from 16.4
+to 3.5 as it moves from $-210$ to $-90$ while hazard rises from 0.008 to 0.036.
+
+\finding{\textbf{These effect sizes are not yet stable.} The sweep was run three
+times while the motor-torque lever was being repaired. Across those runs
+\emph{wheel friction} --- whose values never changed --- reported effect sizes of
+0.034, 0.520 and 0.039. The index is z-scored within a sweep, so every lever's
+number moves when any other lever's spread moves, and at eight runs per build
+the run-to-run noise is comparable to the smaller effects. Only the top two are
+large enough to read confidently. The fix is the one already applied on the
+Flappy Bird side: repeat the sweep and report each effect with a spread.}
+
+\note{Physics levers only. The scripted driver never reads reward, so it is
+blind to the economy levers --- coin payout, the variable-ratio schedule, the
+flip penalty --- exactly as the Flappy Bird scripted pass was blind to its reward
+levers. Those need a trained agent.}
+
+% ==================================================================
+\section{Instrumentation notes}
+
+Three problems here are worth recording. Each was caught by an
+identical-output signature rather than by reading the code, and each would
+have quietly corrupted a result table.
+
+\subsection{A lever that was wired to nothing}
+
+\texttt{motor\_torque\_rear} initially produced byte-identical results for all
+five settings --- the zero-variance signature that flagged dead levers in Flappy
+Bird. Three faults were stacked behind it:
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.8em,itemsep=2pt]
+  \item \texttt{maxMotorTorque} is write-only on pybox2d's
+    \texttt{b2RevoluteJoint} --- reading it raises --- so guarding the write with
+    \texttt{hasattr} skipped it entirely.
+  \item \texttt{Car.motor\_on} and \texttt{Car.set\_motor\_wheel\_speed} both
+    end by writing a hard-coded 500\,/\,250, so a value set at reset does not
+    survive the first throttle frame.
+  \item Writing it \emph{after} \texttt{env.step()} is still too late. The game
+    calls \texttt{motor\_on}, then steps the world, so the next
+    \texttt{motor\_on} overwrites our value before any physics runs with it.
+    The value read back correctly whenever it was inspected and was never
+    correct when it mattered.
+\end{enumerate}
+
+\vspace{3pt}
+Fixed by wrapping those two methods so our write lands last but still before
+\texttt{world.Step()}. And then the lever was \emph{still} flat, for a fourth
+reason: steady-state torque demand is about 12\,N\,m, while the ceiling binds for
+roughly two frames at launch. The entire 250--900 range tested was saturated. At
+a range that binds, the lever behaves properly:
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+\textbf{Max torque (N\,m)} & 5 & 15 & 40 & 120 & 500 \\
+\midrule
+Mean score & 2.2 & 6.2 & 12.0 & 12.8 & 12.8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{A second lever wired to nothing: fuel}
+
+The torque fault above was found because a lever produced identical output at
+every setting. Fuel was found the other way round --- by a build that produced
+identical output to a \emph{different} build. A \texttt{no fuel} variant was
+added to a comparison set and returned trajectories matching vanilla step for
+step: 4793, 6000 and 5850 frames on the first three seeds, with the same coin
+counts.
+
+The reason is that there was nothing to switch off. \texttt{vanilla} ships
+\texttt{fuel\_burn\_rate}~$= 0.0$, so fuel is disabled by default and setting it
+to zero is a no-op. That alone makes the ``no fuel'' build a duplicate.
+
+The lever does not bite where it \emph{is} set, either. \texttt{maxed} runs
+\texttt{fuel\_burn\_rate}~$= 0.0018$ against a capacity of 1.0, and across three
+runs of 3000 frames the tank fell only to 0.9, with \textbf{zero} out-of-fuel
+frames in 9000 frames of driving. Pickups arrive faster than the burn drains
+them, so the constraint never becomes a constraint.
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+\textbf{Preset} & \textbf{Burn rate} & \textbf{Capacity} &
+\textbf{Min fuel seen} & \textbf{Out-of-fuel frames} \\
+\midrule
+\texttt{vanilla} & 0.0    & 1.0 & 1.0 & 0 \\
+\texttt{maxed}   & 0.0018 & 1.0 & 0.9 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+Fuel is the mechanic that in the commercial game creates the run-ending tension
+this whole layer was added to model, so an inert fuel lever is not a cosmetic
+gap. Two changes are needed before any economy result can be reported: a burn
+rate that empties the tank inside a typical run, and a pickup spacing that does
+not refill it faster than it drains. Both are ours --- fuel is part of the
+economy layer this project added, not of the upstream environment.
+
+\finding{Two of the economy and physics levers examined closely turned out to be
+connected to nothing, and each was found by an identical-output signature rather
+than by reading the code. Neither would have shown up as an error. The general
+lesson for the sweep is that a lever reporting a small effect and a lever
+reporting no effect need different explanations, and only one of them is about
+game design.}
+
+\subsection{Metrics that did not transfer}
+
+\textbf{Near-flip threshold.} At $60^\circ$ the channel read exactly zero for
+every build: the drivers level the chassis and rarely exceed $25^\circ$.
+Calibrated to $25^\circ$, which made hazard, clearance and session variance
+live. It is a measurement threshold, not a design lever, and is deliberately
+excluded from the sweep grid --- sweeping it would change the counting rule
+rather than the game.
+
+\textbf{Near-miss rate.} Still reads zero, and this one is structural rather
+than a calibration problem. Near-miss is sampled at scoring events, and coins
+here are collected continuously along the track rather than at a discrete risk
+moment like a pipe gap. It needs a game-specific definition --- peak pitch within
+a window rather than pitch at the instant of scoring.
+
+% ==================================================================
+\section{What remains}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Record human demonstrations.} Upstream ships a
+    \texttt{hill-climb-play} keyboard mode, so this is cheap, and it is the one
+    task that cannot be automated.
+  \item \textbf{Train BC and GAIL per style} and test whether the agent
+    reproduces its demonstrator's style under the features validated above. This
+    is the test Flappy Bird could not support.
+  \item \textbf{Repeat the lever sweep} and report effects with a spread, so the
+    smaller levers can be read at all.
+  \item \textbf{Re-define near-miss} for this game and re-run with that channel
+    live.
+  \item \textbf{Sweep the economy levers with a trained agent}, which the
+    scripted driver cannot do.
+\end{enumerate}
+
+\vspace{6pt}
+{\color{rule}\hrule height 0.6pt}
+\vspace{4pt}
+\note{Code lives in \texttt{src/hcr/} --- \texttt{config}, \texttt{env},
+\texttt{drivers}, \texttt{style} --- and in \texttt{scripts/}, as
+\texttt{hcr\_separability}, \texttt{hcr\_probe} and \texttt{hcr\_report}. The
+companion Flappy Bird report is \texttt{docs/report.pdf}; the schedule is
+\texttt{docs/plan.pdf}.}
+
+\end{document}

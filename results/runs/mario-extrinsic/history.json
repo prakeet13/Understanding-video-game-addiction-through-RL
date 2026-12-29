@@ -1,0 +1,13 @@
+[
+  {
+    "step": 102400,
+    "mean_reward": 24.117,
+    "max_reward": 84.34,
+    "mean_score": 12.66,
+    "max_score": 40,
+    "episodes": 628,
+    "policy_loss": -0.0291,
+    "value_loss": 11.3882,
+    "entropy": 1.7044
+  }
+]

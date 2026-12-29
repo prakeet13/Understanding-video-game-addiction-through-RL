@@ -1,0 +1,20 @@
+{
+  "small": {
+    "enemies_per_frame": 1.2640485763549805,
+    "frac_frames_no_enemy": 0.17943805874840357,
+    "b_press_frac": 0.5491698595146871,
+    "mean_margin": 99.48881145404152
+  },
+  "super": {
+    "enemies_per_frame": 1.5527204275131226,
+    "frac_frames_no_enemy": 0.16416510318949343,
+    "b_press_frac": 0.5652908067542214,
+    "mean_margin": 88.1616158113941
+  },
+  "fire": {
+    "enemies_per_frame": 1.0857266187667847,
+    "frac_frames_no_enemy": 0.31353919239904987,
+    "b_press_frac": 0.6288058734614554,
+    "mean_margin": 97.6600721208448
+  }
+}

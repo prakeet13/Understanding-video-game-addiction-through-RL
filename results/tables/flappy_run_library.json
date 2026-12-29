@@ -1,0 +1,1992 @@
+{
+ "levels": [
+  "std"
+ ],
+ "powerups": [
+  "std"
+ ],
+ "styles": [
+  "low",
+  "mid",
+  "high"
+ ],
+ "skills": [
+  0.04,
+  0.22
+ ],
+ "level_length": {
+  "std": 57.65999999999991
+ },
+ "steps_per_s": 60.0,
+ "overhead_s": 1.0,
+ "cells": [
+  {
+   "level": "std",
+   "powerup": "std",
+   "style": "low",
+   "skill": 0.04,
+   "runs": [
+    {
+     "x": 8,
+     "died": true,
+     "flag": false,
+     "frames": 353,
+     "near_miss_frames": 1,
+     "opportunities": 8
+    },
+    {
+     "x": 22,
+     "died": true,
+     "flag": false,
+     "frames": 857,
+     "near_miss_frames": 4,
+     "opportunities": 22
+    },
+    {
+     "x": 9,
+     "died": true,
+     "flag": false,
+     "frames": 404,
+     "near_miss_frames": 5,
+     "opportunities": 9
+    },
+    {
+     "x": 7,
+     "died": true,
+     "flag": false,
+     "frames": 317,
+     "near_miss_frames": 2,
+     "opportunities": 7
+    },
+    {
+     "x": 10,
+     "died": true,
+     "flag": false,
+     "frames": 425,
+     "near_miss_frames": 3,
+     "opportunities": 10
+    },
+    {
+     "x": 31,
+     "died": true,
+     "flag": false,
+     "frames": 1190,
+     "near_miss_frames": 5,
+     "opportunities": 31
+    },
+    {
+     "x": 7,
+     "died": true,
+     "flag": false,
+     "frames": 317,
+     "near_miss_frames": 1,
+     "opportunities": 7
+    },
+    {
+     "x": 44,
+     "died": true,
+     "flag": false,
+     "frames": 1651,
+     "near_miss_frames": 9,
+     "opportunities": 44
+    },
+    {
+     "x": 9,
+     "died": true,
+     "flag": false,
+     "frames": 396,
+     "near_miss_frames": 9,
+     "opportunities": 9
+    },
+    {
+     "x": 2,
+     "died": true,
+     "flag": false,
+     "frames": 137,
+     "near_miss_frames": 1,
+     "opportunities": 2
+    },
+    {
+     "x": 20,
+     "died": true,
+     "flag": false,
+     "frames": 785,
+     "near_miss_frames": 12,
+     "opportunities": 20
+    },
+    {
+     "x": 28,
+     "died": true,
+     "flag": false,
+     "frames": 1054,
+     "near_miss_frames": 11,
+     "opportunities": 28
+    },
+    {
+     "x": 48,
+     "died": true,
+     "flag": false,
+     "frames": 1774,
+     "near_miss_frames": 15,
+     "opportunities": 48
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 101,
+     "near_miss_frames": 1,
+     "opportunities": 1
+    },
+    {
+     "x": 8,
+     "died": true,
+     "flag": false,
+     "frames": 334,
+     "near_miss_frames": 3,
+     "opportunities": 8
+    },
+    {
+     "x": 20,
+     "died": true,
+     "flag": false,
+     "frames": 785,
+     "near_miss_frames": 2,
+     "opportunities": 20
+    },
+    {
+     "x": 2,
+     "died": true,
+     "flag": false,
+     "frames": 149,
+     "near_miss_frames": 3,
+     "opportunities": 2
+    },
+    {
+     "x": 18,
+     "died": true,
+     "flag": false,
+     "frames": 713,
+     "near_miss_frames": 4,
+     "opportunities": 18
+    },
+    {
+     "x": 7,
+     "died": true,
+     "flag": false,
+     "frames": 297,
+     "near_miss_frames": 4,
+     "opportunities": 7
+    },
+    {
+     "x": 25,
+     "died": true,
+     "flag": false,
+     "frames": 973,
+     "near_miss_frames": 4,
+     "opportunities": 25
+    },
+    {
+     "x": 12,
+     "died": true,
+     "flag": false,
+     "frames": 498,
+     "near_miss_frames": 3,
+     "opportunities": 12
+    },
+    {
+     "x": 3,
+     "died": true,
+     "flag": false,
+     "frames": 154,
+     "near_miss_frames": 3,
+     "opportunities": 3
+    },
+    {
+     "x": 6,
+     "died": true,
+     "flag": false,
+     "frames": 294,
+     "near_miss_frames": 4,
+     "opportunities": 6
+    },
+    {
+     "x": 9,
+     "died": true,
+     "flag": false,
+     "frames": 399,
+     "near_miss_frames": 4,
+     "opportunities": 9
+    },
+    {
+     "x": 7,
+     "died": true,
+     "flag": false,
+     "frames": 330,
+     "near_miss_frames": 4,
+     "opportunities": 7
+    },
+    {
+     "x": 10,
+     "died": true,
+     "flag": false,
+     "frames": 439,
+     "near_miss_frames": 7,
+     "opportunities": 10
+    },
+    {
+     "x": 12,
+     "died": true,
+     "flag": false,
+     "frames": 502,
+     "near_miss_frames": 4,
+     "opportunities": 12
+    },
+    {
+     "x": 38,
+     "died": true,
+     "flag": false,
+     "frames": 1439,
+     "near_miss_frames": 10,
+     "opportunities": 38
+    },
+    {
+     "x": 22,
+     "died": true,
+     "flag": false,
+     "frames": 861,
+     "near_miss_frames": 2,
+     "opportunities": 22
+    },
+    {
+     "x": 19,
+     "died": true,
+     "flag": false,
+     "frames": 749,
+     "near_miss_frames": 3,
+     "opportunities": 19
+    },
+    {
+     "x": 14,
+     "died": true,
+     "flag": false,
+     "frames": 577,
+     "near_miss_frames": 6,
+     "opportunities": 14
+    },
+    {
+     "x": 12,
+     "died": true,
+     "flag": false,
+     "frames": 507,
+     "near_miss_frames": 11,
+     "opportunities": 12
+    },
+    {
+     "x": 12,
+     "died": true,
+     "flag": false,
+     "frames": 506,
+     "near_miss_frames": 5,
+     "opportunities": 12
+    },
+    {
+     "x": 3,
+     "died": true,
+     "flag": false,
+     "frames": 174,
+     "near_miss_frames": 4,
+     "opportunities": 3
+    },
+    {
+     "x": 39,
+     "died": true,
+     "flag": false,
+     "frames": 1469,
+     "near_miss_frames": 6,
+     "opportunities": 39
+    },
+    {
+     "x": 17,
+     "died": true,
+     "flag": false,
+     "frames": 677,
+     "near_miss_frames": 7,
+     "opportunities": 17
+    },
+    {
+     "x": 12,
+     "died": true,
+     "flag": false,
+     "frames": 497,
+     "near_miss_frames": 2,
+     "opportunities": 12
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 69,
+     "near_miss_frames": 3,
+     "opportunities": 0
+    },
+    {
+     "x": 47,
+     "died": true,
+     "flag": false,
+     "frames": 1766,
+     "near_miss_frames": 7,
+     "opportunities": 47
+    },
+    {
+     "x": 77,
+     "died": true,
+     "flag": false,
+     "frames": 2837,
+     "near_miss_frames": 20,
+     "opportunities": 77
+    }
+   ]
+  },
+  {
+   "level": "std",
+   "powerup": "std",
+   "style": "low",
+   "skill": 0.22,
+   "runs": [
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 113,
+     "near_miss_frames": 5,
+     "opportunities": 1
+    },
+    {
+     "x": 4,
+     "died": true,
+     "flag": false,
+     "frames": 216,
+     "near_miss_frames": 5,
+     "opportunities": 4
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 2,
+     "died": true,
+     "flag": false,
+     "frames": 137,
+     "near_miss_frames": 2,
+     "opportunities": 2
+    },
+    {
+     "x": 5,
+     "died": true,
+     "flag": false,
+     "frames": 259,
+     "near_miss_frames": 24,
+     "opportunities": 5
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 103,
+     "near_miss_frames": 3,
+     "opportunities": 1
+    },
+    {
+     "x": 5,
+     "died": true,
+     "flag": false,
+     "frames": 245,
+     "near_miss_frames": 3,
+     "opportunities": 5
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 112,
+     "near_miss_frames": 3,
+     "opportunities": 1
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 2,
+     "died": true,
+     "flag": false,
+     "frames": 137,
+     "near_miss_frames": 1,
+     "opportunities": 2
+    },
+    {
+     "x": 6,
+     "died": true,
+     "flag": false,
+     "frames": 293,
+     "near_miss_frames": 3,
+     "opportunities": 6
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 101,
+     "near_miss_frames": 1,
+     "opportunities": 1
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 66,
+     "near_miss_frames": 2,
+     "opportunities": 0
+    },
+    {
+     "x": 6,
+     "died": true,
+     "flag": false,
+     "frames": 261,
+     "near_miss_frames": 11,
+     "opportunities": 6
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 66,
+     "near_miss_frames": 2,
+     "opportunities": 0
+    },
+    {
+     "x": 5,
+     "died": true,
+     "flag": false,
+     "frames": 245,
+     "near_miss_frames": 4,
+     "opportunities": 5
+    },
+    {
+     "x": 11,
+     "died": true,
+     "flag": false,
+     "frames": 476,
+     "near_miss_frames": 13,
+     "opportunities": 11
+    },
+    {
+     "x": 4,
+     "died": true,
+     "flag": false,
+     "frames": 190,
+     "near_miss_frames": 5,
+     "opportunities": 4
+    },
+    {
+     "x": 2,
+     "died": true,
+     "flag": false,
+     "frames": 137,
+     "near_miss_frames": 3,
+     "opportunities": 2
+    },
+    {
+     "x": 4,
+     "died": true,
+     "flag": false,
+     "frames": 223,
+     "near_miss_frames": 10,
+     "opportunities": 4
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 2,
+     "died": true,
+     "flag": false,
+     "frames": 137,
+     "near_miss_frames": 5,
+     "opportunities": 2
+    },
+    {
+     "x": 4,
+     "died": true,
+     "flag": false,
+     "frames": 189,
+     "near_miss_frames": 3,
+     "opportunities": 4
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 3,
+     "died": true,
+     "flag": false,
+     "frames": 153,
+     "near_miss_frames": 4,
+     "opportunities": 3
+    },
+    {
+     "x": 4,
+     "died": true,
+     "flag": false,
+     "frames": 220,
+     "near_miss_frames": 9,
+     "opportunities": 4
+    },
+    {
+     "x": 7,
+     "died": true,
+     "flag": false,
+     "frames": 317,
+     "near_miss_frames": 5,
+     "opportunities": 7
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 82,
+     "near_miss_frames": 3,
+     "opportunities": 1
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 107,
+     "near_miss_frames": 2,
+     "opportunities": 1
+    },
+    {
+     "x": 3,
+     "died": true,
+     "flag": false,
+     "frames": 179,
+     "near_miss_frames": 2,
+     "opportunities": 3
+    },
+    {
+     "x": 3,
+     "died": true,
+     "flag": false,
+     "frames": 173,
+     "near_miss_frames": 18,
+     "opportunities": 3
+    },
+    {
+     "x": 9,
+     "died": true,
+     "flag": false,
+     "frames": 402,
+     "near_miss_frames": 12,
+     "opportunities": 9
+    },
+    {
+     "x": 5,
+     "died": true,
+     "flag": false,
+     "frames": 247,
+     "near_miss_frames": 4,
+     "opportunities": 5
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 82,
+     "near_miss_frames": 5,
+     "opportunities": 1
+    },
+    {
+     "x": 7,
+     "died": true,
+     "flag": false,
+     "frames": 324,
+     "near_miss_frames": 10,
+     "opportunities": 7
+    },
+    {
+     "x": 5,
+     "died": true,
+     "flag": false,
+     "frames": 259,
+     "near_miss_frames": 9,
+     "opportunities": 5
+    },
+    {
+     "x": 3,
+     "died": true,
+     "flag": false,
+     "frames": 154,
+     "near_miss_frames": 15,
+     "opportunities": 3
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 2,
+     "died": true,
+     "flag": false,
+     "frames": 137,
+     "near_miss_frames": 4,
+     "opportunities": 2
+    }
+   ]
+  },
+  {
+   "level": "std",
+   "powerup": "std",
+   "style": "mid",
+   "skill": 0.04,
+   "runs": [
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 101,
+     "near_miss_frames": 1,
+     "opportunities": 1
+    },
+    {
+     "x": 3,
+     "died": true,
+     "flag": false,
+     "frames": 173,
+     "near_miss_frames": 1,
+     "opportunities": 3
+    },
+    {
+     "x": 52,
+     "died": true,
+     "flag": false,
+     "frames": 1917,
+     "near_miss_frames": 17,
+     "opportunities": 52
+    },
+    {
+     "x": 16,
+     "died": true,
+     "flag": false,
+     "frames": 642,
+     "near_miss_frames": 3,
+     "opportunities": 16
+    },
+    {
+     "x": 5,
+     "died": true,
+     "flag": false,
+     "frames": 245,
+     "near_miss_frames": 1,
+     "opportunities": 5
+    },
+    {
+     "x": 12,
+     "died": true,
+     "flag": false,
+     "frames": 511,
+     "near_miss_frames": 3,
+     "opportunities": 12
+    },
+    {
+     "x": 28,
+     "died": true,
+     "flag": false,
+     "frames": 1087,
+     "near_miss_frames": 6,
+     "opportunities": 28
+    },
+    {
+     "x": 5,
+     "died": true,
+     "flag": false,
+     "frames": 246,
+     "near_miss_frames": 2,
+     "opportunities": 5
+    },
+    {
+     "x": 19,
+     "died": true,
+     "flag": false,
+     "frames": 749,
+     "near_miss_frames": 1,
+     "opportunities": 19
+    },
+    {
+     "x": 60,
+     "died": true,
+     "flag": false,
+     "frames": 2225,
+     "near_miss_frames": 11,
+     "opportunities": 60
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 113,
+     "near_miss_frames": 3,
+     "opportunities": 1
+    },
+    {
+     "x": 11,
+     "died": true,
+     "flag": false,
+     "frames": 461,
+     "near_miss_frames": 3,
+     "opportunities": 11
+    },
+    {
+     "x": 42,
+     "died": true,
+     "flag": false,
+     "frames": 1577,
+     "near_miss_frames": 1,
+     "opportunities": 42
+    },
+    {
+     "x": 3,
+     "died": true,
+     "flag": false,
+     "frames": 154,
+     "near_miss_frames": 2,
+     "opportunities": 3
+    },
+    {
+     "x": 66,
+     "died": true,
+     "flag": false,
+     "frames": 2441,
+     "near_miss_frames": 3,
+     "opportunities": 66
+    },
+    {
+     "x": 4,
+     "died": true,
+     "flag": false,
+     "frames": 209,
+     "near_miss_frames": 1,
+     "opportunities": 4
+    },
+    {
+     "x": 10,
+     "died": true,
+     "flag": false,
+     "frames": 440,
+     "near_miss_frames": 4,
+     "opportunities": 10
+    },
+    {
+     "x": 14,
+     "died": true,
+     "flag": false,
+     "frames": 575,
+     "near_miss_frames": 6,
+     "opportunities": 14
+    },
+    {
+     "x": 10,
+     "died": true,
+     "flag": false,
+     "frames": 439,
+     "near_miss_frames": 2,
+     "opportunities": 10
+    },
+    {
+     "x": 3,
+     "died": true,
+     "flag": false,
+     "frames": 185,
+     "near_miss_frames": 3,
+     "opportunities": 3
+    },
+    {
+     "x": 20,
+     "died": true,
+     "flag": false,
+     "frames": 785,
+     "near_miss_frames": 1,
+     "opportunities": 20
+    },
+    {
+     "x": 7,
+     "died": true,
+     "flag": false,
+     "frames": 321,
+     "near_miss_frames": 3,
+     "opportunities": 7
+    },
+    {
+     "x": 25,
+     "died": true,
+     "flag": false,
+     "frames": 979,
+     "near_miss_frames": 6,
+     "opportunities": 25
+    },
+    {
+     "x": 7,
+     "died": true,
+     "flag": false,
+     "frames": 317,
+     "near_miss_frames": 1,
+     "opportunities": 7
+    },
+    {
+     "x": 17,
+     "died": true,
+     "flag": false,
+     "frames": 689,
+     "near_miss_frames": 6,
+     "opportunities": 17
+    },
+    {
+     "x": 28,
+     "died": true,
+     "flag": false,
+     "frames": 1073,
+     "near_miss_frames": 1,
+     "opportunities": 28
+    },
+    {
+     "x": 10,
+     "died": true,
+     "flag": false,
+     "frames": 436,
+     "near_miss_frames": 4,
+     "opportunities": 10
+    },
+    {
+     "x": 16,
+     "died": true,
+     "flag": false,
+     "frames": 641,
+     "near_miss_frames": 3,
+     "opportunities": 16
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 8,
+     "died": true,
+     "flag": false,
+     "frames": 353,
+     "near_miss_frames": 5,
+     "opportunities": 8
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 70,
+     "near_miss_frames": 2,
+     "opportunities": 0
+    },
+    {
+     "x": 6,
+     "died": true,
+     "flag": false,
+     "frames": 292,
+     "near_miss_frames": 3,
+     "opportunities": 6
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 8,
+     "died": true,
+     "flag": false,
+     "frames": 362,
+     "near_miss_frames": 3,
+     "opportunities": 8
+    },
+    {
+     "x": 26,
+     "died": true,
+     "flag": false,
+     "frames": 981,
+     "near_miss_frames": 3,
+     "opportunities": 26
+    },
+    {
+     "x": 26,
+     "died": true,
+     "flag": false,
+     "frames": 1011,
+     "near_miss_frames": 6,
+     "opportunities": 26
+    },
+    {
+     "x": 31,
+     "died": true,
+     "flag": false,
+     "frames": 1181,
+     "near_miss_frames": 2,
+     "opportunities": 31
+    },
+    {
+     "x": 13,
+     "died": true,
+     "flag": false,
+     "frames": 545,
+     "near_miss_frames": 3,
+     "opportunities": 13
+    },
+    {
+     "x": 3,
+     "died": true,
+     "flag": false,
+     "frames": 173,
+     "near_miss_frames": 1,
+     "opportunities": 3
+    },
+    {
+     "x": 7,
+     "died": true,
+     "flag": false,
+     "frames": 317,
+     "near_miss_frames": 1,
+     "opportunities": 7
+    }
+   ]
+  },
+  {
+   "level": "std",
+   "powerup": "std",
+   "style": "mid",
+   "skill": 0.22,
+   "runs": [
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 69,
+     "near_miss_frames": 3,
+     "opportunities": 0
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 80,
+     "near_miss_frames": 3,
+     "opportunities": 0
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 102,
+     "near_miss_frames": 3,
+     "opportunities": 1
+    },
+    {
+     "x": 7,
+     "died": true,
+     "flag": false,
+     "frames": 328,
+     "near_miss_frames": 3,
+     "opportunities": 7
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 66,
+     "near_miss_frames": 2,
+     "opportunities": 0
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 74,
+     "near_miss_frames": 3,
+     "opportunities": 0
+    },
+    {
+     "x": 4,
+     "died": true,
+     "flag": false,
+     "frames": 189,
+     "near_miss_frames": 8,
+     "opportunities": 4
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 109,
+     "near_miss_frames": 2,
+     "opportunities": 1
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 107,
+     "near_miss_frames": 3,
+     "opportunities": 1
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 81,
+     "near_miss_frames": 3,
+     "opportunities": 1
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 101,
+     "near_miss_frames": 1,
+     "opportunities": 1
+    },
+    {
+     "x": 3,
+     "died": true,
+     "flag": false,
+     "frames": 182,
+     "near_miss_frames": 6,
+     "opportunities": 3
+    },
+    {
+     "x": 4,
+     "died": true,
+     "flag": false,
+     "frames": 209,
+     "near_miss_frames": 4,
+     "opportunities": 4
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 4,
+     "died": true,
+     "flag": false,
+     "frames": 209,
+     "near_miss_frames": 1,
+     "opportunities": 4
+    },
+    {
+     "x": 3,
+     "died": true,
+     "flag": false,
+     "frames": 188,
+     "near_miss_frames": 8,
+     "opportunities": 3
+    },
+    {
+     "x": 4,
+     "died": true,
+     "flag": false,
+     "frames": 209,
+     "near_miss_frames": 6,
+     "opportunities": 4
+    },
+    {
+     "x": 4,
+     "died": true,
+     "flag": false,
+     "frames": 209,
+     "near_miss_frames": 3,
+     "opportunities": 4
+    },
+    {
+     "x": 2,
+     "died": true,
+     "flag": false,
+     "frames": 142,
+     "near_miss_frames": 10,
+     "opportunities": 2
+    },
+    {
+     "x": 5,
+     "died": true,
+     "flag": false,
+     "frames": 245,
+     "near_miss_frames": 2,
+     "opportunities": 5
+    },
+    {
+     "x": 8,
+     "died": true,
+     "flag": false,
+     "frames": 353,
+     "near_miss_frames": 3,
+     "opportunities": 8
+    },
+    {
+     "x": 8,
+     "died": true,
+     "flag": false,
+     "frames": 358,
+     "near_miss_frames": 19,
+     "opportunities": 8
+    },
+    {
+     "x": 5,
+     "died": true,
+     "flag": false,
+     "frames": 247,
+     "near_miss_frames": 6,
+     "opportunities": 5
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 101,
+     "near_miss_frames": 1,
+     "opportunities": 1
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 8,
+     "died": true,
+     "flag": false,
+     "frames": 360,
+     "near_miss_frames": 3,
+     "opportunities": 8
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 82,
+     "near_miss_frames": 3,
+     "opportunities": 1
+    },
+    {
+     "x": 3,
+     "died": true,
+     "flag": false,
+     "frames": 153,
+     "near_miss_frames": 10,
+     "opportunities": 3
+    },
+    {
+     "x": 2,
+     "died": true,
+     "flag": false,
+     "frames": 137,
+     "near_miss_frames": 2,
+     "opportunities": 2
+    },
+    {
+     "x": 3,
+     "died": true,
+     "flag": false,
+     "frames": 173,
+     "near_miss_frames": 7,
+     "opportunities": 3
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 103,
+     "near_miss_frames": 3,
+     "opportunities": 1
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 101,
+     "near_miss_frames": 1,
+     "opportunities": 1
+    },
+    {
+     "x": 2,
+     "died": true,
+     "flag": false,
+     "frames": 141,
+     "near_miss_frames": 3,
+     "opportunities": 2
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 71,
+     "near_miss_frames": 2,
+     "opportunities": 0
+    },
+    {
+     "x": 5,
+     "died": true,
+     "flag": false,
+     "frames": 225,
+     "near_miss_frames": 3,
+     "opportunities": 5
+    }
+   ]
+  },
+  {
+   "level": "std",
+   "powerup": "std",
+   "style": "high",
+   "skill": 0.04,
+   "runs": [
+    {
+     "x": 24,
+     "died": true,
+     "flag": false,
+     "frames": 910,
+     "near_miss_frames": 44,
+     "opportunities": 24
+    },
+    {
+     "x": 7,
+     "died": true,
+     "flag": false,
+     "frames": 329,
+     "near_miss_frames": 20,
+     "opportunities": 7
+    },
+    {
+     "x": 31,
+     "died": true,
+     "flag": false,
+     "frames": 1193,
+     "near_miss_frames": 62,
+     "opportunities": 31
+    },
+    {
+     "x": 22,
+     "died": true,
+     "flag": false,
+     "frames": 857,
+     "near_miss_frames": 20,
+     "opportunities": 22
+    },
+    {
+     "x": 39,
+     "died": true,
+     "flag": false,
+     "frames": 1450,
+     "near_miss_frames": 40,
+     "opportunities": 39
+    },
+    {
+     "x": 17,
+     "died": true,
+     "flag": false,
+     "frames": 684,
+     "near_miss_frames": 17,
+     "opportunities": 17
+    },
+    {
+     "x": 7,
+     "died": true,
+     "flag": false,
+     "frames": 322,
+     "near_miss_frames": 17,
+     "opportunities": 7
+    },
+    {
+     "x": 33,
+     "died": true,
+     "flag": false,
+     "frames": 1261,
+     "near_miss_frames": 36,
+     "opportunities": 33
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 3,
+     "died": true,
+     "flag": false,
+     "frames": 173,
+     "near_miss_frames": 1,
+     "opportunities": 3
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 5,
+     "died": true,
+     "flag": false,
+     "frames": 245,
+     "near_miss_frames": 9,
+     "opportunities": 5
+    },
+    {
+     "x": 8,
+     "died": true,
+     "flag": false,
+     "frames": 364,
+     "near_miss_frames": 18,
+     "opportunities": 8
+    },
+    {
+     "x": 54,
+     "died": true,
+     "flag": false,
+     "frames": 2018,
+     "near_miss_frames": 68,
+     "opportunities": 54
+    },
+    {
+     "x": 17,
+     "died": true,
+     "flag": false,
+     "frames": 681,
+     "near_miss_frames": 31,
+     "opportunities": 17
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 71,
+     "near_miss_frames": 4,
+     "opportunities": 0
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 105,
+     "near_miss_frames": 6,
+     "opportunities": 1
+    },
+    {
+     "x": 2,
+     "died": true,
+     "flag": false,
+     "frames": 137,
+     "near_miss_frames": 2,
+     "opportunities": 2
+    },
+    {
+     "x": 30,
+     "died": true,
+     "flag": false,
+     "frames": 1145,
+     "near_miss_frames": 19,
+     "opportunities": 30
+    },
+    {
+     "x": 5,
+     "died": true,
+     "flag": false,
+     "frames": 245,
+     "near_miss_frames": 9,
+     "opportunities": 5
+    },
+    {
+     "x": 16,
+     "died": true,
+     "flag": false,
+     "frames": 655,
+     "near_miss_frames": 26,
+     "opportunities": 16
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 73,
+     "near_miss_frames": 4,
+     "opportunities": 0
+    },
+    {
+     "x": 12,
+     "died": true,
+     "flag": false,
+     "frames": 503,
+     "near_miss_frames": 10,
+     "opportunities": 12
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 101,
+     "near_miss_frames": 1,
+     "opportunities": 1
+    },
+    {
+     "x": 8,
+     "died": true,
+     "flag": false,
+     "frames": 363,
+     "near_miss_frames": 4,
+     "opportunities": 8
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 114,
+     "near_miss_frames": 3,
+     "opportunities": 1
+    },
+    {
+     "x": 49,
+     "died": true,
+     "flag": false,
+     "frames": 1829,
+     "near_miss_frames": 56,
+     "opportunities": 49
+    },
+    {
+     "x": 8,
+     "died": true,
+     "flag": false,
+     "frames": 353,
+     "near_miss_frames": 10,
+     "opportunities": 8
+    },
+    {
+     "x": 3,
+     "died": true,
+     "flag": false,
+     "frames": 173,
+     "near_miss_frames": 2,
+     "opportunities": 3
+    },
+    {
+     "x": 8,
+     "died": true,
+     "flag": false,
+     "frames": 366,
+     "near_miss_frames": 10,
+     "opportunities": 8
+    },
+    {
+     "x": 20,
+     "died": true,
+     "flag": false,
+     "frames": 786,
+     "near_miss_frames": 30,
+     "opportunities": 20
+    },
+    {
+     "x": 16,
+     "died": true,
+     "flag": false,
+     "frames": 651,
+     "near_miss_frames": 11,
+     "opportunities": 16
+    },
+    {
+     "x": 6,
+     "died": true,
+     "flag": false,
+     "frames": 291,
+     "near_miss_frames": 8,
+     "opportunities": 6
+    },
+    {
+     "x": 4,
+     "died": true,
+     "flag": false,
+     "frames": 218,
+     "near_miss_frames": 4,
+     "opportunities": 4
+    },
+    {
+     "x": 16,
+     "died": true,
+     "flag": false,
+     "frames": 651,
+     "near_miss_frames": 18,
+     "opportunities": 16
+    },
+    {
+     "x": 22,
+     "died": true,
+     "flag": false,
+     "frames": 866,
+     "near_miss_frames": 14,
+     "opportunities": 22
+    },
+    {
+     "x": 5,
+     "died": true,
+     "flag": false,
+     "frames": 252,
+     "near_miss_frames": 9,
+     "opportunities": 5
+    },
+    {
+     "x": 17,
+     "died": true,
+     "flag": false,
+     "frames": 683,
+     "near_miss_frames": 10,
+     "opportunities": 17
+    },
+    {
+     "x": 36,
+     "died": true,
+     "flag": false,
+     "frames": 1361,
+     "near_miss_frames": 39,
+     "opportunities": 36
+    },
+    {
+     "x": 11,
+     "died": true,
+     "flag": false,
+     "frames": 461,
+     "near_miss_frames": 13,
+     "opportunities": 11
+    }
+   ]
+  },
+  {
+   "level": "std",
+   "powerup": "std",
+   "style": "high",
+   "skill": 0.22,
+   "runs": [
+    {
+     "x": 2,
+     "died": true,
+     "flag": false,
+     "frames": 137,
+     "near_miss_frames": 5,
+     "opportunities": 2
+    },
+    {
+     "x": 2,
+     "died": true,
+     "flag": false,
+     "frames": 150,
+     "near_miss_frames": 6,
+     "opportunities": 2
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 2,
+     "died": true,
+     "flag": false,
+     "frames": 137,
+     "near_miss_frames": 3,
+     "opportunities": 2
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 75,
+     "near_miss_frames": 2,
+     "opportunities": 0
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 4,
+     "died": true,
+     "flag": false,
+     "frames": 209,
+     "near_miss_frames": 7,
+     "opportunities": 4
+    },
+    {
+     "x": 2,
+     "died": true,
+     "flag": false,
+     "frames": 148,
+     "near_miss_frames": 10,
+     "opportunities": 2
+    },
+    {
+     "x": 4,
+     "died": true,
+     "flag": false,
+     "frames": 209,
+     "near_miss_frames": 9,
+     "opportunities": 4
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 101,
+     "near_miss_frames": 9,
+     "opportunities": 1
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 81,
+     "near_miss_frames": 2,
+     "opportunities": 1
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 68,
+     "near_miss_frames": 3,
+     "opportunities": 0
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 101,
+     "near_miss_frames": 7,
+     "opportunities": 1
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 66,
+     "near_miss_frames": 2,
+     "opportunities": 0
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 101,
+     "near_miss_frames": 5,
+     "opportunities": 1
+    },
+    {
+     "x": 4,
+     "died": true,
+     "flag": false,
+     "frames": 209,
+     "near_miss_frames": 6,
+     "opportunities": 4
+    },
+    {
+     "x": 4,
+     "died": true,
+     "flag": false,
+     "frames": 209,
+     "near_miss_frames": 3,
+     "opportunities": 4
+    },
+    {
+     "x": 6,
+     "died": true,
+     "flag": false,
+     "frames": 290,
+     "near_miss_frames": 5,
+     "opportunities": 6
+    },
+    {
+     "x": 3,
+     "died": true,
+     "flag": false,
+     "frames": 153,
+     "near_miss_frames": 7,
+     "opportunities": 3
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 81,
+     "near_miss_frames": 2,
+     "opportunities": 1
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 75,
+     "near_miss_frames": 3,
+     "opportunities": 0
+    },
+    {
+     "x": 5,
+     "died": true,
+     "flag": false,
+     "frames": 245,
+     "near_miss_frames": 10,
+     "opportunities": 5
+    },
+    {
+     "x": 4,
+     "died": true,
+     "flag": false,
+     "frames": 209,
+     "near_miss_frames": 5,
+     "opportunities": 4
+    },
+    {
+     "x": 2,
+     "died": true,
+     "flag": false,
+     "frames": 145,
+     "near_miss_frames": 4,
+     "opportunities": 2
+    },
+    {
+     "x": 5,
+     "died": true,
+     "flag": false,
+     "frames": 245,
+     "near_miss_frames": 11,
+     "opportunities": 5
+    },
+    {
+     "x": 3,
+     "died": true,
+     "flag": false,
+     "frames": 173,
+     "near_miss_frames": 9,
+     "opportunities": 3
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 101,
+     "near_miss_frames": 2,
+     "opportunities": 1
+    },
+    {
+     "x": 4,
+     "died": true,
+     "flag": false,
+     "frames": 220,
+     "near_miss_frames": 8,
+     "opportunities": 4
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 66,
+     "near_miss_frames": 2,
+     "opportunities": 0
+    },
+    {
+     "x": 5,
+     "died": true,
+     "flag": false,
+     "frames": 245,
+     "near_miss_frames": 3,
+     "opportunities": 5
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 74,
+     "near_miss_frames": 3,
+     "opportunities": 0
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 72,
+     "near_miss_frames": 5,
+     "opportunities": 0
+    },
+    {
+     "x": 2,
+     "died": true,
+     "flag": false,
+     "frames": 137,
+     "near_miss_frames": 5,
+     "opportunities": 2
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 69,
+     "near_miss_frames": 5,
+     "opportunities": 0
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 5,
+     "died": true,
+     "flag": false,
+     "frames": 245,
+     "near_miss_frames": 4,
+     "opportunities": 5
+    },
+    {
+     "x": 2,
+     "died": true,
+     "flag": false,
+     "frames": 137,
+     "near_miss_frames": 2,
+     "opportunities": 2
+    },
+    {
+     "x": 0,
+     "died": true,
+     "flag": false,
+     "frames": 65,
+     "near_miss_frames": 1,
+     "opportunities": 0
+    },
+    {
+     "x": 1,
+     "died": true,
+     "flag": false,
+     "frames": 114,
+     "near_miss_frames": 4,
+     "opportunities": 1
+    }
+   ]
+  }
+ ]
+}

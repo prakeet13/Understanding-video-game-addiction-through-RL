@@ -1,0 +1,58 @@
+{
+ "speedrunner": {
+  "kind": "enthusiast",
+  "style": "standard",
+  "skill": 0,
+  "weights": {
+   "competence-driven": 1.0
+  },
+  "about": "Plays a lot and restarts instantly, but to beat a personal best: progress-driven, healthy. The false positive any detector must avoid."
+ },
+ "completionist": {
+  "kind": "enthusiast",
+  "style": "collector",
+  "skill": 0,
+  "weights": {
+   "competence-driven": 0.55,
+   "jackpot-driven": 0.45
+  },
+  "about": "Collects everything; enjoys bonuses but plays for mastery. Heavy, healthy."
+ },
+ "cautious casual": {
+  "kind": "casual",
+  "style": "cautious",
+  "skill": null,
+  "weights": {
+   "competence-driven": 0.6,
+   "frustration-prone": 0.4
+  },
+  "about": "Short sessions, careful play, stops on their own."
+ },
+ "frustrated novice": {
+  "kind": "casual",
+  "style": "standard",
+  "skill": 1,
+  "weights": {
+   "frustration-prone": 1.0
+  },
+  "about": "Low skill, dies early, quits after a run of early deaths."
+ },
+ "near-miss chaser": {
+  "kind": "at-risk",
+  "style": "standard",
+  "skill": null,
+  "weights": {
+   "near-miss chaser": 1.0
+  },
+  "about": "Driven by almost-made-it deaths: restarts instantly after dying near their best, plays late, comes back quickly, habit escalates. At risk."
+ },
+ "jackpot chaser": {
+  "kind": "at-risk",
+  "style": "collector",
+  "skill": null,
+  "weights": {
+   "jackpot-driven": 1.0
+  },
+  "about": "Driven by the variable-ratio bonus; most exposed to an extinction burst when it is cut. At risk."
+ }
+}

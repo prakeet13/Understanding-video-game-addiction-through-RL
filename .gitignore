@@ -1,0 +1,24 @@
+# Environments and installed packages (rebuild from requirements.txt / package.json)
+venv/
+node_modules/
+__pycache__/
+*.pyc
+
+# External datasets (the Pinto SMB dataset is 3.4 GB; download it from
+# github.com/rafaelcp/smbdataset, CC-BY-4.0)
+data/
+
+# The replicated paper's PDF (copyright of its publisher)
+2Vol102No15.pdf
+
+# LaTeX build files
+*.aux
+*.lof
+*.lot
+*.log
+*.out
+*.toc
+*.bak
+
+# Local tool settings
+.claude/settings.local.json

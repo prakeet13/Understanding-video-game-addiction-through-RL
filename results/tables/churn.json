@@ -1,0 +1,616 @@
+{
+  "episodes": 60,
+  "style": "mid",
+  "builds": [
+    "flat (dull)",
+    "gap150 (roomy)",
+    "vanilla",
+    "maxed",
+    "gap80 (tight)",
+    "ramp3.0",
+    "vr_mult=5"
+  ],
+  "score_cv": {
+    "flat (dull)": 0.2301,
+    "gap150 (roomy)": 0.4408,
+    "vanilla": 1.0479,
+    "maxed": 0.5066,
+    "gap80 (tight)": 0.814,
+    "ramp3.0": 0.323,
+    "vr_mult=5": 0.9784
+  },
+  "metrics": {
+    "flat (dull)": {
+      "mean_score": 190.6833,
+      "mean_session_games": 60.0,
+      "retention_valid": 1.0,
+      "mean_session_frames": 9220.4833,
+      "session_cv": 0.2275,
+      "near_miss_rate": 0.0011,
+      "mean_clearance": 0.2898,
+      "payout_cv": 0.0,
+      "payout_entropy": 0.0,
+      "hazard_per_pipe": 0.0008,
+      "near_death_ratio": 0.1111,
+      "score_tail_ratio": 1.0,
+      "progression_slope": -0.0255,
+      "episodes": 60.0
+    },
+    "gap150 (roomy)": {
+      "mean_score": 210.2333,
+      "mean_session_games": 60.0,
+      "retention_valid": 1.0,
+      "mean_session_frames": 7633.2333,
+      "session_cv": 0.4369,
+      "near_miss_rate": 0.0024,
+      "mean_clearance": 0.2883,
+      "payout_cv": 0.0,
+      "payout_entropy": 0.0,
+      "hazard_per_pipe": 0.0019,
+      "near_death_ratio": 0.9167,
+      "score_tail_ratio": 1.0,
+      "progression_slope": 0.1983,
+      "episodes": 60.0
+    },
+    "vanilla": {
+      "mean_score": 28.45,
+      "mean_session_games": 60.0,
+      "retention_valid": 1.0,
+      "mean_session_frames": 1093.35,
+      "session_cv": 0.9813,
+      "near_miss_rate": 0.0082,
+      "mean_clearance": 0.4161,
+      "payout_cv": 0.0,
+      "payout_entropy": 0.0,
+      "hazard_per_pipe": 0.0351,
+      "near_death_ratio": 0.5333,
+      "score_tail_ratio": 3.6615,
+      "progression_slope": -0.1207,
+      "episodes": 60.0
+    },
+    "maxed": {
+      "mean_score": 16.05,
+      "mean_session_games": 60.0,
+      "retention_valid": 1.0,
+      "mean_session_frames": 566.6,
+      "session_cv": 0.4513,
+      "near_miss_rate": 0.0789,
+      "mean_clearance": 0.459,
+      "payout_cv": 1.6995,
+      "payout_entropy": 1.5586,
+      "hazard_per_pipe": 0.0623,
+      "near_death_ratio": 0.8333,
+      "score_tail_ratio": 1.3514,
+      "progression_slope": -0.3979,
+      "episodes": 60.0
+    },
+    "gap80 (tight)": {
+      "mean_score": 15.0667,
+      "mean_session_games": 60.0,
+      "retention_valid": 1.0,
+      "mean_session_frames": 603.7,
+      "session_cv": 0.7325,
+      "near_miss_rate": 0.24,
+      "mean_clearance": 0.5419,
+      "payout_cv": 0.0,
+      "payout_entropy": 0.0,
+      "hazard_per_pipe": 0.0664,
+      "near_death_ratio": 0.7,
+      "score_tail_ratio": 2.4519,
+      "progression_slope": 0.1644,
+      "episodes": 60.0
+    },
+    "ramp3.0": {
+      "mean_score": 9.9667,
+      "mean_session_games": 60.0,
+      "retention_valid": 1.0,
+      "mean_session_frames": 425.3667,
+      "session_cv": 0.2728,
+      "near_miss_rate": 0.1154,
+      "mean_clearance": 0.4759,
+      "payout_cv": 0.0,
+      "payout_entropy": 0.0,
+      "hazard_per_pipe": 0.1003,
+      "near_death_ratio": 0.5167,
+      "score_tail_ratio": 1.1818,
+      "progression_slope": -0.001,
+      "episodes": 60.0
+    },
+    "vr_mult=5": {
+      "mean_score": 26.1833,
+      "mean_session_games": 59.765,
+      "retention_valid": 1.0,
+      "mean_session_frames": 1010.9333,
+      "session_cv": 0.911,
+      "near_miss_rate": 0.0064,
+      "mean_clearance": 0.4143,
+      "payout_cv": 3.6718,
+      "payout_entropy": 0.9996,
+      "hazard_per_pipe": 0.0382,
+      "near_death_ratio": 0.5833,
+      "score_tail_ratio": 3.2788,
+      "progression_slope": -0.3424,
+      "episodes": 60.0
+    }
+  },
+  "score_only": {
+    "sensitivities": [
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      8.0
+    ],
+    "table": {
+      "1.0": {
+        "flat (dull)": 11.935,
+        "gap150 (roomy)": 5.46,
+        "vanilla": 3.627,
+        "maxed": 4.782,
+        "gap80 (tight)": 4.107,
+        "ramp3.0": 7.657,
+        "vr_mult=5": 3.978
+      },
+      "2.0": {
+        "flat (dull)": 8.367,
+        "gap150 (roomy)": 4.385,
+        "vanilla": 3.288,
+        "maxed": 3.913,
+        "gap80 (tight)": 3.328,
+        "ramp3.0": 4.965,
+        "vr_mult=5": 3.348
+      },
+      "3.0": {
+        "flat (dull)": 7.7,
+        "gap150 (roomy)": 4.197,
+        "vanilla": 3.047,
+        "maxed": 3.7,
+        "gap80 (tight)": 3.232,
+        "ramp3.0": 4.263,
+        "vr_mult=5": 3.268
+      },
+      "5.0": {
+        "flat (dull)": 7.285,
+        "gap150 (roomy)": 3.995,
+        "vanilla": 2.885,
+        "maxed": 3.382,
+        "gap80 (tight)": 3.015,
+        "ramp3.0": 3.835,
+        "vr_mult=5": 2.987
+      },
+      "8.0": {
+        "flat (dull)": 6.28,
+        "gap150 (roomy)": 3.85,
+        "vanilla": 3.115,
+        "maxed": 3.373,
+        "gap80 (tight)": 3.067,
+        "ramp3.0": 3.66,
+        "vr_mult=5": 2.99
+      }
+    },
+    "rank_tau": [
+      0.905,
+      1.0,
+      0.81,
+      0.81
+    ],
+    "min_tau": 0.81
+  },
+  "multi_channel": {
+    "scales": [
+      0.5,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "coeffs": {
+      "baseline": 0.01,
+      "disappointment": 3.0,
+      "fatigue": 0.004,
+      "near_miss": -0.18,
+      "jackpot": -0.22,
+      "near_death": -0.25
+    },
+    "table": {
+      "0.5": {
+        "flat (dull)": 9.19,
+        "gap150 (roomy)": 4.895,
+        "vanilla": 3.373,
+        "maxed": 4.628,
+        "gap80 (tight)": 3.835,
+        "ramp3.0": 6.405,
+        "vr_mult=5": 3.643
+      },
+      "1.0": {
+        "flat (dull)": 6.827,
+        "gap150 (roomy)": 4.122,
+        "vanilla": 3.245,
+        "maxed": 4.043,
+        "gap80 (tight)": 3.355,
+        "ramp3.0": 4.713,
+        "vr_mult=5": 3.325
+      },
+      "1.5": {
+        "flat (dull)": 6.793,
+        "gap150 (roomy)": 4.055,
+        "vanilla": 3.09,
+        "maxed": 3.8,
+        "gap80 (tight)": 3.26,
+        "ramp3.0": 4.247,
+        "vr_mult=5": 3.263
+      },
+      "2.0": {
+        "flat (dull)": 5.973,
+        "gap150 (roomy)": 3.8,
+        "vanilla": 3.0,
+        "maxed": 3.845,
+        "gap80 (tight)": 3.14,
+        "ramp3.0": 4.003,
+        "vr_mult=5": 3.217
+      }
+    },
+    "rank_tau": [
+      1.0,
+      0.905,
+      0.905
+    ],
+    "min_tau": 0.905
+  },
+  "corr_with_score_cv": {
+    "score-only k=1": {
+      "pearson": -0.807,
+      "spearman": -1.0
+    },
+    "score-only k=2": {
+      "pearson": -0.769,
+      "spearman": -0.964
+    },
+    "score-only k=3": {
+      "pearson": -0.743,
+      "spearman": -0.964
+    },
+    "score-only k=5": {
+      "pearson": -0.726,
+      "spearman": -0.964
+    },
+    "score-only k=8": {
+      "pearson": -0.715,
+      "spearman": -0.857
+    },
+    "multi-channel x0.5": {
+      "pearson": -0.847,
+      "spearman": -1.0
+    },
+    "multi-channel x1": {
+      "pearson": -0.824,
+      "spearman": -1.0
+    },
+    "multi-channel x1.5": {
+      "pearson": -0.781,
+      "spearman": -0.964
+    },
+    "multi-channel x2": {
+      "pearson": -0.805,
+      "spearman": -0.929
+    }
+  },
+  "rank_envelope": {
+    "settings": [
+      {
+        "gain": 1,
+        "scale": 0.5,
+        "values": {
+          "flat (dull)": 9.19,
+          "gap150 (roomy)": 4.89,
+          "vanilla": 3.37,
+          "maxed": 4.63,
+          "gap80 (tight)": 3.83,
+          "ramp3.0": 6.41,
+          "vr_mult=5": 3.64
+        }
+      },
+      {
+        "gain": 1,
+        "scale": 1.0,
+        "values": {
+          "flat (dull)": 6.83,
+          "gap150 (roomy)": 4.12,
+          "vanilla": 3.25,
+          "maxed": 4.04,
+          "gap80 (tight)": 3.35,
+          "ramp3.0": 4.71,
+          "vr_mult=5": 3.33
+        }
+      },
+      {
+        "gain": 1,
+        "scale": 2.0,
+        "values": {
+          "flat (dull)": 6.51,
+          "gap150 (roomy)": 3.95,
+          "vanilla": 3.04,
+          "maxed": 3.87,
+          "gap80 (tight)": 3.09,
+          "ramp3.0": 4.26,
+          "vr_mult=5": 3.23
+        }
+      },
+      {
+        "gain": 3,
+        "scale": 0.5,
+        "values": {
+          "flat (dull)": 7.96,
+          "gap150 (roomy)": 6.01,
+          "vanilla": 3.69,
+          "maxed": 5.69,
+          "gap80 (tight)": 4.42,
+          "ramp3.0": 9.02,
+          "vr_mult=5": 4.08
+        }
+      },
+      {
+        "gain": 3,
+        "scale": 1.0,
+        "values": {
+          "flat (dull)": 7.22,
+          "gap150 (roomy)": 4.5,
+          "vanilla": 3.21,
+          "maxed": 4.66,
+          "gap80 (tight)": 3.59,
+          "ramp3.0": 6.08,
+          "vr_mult=5": 3.73
+        }
+      },
+      {
+        "gain": 3,
+        "scale": 2.0,
+        "values": {
+          "flat (dull)": 6.48,
+          "gap150 (roomy)": 4.7,
+          "vanilla": 3.31,
+          "maxed": 4.68,
+          "gap80 (tight)": 3.5,
+          "ramp3.0": 4.94,
+          "vr_mult=5": 3.21
+        }
+      },
+      {
+        "gain": 6,
+        "scale": 0.5,
+        "values": {
+          "flat (dull)": 9.23,
+          "gap150 (roomy)": 8.47,
+          "vanilla": 4.16,
+          "maxed": 8.71,
+          "gap80 (tight)": 6.18,
+          "ramp3.0": 12.95,
+          "vr_mult=5": 5.39
+        }
+      },
+      {
+        "gain": 6,
+        "scale": 1.0,
+        "values": {
+          "flat (dull)": 7.83,
+          "gap150 (roomy)": 6.85,
+          "vanilla": 3.77,
+          "maxed": 6.95,
+          "gap80 (tight)": 4.63,
+          "ramp3.0": 9.7,
+          "vr_mult=5": 4.48
+        }
+      },
+      {
+        "gain": 6,
+        "scale": 2.0,
+        "values": {
+          "flat (dull)": 6.5,
+          "gap150 (roomy)": 5.82,
+          "vanilla": 3.43,
+          "maxed": 5.77,
+          "gap80 (tight)": 4.12,
+          "ramp3.0": 8.04,
+          "vr_mult=5": 3.9
+        }
+      },
+      {
+        "gain": 10,
+        "scale": 0.5,
+        "values": {
+          "flat (dull)": 9.2,
+          "gap150 (roomy)": 15.54,
+          "vanilla": 5.04,
+          "maxed": 12.0,
+          "gap80 (tight)": 9.47,
+          "ramp3.0": 13.85,
+          "vr_mult=5": 7.29
+        }
+      },
+      {
+        "gain": 10,
+        "scale": 1.0,
+        "values": {
+          "flat (dull)": 8.0,
+          "gap150 (roomy)": 12.05,
+          "vanilla": 4.38,
+          "maxed": 11.11,
+          "gap80 (tight)": 7.75,
+          "ramp3.0": 11.29,
+          "vr_mult=5": 5.64
+        }
+      },
+      {
+        "gain": 10,
+        "scale": 2.0,
+        "values": {
+          "flat (dull)": 6.55,
+          "gap150 (roomy)": 9.33,
+          "vanilla": 4.09,
+          "maxed": 9.48,
+          "gap80 (tight)": 6.39,
+          "ramp3.0": 8.84,
+          "vr_mult=5": 5.3
+        }
+      },
+      {
+        "gain": 15,
+        "scale": 0.5,
+        "values": {
+          "flat (dull)": 9.22,
+          "gap150 (roomy)": 17.14,
+          "vanilla": 4.75,
+          "maxed": 12.03,
+          "gap80 (tight)": 10.43,
+          "ramp3.0": 14.99,
+          "vr_mult=5": 8.27
+        }
+      },
+      {
+        "gain": 15,
+        "scale": 1.0,
+        "values": {
+          "flat (dull)": 7.87,
+          "gap150 (roomy)": 14.92,
+          "vanilla": 4.71,
+          "maxed": 12.02,
+          "gap80 (tight)": 9.08,
+          "ramp3.0": 10.99,
+          "vr_mult=5": 7.93
+        }
+      },
+      {
+        "gain": 15,
+        "scale": 2.0,
+        "values": {
+          "flat (dull)": 6.29,
+          "gap150 (roomy)": 13.96,
+          "vanilla": 4.29,
+          "maxed": 11.3,
+          "gap80 (tight)": 7.7,
+          "ramp3.0": 9.55,
+          "vr_mult=5": 7.11
+        }
+      },
+      {
+        "gain": 25,
+        "scale": 0.5,
+        "values": {
+          "flat (dull)": 9.22,
+          "gap150 (roomy)": 17.55,
+          "vanilla": 4.91,
+          "maxed": 14.42,
+          "gap80 (tight)": 12.03,
+          "ramp3.0": 15.12,
+          "vr_mult=5": 9.6
+        }
+      },
+      {
+        "gain": 25,
+        "scale": 1.0,
+        "values": {
+          "flat (dull)": 7.62,
+          "gap150 (roomy)": 15.28,
+          "vanilla": 4.41,
+          "maxed": 13.19,
+          "gap80 (tight)": 10.51,
+          "ramp3.0": 10.29,
+          "vr_mult=5": 8.93
+        }
+      },
+      {
+        "gain": 25,
+        "scale": 2.0,
+        "values": {
+          "flat (dull)": 6.87,
+          "gap150 (roomy)": 13.4,
+          "vanilla": 4.51,
+          "maxed": 12.71,
+          "gap80 (tight)": 10.52,
+          "ramp3.0": 10.56,
+          "vr_mult=5": 8.25
+        }
+      }
+    ],
+    "envelope": {
+      "flat (dull)": {
+        "best_rank": 1,
+        "worst_rank": 6,
+        "median_rank": 3.0
+      },
+      "gap150 (roomy)": {
+        "best_rank": 1,
+        "worst_rank": 4,
+        "median_rank": 2.5
+      },
+      "vanilla": {
+        "best_rank": 6,
+        "worst_rank": 7,
+        "median_rank": 7.0
+      },
+      "maxed": {
+        "best_rank": 1,
+        "worst_rank": 4,
+        "median_rank": 3.0
+      },
+      "gap80 (tight)": {
+        "best_rank": 3,
+        "worst_rank": 6,
+        "median_rank": 5.0
+      },
+      "ramp3.0": {
+        "best_rank": 1,
+        "worst_rank": 4,
+        "median_rank": 2.0
+      },
+      "vr_mult=5": {
+        "best_rank": 5,
+        "worst_rank": 7,
+        "median_rank": 6.0
+      }
+    },
+    "robust_pairs": [
+      [
+        "flat (dull)",
+        "vanilla"
+      ],
+      [
+        "gap150 (roomy)",
+        "vanilla"
+      ],
+      [
+        "gap150 (roomy)",
+        "gap80 (tight)"
+      ],
+      [
+        "gap150 (roomy)",
+        "vr_mult=5"
+      ],
+      [
+        "maxed",
+        "vanilla"
+      ],
+      [
+        "gap80 (tight)",
+        "vanilla"
+      ],
+      [
+        "ramp3.0",
+        "vanilla"
+      ],
+      [
+        "maxed",
+        "gap80 (tight)"
+      ],
+      [
+        "maxed",
+        "vr_mult=5"
+      ],
+      [
+        "ramp3.0",
+        "vr_mult=5"
+      ]
+    ],
+    "n_pairs": 21,
+    "robust_fraction": 0.476
+  }
+}

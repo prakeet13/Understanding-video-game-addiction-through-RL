@@ -1,0 +1,70 @@
+{
+  "metric": "cosine_similarity",
+  "styles": [
+    "low",
+    "mid",
+    "high"
+  ],
+  "episode_cap": 700,
+  "band": {
+    "same player, another sitting": {
+      "low": 81.5181,
+      "mid": 80.2852,
+      "high": 79.9182
+    },
+    "the weak player (Demo_2)": {
+      "low": 76.2415,
+      "mid": 76.9905,
+      "high": 77.2465
+    },
+    "random taps, matched rate": {
+      "low": 71.5177,
+      "mid": 72.2287,
+      "high": 72.4326
+    },
+    "never tap at all": {
+      "low": 68.709,
+      "mid": 68.4512,
+      "high": 67.592
+    },
+    "bcpure-low": {
+      "low": 81.0959,
+      "mid": 81.404,
+      "high": 80.271
+    },
+    "bcpure-mid": {
+      "low": 81.1231,
+      "mid": 81.4421,
+      "high": 80.3839
+    },
+    "bcpure-high": {
+      "low": 80.9542,
+      "mid": 81.8182,
+      "high": 80.6799
+    }
+  },
+  "own_style": {
+    "bcpure-low": "low",
+    "bcpure-mid": "mid",
+    "bcpure-high": "high"
+  },
+  "replicates": 6,
+  "ceiling": 80.674,
+  "margins": {
+    "low": {
+      "mean": 0.015,
+      "sd": 0.556,
+      "t": 0.068
+    },
+    "mid": {
+      "mean": -0.559,
+      "sd": 0.647,
+      "t": -2.116
+    },
+    "high": {
+      "mean": 0.14,
+      "sd": 0.481,
+      "t": 0.714
+    }
+  }
+}

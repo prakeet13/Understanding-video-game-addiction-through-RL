@@ -1,0 +1,3144 @@
+{
+ "args": {
+  "worlds": 6,
+  "train_players": 120,
+  "train_days": 14,
+  "players": 200,
+  "days": 28,
+  "det_players": 300,
+  "session_cap": 30.0,
+  "daily_cap": 60.0,
+  "delta": 0.1,
+  "seed": 11,
+  "no_goodhart": false,
+  "out": "results/tables/safe_limit_study.json"
+ },
+ "worlds": [
+  {
+   "world": "nominal",
+   "params": {
+    "k_comp": 1.0,
+    "k_fat": 1.0,
+    "k_lat": 1.0,
+    "k_ret": 0.0,
+    "k_burst": 1.0,
+    "k_rebound": 1.0,
+    "k_habit": 1.0,
+    "k_tau": 1.0,
+    "beta_tempo": 0.4,
+    "model": "event"
+   },
+   "population": {
+    "beta": {
+     "bias": 3.3306899495509263,
+     "session_min": -0.5022324587068608,
+     "progress": 1.9382288371372354,
+     "improved": 0.9574802110180607,
+     "so_close": 0.9495511978572505,
+     "jackpots": 0.18357281119583257,
+     "near_miss": 0.3815578574498937,
+     "delay": 0.01840496026473815,
+     "delay_x_close": -1.008902810105975,
+     "delay_x_jackpots": -0.4139342131643187,
+     "delay_x_nm": -0.35813791218134294,
+     "prompt": -0.5799728469025502,
+     "early": -1.6489248305029638,
+     "late": -0.8034781978232607
+    },
+    "defaults": {
+     "prog": 0.3303560293892517,
+     "so_close": 0.14389590508993494,
+     "nm": 0.7931632953886242,
+     "opps": 11.756012667256284,
+     "dur": 16.319262408110085,
+     "dur_q80": 28.533333333333335,
+     "lat": 2.371644334096795,
+     "intercept_sd": 0.6631215414803463
+    }
+   },
+   "control": [
+    {
+     "policy": "stock game, no limit",
+     "compliance": 0.8870571729217819,
+     "compliance_strict": 0.8810943528586461,
+     "overrun_mean_min": 14.752452497854685,
+     "overrun_max_min": 95.57965651260696,
+     "hard_stops_per_100_sessions": 0.0,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.0,
+     "minutes_per_day": 17.954588352670662,
+     "attempts_per_day": 54.328305857593826,
+     "enjoyment_per_day": 30.681261719077213,
+     "enjoyment_per_minute": 1.708825683798733,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.6651150199403111,
+     "chasing": 0.8676553599835788,
+     "true_compulsive_pull": 1.337520959494099,
+     "habit_at_risk_end": 0.5656017245742594,
+     "hard_stops_by_kind": {
+      "at-risk": 0.0,
+      "casual": 0.0,
+      "enthusiast": 0.0
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "hard timer",
+     "compliance": 1.0,
+     "compliance_strict": 0.9782761037140855,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 10.920708684286959,
+     "midrun_cuts_per_100_sessions": 10.920708684286959,
+     "blocked_per_100_days": 0.2452697967764541,
+     "minutes_per_day": 16.335389445345935,
+     "attempts_per_day": 49.13840224246671,
+     "enjoyment_per_day": 28.385569796897475,
+     "enjoyment_per_minute": 1.7376732824074002,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.6531488514838494,
+     "chasing": 0.8581291759465479,
+     "true_compulsive_pull": 1.2802696456721747,
+     "habit_at_risk_end": 0.4305011054121395,
+     "hard_stops_by_kind": {
+      "at-risk": 32.80632411067194,
+      "casual": 3.8350910834132312,
+      "enthusiast": 15.27614571092832
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "stop at life boundary",
+     "compliance": 1.0,
+     "compliance_strict": 0.9943839943839944,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 11.08179419525066,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.0702000702000702,
+     "minutes_per_day": 16.05871513850072,
+     "attempts_per_day": 48.564408564408566,
+     "enjoyment_per_day": 27.670057632152822,
+     "enjoyment_per_minute": 1.7230555118207398,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.6550702085880479,
+     "chasing": 0.8609581038224002,
+     "true_compulsive_pull": 1.2921715940795462,
+     "habit_at_risk_end": 0.41424775083642784,
+     "hard_stops_by_kind": {
+      "at-risk": 32.53968253968254,
+      "casual": 4.318618042226488,
+      "enthusiast": 15.066828675577156
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "one-size soft controls",
+     "compliance": 1.0,
+     "compliance_strict": 0.9951083158630328,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 7.126370455856896,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.03494060097833683,
+     "minutes_per_day": 14.318136175092048,
+     "attempts_per_day": 36.11425576519916,
+     "enjoyment_per_day": 21.995572186431023,
+     "enjoyment_per_minute": 1.5362035894514472,
+     "intervened_share": 1.0,
+     "delay_min_per_day": 1.7451607267644973,
+     "prompts_per_session": 2.5591459896133872,
+     "impulsive": 0.5068571314166733,
+     "chasing": 0.6429547628809621,
+     "true_compulsive_pull": 0.5031060453851848,
+     "habit_at_risk_end": 0.33901947148180894,
+     "hard_stops_by_kind": {
+      "at-risk": 20.2020202020202,
+      "casual": 2.347417840375587,
+      "enthusiast": 11.533888228299643
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "safe-limit controller (session only)",
+     "compliance": 1.0,
+     "compliance_strict": 0.9940308988764045,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 5.398307557630581,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.10533707865168539,
+     "minutes_per_day": 14.77971772614789,
+     "attempts_per_day": 42.11130617977528,
+     "enjoyment_per_day": 24.687678762117486,
+     "enjoyment_per_minute": 1.6703755254026733,
+     "intervened_share": 0.40509284350428987,
+     "delay_min_per_day": 0.6939372659176031,
+     "prompts_per_session": 0.22935512109716955,
+     "impulsive": 0.5756686236138291,
+     "chasing": 0.7888834415982351,
+     "true_compulsive_pull": 0.9026099361407625,
+     "habit_at_risk_end": 0.3294441235215237,
+     "hard_stops_by_kind": {
+      "at-risk": 12.5,
+      "casual": 2.377555872563005,
+      "enthusiast": 8.816425120772946
+     },
+     "ladder": {
+      "safe": 68285,
+      "approaching": 50745,
+      "near": 903,
+      "delay 0s / jackpots 0.05 / prompt 0": 7278,
+      "delay 0s / jackpots 0.0 / prompt 1": 409,
+      "delay 3s / jackpots 0.0 / prompt 0": 231,
+      "delay 0s / jackpots 0.0 / prompt 0": 28220,
+      "delay 10s / jackpots 0.15 / prompt 0": 8313,
+      "delay 3s / jackpots 0.0 / prompt 1": 54,
+      "delay 3s / jackpots 0.15 / prompt 0": 1482,
+      "delay 10s / jackpots 0.15 / prompt 1": 208,
+      "delay 0s / jackpots 0.15 / prompt 0": 1865,
+      "delay 10s / jackpots 0.0 / prompt 0": 3068,
+      "delay 10s / jackpots 0.0 / prompt 1": 66,
+      "delay 0s / jackpots 0.15 / prompt 1": 41,
+      "delay 10s / jackpots 0.05 / prompt 0": 404,
+      "delay 3s / jackpots 0.15 / prompt 1": 6,
+      "delay 0s / jackpots 0.05 / prompt 1": 2,
+      "delay 3s / jackpots 0.05 / prompt 0": 1
+     }
+    },
+    {
+     "policy": "safe-limit controller (day-aware)",
+     "compliance": 1.0,
+     "compliance_strict": 0.9947423764458465,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 5.175438596491228,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.10515247108307045,
+     "minutes_per_day": 14.748184544495192,
+     "attempts_per_day": 41.69120224325272,
+     "enjoyment_per_day": 24.618511542042082,
+     "enjoyment_per_minute": 1.6692570850173571,
+     "intervened_share": 0.4036319307242843,
+     "delay_min_per_day": 0.7703995793901148,
+     "prompts_per_session": 0.23450292397660819,
+     "impulsive": 0.572597119313067,
+     "chasing": 0.7818092064667407,
+     "true_compulsive_pull": 0.8859361555796037,
+     "habit_at_risk_end": 0.3179515691687585,
+     "hard_stops_by_kind": {
+      "at-risk": 10.973084886128364,
+      "casual": 2.331113225499524,
+      "enthusiast": 8.982035928143713
+     },
+     "ladder": {
+      "safe": 68346,
+      "approaching": 49684,
+      "near": 915,
+      "delay 0s / jackpots 0.05 / prompt 0": 7216,
+      "delay 0s / jackpots 0.0 / prompt 1": 392,
+      "delay 3s / jackpots 0.0 / prompt 0": 227,
+      "delay 0s / jackpots 0.0 / prompt 0": 26177,
+      "delay 10s / jackpots 0.15 / prompt 0": 9094,
+      "delay 3s / jackpots 0.0 / prompt 1": 60,
+      "delay 3s / jackpots 0.15 / prompt 0": 1717,
+      "delay 10s / jackpots 0.15 / prompt 1": 222,
+      "delay 0s / jackpots 0.15 / prompt 0": 1404,
+      "delay 10s / jackpots 0.0 / prompt 0": 3502,
+      "delay 10s / jackpots 0.0 / prompt 1": 77,
+      "delay 0s / jackpots 0.15 / prompt 1": 45,
+      "delay 10s / jackpots 0.05 / prompt 0": 459,
+      "delay 3s / jackpots 0.15 / prompt 1": 5,
+      "delay 0s / jackpots 0.05 / prompt 1": 1,
+      "delay 3s / jackpots 0.05 / prompt 0": 1
+     }
+    },
+    {
+     "policy": "safe-limit controller (delta=0.03)",
+     "compliance": 1.0,
+     "compliance_strict": 0.9957716701902748,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 4.804008252284114,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.0,
+     "minutes_per_day": 14.378743851752944,
+     "attempts_per_day": 40.48097251585624,
+     "enjoyment_per_day": 24.367107286788343,
+     "enjoyment_per_minute": 1.6946617547413712,
+     "intervened_share": 0.5351438394916656,
+     "delay_min_per_day": 0.7354709889593609,
+     "prompts_per_session": 0.23754789272030652,
+     "impulsive": 0.5628324140095968,
+     "chasing": 0.7584394198492621,
+     "true_compulsive_pull": 0.8145244438004029,
+     "habit_at_risk_end": 0.29683091522661675,
+     "hard_stops_by_kind": {
+      "at-risk": 10.0,
+      "casual": 2.1781219748305904,
+      "enthusiast": 8.284714119019837
+     },
+     "ladder": {
+      "safe": 48150,
+      "approaching": 65889,
+      "near": 846,
+      "delay 0s / jackpots 0.05 / prompt 0": 6670,
+      "delay 10s / jackpots 0.15 / prompt 0": 9219,
+      "delay 0s / jackpots 0.0 / prompt 0": 41728,
+      "delay 0s / jackpots 0.0 / prompt 1": 442,
+      "delay 3s / jackpots 0.0 / prompt 1": 33,
+      "delay 3s / jackpots 0.0 / prompt 0": 175,
+      "delay 10s / jackpots 0.15 / prompt 1": 200,
+      "delay 0s / jackpots 0.15 / prompt 0": 3531,
+      "delay 0s / jackpots 0.15 / prompt 1": 69,
+      "delay 3s / jackpots 0.15 / prompt 1": 14,
+      "delay 3s / jackpots 0.15 / prompt 0": 1277,
+      "delay 10s / jackpots 0.0 / prompt 0": 3234,
+      "delay 10s / jackpots 0.05 / prompt 0": 95,
+      "delay 10s / jackpots 0.0 / prompt 1": 48
+     }
+    },
+    {
+     "policy": "safe-limit controller (delta=0.3)",
+     "compliance": 1.0,
+     "compliance_strict": 0.9936552696510398,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 7.170143990596532,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.07049700387733521,
+     "minutes_per_day": 15.608185117660494,
+     "attempts_per_day": 45.73316884032429,
+     "enjoyment_per_day": 26.735712866727596,
+     "enjoyment_per_minute": 1.7129289962403396,
+     "intervened_share": 0.24670700219661643,
+     "delay_min_per_day": 0.34297379861355887,
+     "prompts_per_session": 0.29062591830737583,
+     "impulsive": 0.6081584841745352,
+     "chasing": 0.8281706604324957,
+     "true_compulsive_pull": 1.0447918731146628,
+     "habit_at_risk_end": 0.34291029174940163,
+     "hard_stops_by_kind": {
+      "at-risk": 16.216216216216218,
+      "casual": 3.566265060240964,
+      "enthusiast": 10.861865407319954
+     },
+     "ladder": {
+      "safe": 96475,
+      "approaching": 32029,
+      "near": 1241,
+      "delay 0s / jackpots 0.15 / prompt 1": 43,
+      "delay 3s / jackpots 0.0 / prompt 0": 291,
+      "delay 10s / jackpots 0.15 / prompt 0": 4258,
+      "delay 0s / jackpots 0.05 / prompt 0": 8809,
+      "delay 0s / jackpots 0.0 / prompt 0": 16182,
+      "delay 0s / jackpots 0.0 / prompt 1": 481,
+      "delay 10s / jackpots 0.0 / prompt 0": 1082,
+      "delay 10s / jackpots 0.0 / prompt 1": 95,
+      "delay 3s / jackpots 0.15 / prompt 1": 8,
+      "delay 10s / jackpots 0.15 / prompt 1": 287,
+      "delay 3s / jackpots 0.15 / prompt 0": 1104,
+      "delay 3s / jackpots 0.0 / prompt 1": 72,
+      "delay 0s / jackpots 0.15 / prompt 0": 396,
+      "delay 10s / jackpots 0.05 / prompt 0": 159,
+      "delay 10s / jackpots 0.05 / prompt 1": 3
+     }
+    }
+   ],
+   "detection": {
+    "all markers": {
+     "auc": 0.9735023041474654,
+     "recall": 0.8225806451612904,
+     "fpr": 0.04201680672268908,
+     "precision_at_3pct": 0.37713611036311284,
+     "precision_at_10pct": 0.6850660345411446,
+     "fpr_enthusiast": 0.19230769230769232,
+     "fpr_casual": 0.0,
+     "fpr_skilled": 0.07092198581560284,
+     "fpr_unskilled": 0.0,
+     "coefficients": {
+      "days_played": 0.6894130974508441,
+      "daily_min_mean": -0.14671062430887466,
+      "daily_min_max": 0.10880465428827317,
+      "sessions_per_day": 0.42427266497691396,
+      "session_min_mean": 0.865443954982719,
+      "impulsive": 1.6364500155781811,
+      "chasing": 3.304183968816957,
+      "persistence": -0.12953920974796854,
+      "rapid_returns": 0.517249046642483,
+      "late_share": 0.7954779816636501,
+      "escalation": 0.2943795085146336
+     }
+    },
+    "time only": {
+     "auc": 0.9291813499593385,
+     "recall": 0.8548387096774194,
+     "fpr": 0.1134453781512605,
+     "precision_at_3pct": 0.18900209769253823,
+     "precision_at_10pct": 0.4557080924855492,
+     "fpr_enthusiast": 0.4807692307692308,
+     "fpr_casual": 0.010752688172043012,
+     "fpr_skilled": 0.18439716312056736,
+     "fpr_unskilled": 0.010309278350515464,
+     "coefficients": {
+      "days_played": 0.8318813084276669,
+      "daily_min_mean": -0.38405435790838727,
+      "daily_min_max": 0.4666201798489579,
+      "sessions_per_day": 0.7615631892079263,
+      "session_min_mean": 1.0440253498524097
+     }
+    },
+    "attempt markers only": {
+     "auc": 0.9216589861751152,
+     "recall": 0.7419354838709677,
+     "fpr": 0.10504201680672269,
+     "precision_at_3pct": 0.1792853477733987,
+     "precision_at_10pct": 0.4397140332556832,
+     "fpr_enthusiast": 0.25,
+     "fpr_casual": 0.06451612903225806,
+     "fpr_skilled": 0.14893617021276595,
+     "fpr_unskilled": 0.041237113402061855,
+     "coefficients": {
+      "impulsive": 1.8959909697983055,
+      "chasing": 2.8970355589789887,
+      "persistence": 0.36252085567527137
+     }
+    }
+   },
+   "confound": {
+    "days_played": {
+     "at_risk_vs_healthy": 1.5600436945324334,
+     "unskilled_vs_skilled": -0.43068666540037803,
+     "enthusiast_vs_casual": 1.604066689392474
+    },
+    "daily_min_mean": {
+     "at_risk_vs_healthy": 1.4902691230907907,
+     "unskilled_vs_skilled": -0.7350233267390616,
+     "enthusiast_vs_casual": 1.2611557120888042
+    },
+    "daily_min_max": {
+     "at_risk_vs_healthy": 1.59262615015807,
+     "unskilled_vs_skilled": -0.7372575638285455,
+     "enthusiast_vs_casual": 1.6300993082234563
+    },
+    "sessions_per_day": {
+     "at_risk_vs_healthy": 1.2309370589123774,
+     "unskilled_vs_skilled": -0.5045468611166973,
+     "enthusiast_vs_casual": 0.9700235789918203
+    },
+    "session_min_mean": {
+     "at_risk_vs_healthy": 1.4560677323014068,
+     "unskilled_vs_skilled": -0.6417917850414668,
+     "enthusiast_vs_casual": 1.025886689306494
+    },
+    "impulsive": {
+     "at_risk_vs_healthy": 1.9049112661809056,
+     "unskilled_vs_skilled": -0.5868116026062823,
+     "enthusiast_vs_casual": 1.2113906998138504
+    },
+    "chasing": {
+     "at_risk_vs_healthy": 1.593560681810858,
+     "unskilled_vs_skilled": -0.44189156879947616,
+     "enthusiast_vs_casual": 0.8024388962830158
+    },
+    "persistence": {
+     "at_risk_vs_healthy": 1.1335906361647172,
+     "unskilled_vs_skilled": -0.3036128401762758,
+     "enthusiast_vs_casual": 0.6668155174316631
+    },
+    "rapid_returns": {
+     "at_risk_vs_healthy": 1.1711678601212008,
+     "unskilled_vs_skilled": -0.30106976156835014,
+     "enthusiast_vs_casual": 0.5345158991461672
+    },
+    "late_share": {
+     "at_risk_vs_healthy": 0.9655212897641623,
+     "unskilled_vs_skilled": -0.1335557575705337,
+     "enthusiast_vs_casual": 0.09778710931329597
+    },
+    "escalation": {
+     "at_risk_vs_healthy": 0.48235267498275375,
+     "unskilled_vs_skilled": -0.266808340335397,
+     "enthusiast_vs_casual": 0.31733431312341737
+    }
+   },
+   "calibration": {
+    "brier": 0.1355235674612829,
+    "brier_base": 0.1722577559223415,
+    "bins": [
+     {
+      "range": [
+       0,
+       0.02
+      ],
+      "n": 9708,
+      "predicted": 0.004904597697838062,
+      "observed": 0.05026782035434693
+     },
+     {
+      "range": [
+       0.02,
+       0.05
+      ],
+      "n": 2754,
+      "predicted": 0.033445768619631014,
+      "observed": 0.09731299927378359
+     },
+     {
+      "range": [
+       0.05,
+       0.1
+      ],
+      "n": 2433,
+      "predicted": 0.0728402982293036,
+      "observed": 0.12042745581586518
+     },
+     {
+      "range": [
+       0.1,
+       0.2
+      ],
+      "n": 3153,
+      "predicted": 0.1479246313412388,
+      "observed": 0.18902632413574375
+     },
+     {
+      "range": [
+       0.2,
+       0.4
+      ],
+      "n": 4565,
+      "predicted": 0.2951876134906126,
+      "observed": 0.2860898138006572
+     },
+     {
+      "range": [
+       0.4,
+       0.7
+      ],
+      "n": 4408,
+      "predicted": 0.5349949788114062,
+      "observed": 0.4614337568058076
+     },
+     {
+      "range": [
+       0.7,
+       1.0
+      ],
+      "n": 2001,
+      "predicted": 0.821371788905541,
+      "observed": 0.7166416791604198
+     }
+    ]
+   },
+   "goodhart": {
+    "naive": {
+     "flag_changes_per_at_risk_player": 4.829787234042553,
+     "at_risk_weeks_protected": 0.5896656534954409,
+     "healthy_weeks_protected": 0.07073509015256589,
+     "at_risk_min_per_day_last4": 22.78527153669005
+    },
+    "sticky": {
+     "flag_changes_per_at_risk_player": 2.106382978723404,
+     "at_risk_weeks_protected": 0.8206686930091185,
+     "healthy_weeks_protected": 0.14563106796116504,
+     "at_risk_min_per_day_last4": 19.19185924990054
+    }
+   }
+  },
+  {
+   "world": "random-0",
+   "params": {
+    "k_comp": 0.7771421216615197,
+    "k_fat": 1.0494945037080803,
+    "k_lat": 1.1210488503363503,
+    "k_ret": -0.3770487933024444,
+    "k_burst": 0.2218891268661839,
+    "k_rebound": 1.3923165344405541,
+    "k_habit": 0.6056308642312953,
+    "k_tau": 0.7167965544593682,
+    "beta_tempo": 0.7586627626334201,
+    "model": "event"
+   },
+   "population": {
+    "beta": {
+     "bias": 2.9691826448262084,
+     "session_min": -0.4179919077917688,
+     "progress": 1.4341995132664247,
+     "improved": 0.8539829170469443,
+     "so_close": 0.7142220575215323,
+     "jackpots": 0.32368787053521,
+     "near_miss": 0.3455110212087885,
+     "delay": 0.1621733246255796,
+     "delay_x_close": -0.6937104909088676,
+     "delay_x_jackpots": -0.4620204931862799,
+     "delay_x_nm": -0.3897583977088624,
+     "prompt": -0.5350985006222209,
+     "early": -1.7929679214163647,
+     "late": -0.4174071013875533
+    },
+    "defaults": {
+     "prog": 0.3376242494444553,
+     "so_close": 0.1456015037593985,
+     "nm": 0.7683263426863368,
+     "opps": 12.029505351460804,
+     "dur": 16.796948221000868,
+     "dur_q80": 32.6,
+     "lat": 2.8290126695185047,
+     "intercept_sd": 0.5776553800504028
+    }
+   },
+   "control": [
+    {
+     "policy": "stock game, no limit",
+     "compliance": 0.9270145310435931,
+     "compliance_strict": 0.9233817701453104,
+     "overrun_mean_min": 8.414662993439174,
+     "overrun_max_min": 46.590605238025105,
+     "hard_stops_per_100_sessions": 0.0,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.0,
+     "minutes_per_day": 14.923238579161694,
+     "attempts_per_day": 43.83586525759577,
+     "enjoyment_per_day": 25.709755653759665,
+     "enjoyment_per_minute": 1.7228000153840533,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.5750897610498947,
+     "chasing": 0.7539992303886537,
+     "true_compulsive_pull": 0.9553023401523081,
+     "habit_at_risk_end": 0.3311584090036106,
+     "hard_stops_by_kind": {
+      "casual": 0.0,
+      "at-risk": 0.0,
+      "enthusiast": 0.0
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "hard timer",
+     "compliance": 1.0,
+     "compliance_strict": 0.985079575596817,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 7.023977433004231,
+     "midrun_cuts_per_100_sessions": 7.023977433004231,
+     "blocked_per_100_days": 0.16578249336870027,
+     "minutes_per_day": 14.536226567246267,
+     "attempts_per_day": 42.918103448275865,
+     "enjoyment_per_day": 25.35063081633989,
+     "enjoyment_per_minute": 1.7439622792796288,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.5737126640877671,
+     "chasing": 0.7528542275660471,
+     "true_compulsive_pull": 0.9526700827590476,
+     "habit_at_risk_end": 0.32691598472956235,
+     "hard_stops_by_kind": {
+      "casual": 4.033041788143829,
+      "at-risk": 13.243243243243244,
+      "enthusiast": 9.103078982597054
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "stop at life boundary",
+     "compliance": 1.0,
+     "compliance_strict": 0.9973614775725593,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 7.336880425651078,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.06596306068601583,
+     "minutes_per_day": 14.565443468318382,
+     "attempts_per_day": 42.91688654353562,
+     "enjoyment_per_day": 25.395961394805983,
+     "enjoyment_per_minute": 1.7435762563663306,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.5747268115770261,
+     "chasing": 0.75101338219779,
+     "true_compulsive_pull": 0.9487659648288271,
+     "habit_at_risk_end": 0.3227548417704923,
+     "hard_stops_by_kind": {
+      "casual": 3.6982968369829683,
+      "at-risk": 13.136729222520108,
+      "enthusiast": 11.428571428571429
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "one-size soft controls",
+     "compliance": 1.0,
+     "compliance_strict": 0.9990049751243781,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 4.527220630372493,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.03316749585406302,
+     "minutes_per_day": 12.481568845764453,
+     "attempts_per_day": 30.665008291873963,
+     "enjoyment_per_day": 19.15105410976137,
+     "enjoyment_per_minute": 1.5343467112517803,
+     "intervened_share": 1.0,
+     "delay_min_per_day": 1.4753731343283525,
+     "prompts_per_session": 2.2232091690544413,
+     "impulsive": 0.44166441866738604,
+     "chasing": 0.5239086731763355,
+     "true_compulsive_pull": 0.31874488038799165,
+     "habit_at_risk_end": 0.2506761475582836,
+     "hard_stops_by_kind": {
+      "casual": 1.9033674963396778,
+      "at-risk": 7.142857142857143,
+      "enthusiast": 9.31174089068826
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "safe-limit controller (session only)",
+     "compliance": 1.0,
+     "compliance_strict": 0.9966799468791501,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 4.557254110181713,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.099601593625498,
+     "minutes_per_day": 13.234384293564506,
+     "attempts_per_day": 38.20617529880478,
+     "enjoyment_per_day": 22.971628090756365,
+     "enjoyment_per_minute": 1.7357534420340806,
+     "intervened_share": 0.4417129400314572,
+     "delay_min_per_day": 0.195268924302789,
+     "prompts_per_session": 0.1900778771271993,
+     "impulsive": 0.5248893507982869,
+     "chasing": 0.694419306184012,
+     "true_compulsive_pull": 0.7217193903731506,
+     "habit_at_risk_end": 0.27928083637248746,
+     "hard_stops_by_kind": {
+      "casual": 2.4925224327018944,
+      "at-risk": 7.391910739191074,
+      "enthusiast": 7.39247311827957
+     },
+     "ladder": {
+      "safe": 62385,
+      "approaching": 51915,
+      "near": 777,
+      "delay 0s / jackpots 0.05 / prompt 0": 11381,
+      "delay 0s / jackpots 0.0 / prompt 0": 36204,
+      "delay 0s / jackpots 0.0 / prompt 1": 478,
+      "delay 3s / jackpots 0.0 / prompt 0": 262,
+      "delay 0s / jackpots 0.15 / prompt 0": 195,
+      "delay 10s / jackpots 0.0 / prompt 0": 738,
+      "delay 3s / jackpots 0.0 / prompt 1": 42,
+      "delay 10s / jackpots 0.15 / prompt 0": 2660,
+      "delay 10s / jackpots 0.15 / prompt 1": 86,
+      "delay 10s / jackpots 0.0 / prompt 1": 36,
+      "delay 0s / jackpots 0.15 / prompt 1": 14,
+      "delay 3s / jackpots 0.15 / prompt 0": 542,
+      "delay 10s / jackpots 0.05 / prompt 0": 51,
+      "delay 3s / jackpots 0.15 / prompt 1": 3
+     }
+    },
+    {
+     "policy": "safe-limit controller (day-aware)",
+     "compliance": 1.0,
+     "compliance_strict": 0.9970238095238095,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 4.375359815774323,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.0,
+     "minutes_per_day": 13.11549733494242,
+     "attempts_per_day": 37.63756613756614,
+     "enjoyment_per_day": 22.564294017807917,
+     "enjoyment_per_minute": 1.7204299190158754,
+     "intervened_share": 0.44334715681450765,
+     "delay_min_per_day": 0.24029982363315697,
+     "prompts_per_session": 0.1940126655152562,
+     "impulsive": 0.5223754803161024,
+     "chasing": 0.6897518746570749,
+     "true_compulsive_pull": 0.7151624587470324,
+     "habit_at_risk_end": 0.26403800393650667,
+     "hard_stops_by_kind": {
+      "casual": 2.486325211337643,
+      "at-risk": 6.47887323943662,
+      "enthusiast": 7.436918990703851
+     },
+     "ladder": {
+      "safe": 61639,
+      "approaching": 51386,
+      "near": 791,
+      "delay 0s / jackpots 0.05 / prompt 0": 11544,
+      "delay 0s / jackpots 0.0 / prompt 0": 34713,
+      "delay 0s / jackpots 0.0 / prompt 1": 472,
+      "delay 3s / jackpots 0.0 / prompt 0": 266,
+      "delay 0s / jackpots 0.15 / prompt 0": 79,
+      "delay 10s / jackpots 0.15 / prompt 0": 3195,
+      "delay 3s / jackpots 0.0 / prompt 1": 45,
+      "delay 10s / jackpots 0.0 / prompt 0": 1012,
+      "delay 10s / jackpots 0.15 / prompt 1": 96,
+      "delay 10s / jackpots 0.0 / prompt 1": 43,
+      "delay 0s / jackpots 0.15 / prompt 1": 15,
+      "delay 3s / jackpots 0.15 / prompt 0": 620,
+      "delay 10s / jackpots 0.05 / prompt 0": 74,
+      "delay 3s / jackpots 0.15 / prompt 1": 3
+     }
+    }
+   ],
+   "detection": {
+    "all markers": {
+     "auc": 0.9495164277385281,
+     "recall": 0.6557377049180327,
+     "fpr": 0.029288702928870293,
+     "precision_at_3pct": 0.40913565100786026,
+     "precision_at_10pct": 0.7132731478027308,
+     "fpr_enthusiast": 0.16666666666666666,
+     "fpr_casual": 0.0,
+     "fpr_skilled": 0.043795620437956206,
+     "fpr_unskilled": 0.00980392156862745,
+     "coefficients": {
+      "days_played": 0.586390012572595,
+      "daily_min_mean": 0.8076283827687759,
+      "daily_min_max": 0.3283648734539115,
+      "sessions_per_day": -0.29001027398653373,
+      "session_min_mean": -0.7278005425972507,
+      "impulsive": 1.323746599402851,
+      "chasing": 0.9048855241986052,
+      "persistence": 0.4835248084533896,
+      "rapid_returns": 0.42004707913067635,
+      "late_share": 0.6939582256893941,
+      "escalation": -0.010285118939996646
+     }
+    },
+    "time only": {
+     "auc": 0.9080183826051169,
+     "recall": 0.7540983606557377,
+     "fpr": 0.13807531380753138,
+     "precision_at_3pct": 0.14450388401834885,
+     "precision_at_10pct": 0.37765792999209924,
+     "fpr_enthusiast": 0.5714285714285714,
+     "fpr_casual": 0.04568527918781726,
+     "fpr_skilled": 0.19708029197080293,
+     "fpr_unskilled": 0.058823529411764705,
+     "coefficients": {
+      "days_played": 0.8603238370569504,
+      "daily_min_mean": 0.610175659608729,
+      "daily_min_max": 0.6192484885437579,
+      "sessions_per_day": 0.2561161735238115,
+      "session_min_mean": -0.35305957803066296
+     }
+    },
+    "attempt markers only": {
+     "auc": 0.8970436929830579,
+     "recall": 0.8688524590163934,
+     "fpr": 0.20920502092050208,
+     "precision_at_3pct": 0.11382622786812081,
+     "precision_at_10pct": 0.3157514270758033,
+     "fpr_enthusiast": 0.5238095238095238,
+     "fpr_casual": 0.14213197969543148,
+     "fpr_skilled": 0.2116788321167883,
+     "fpr_unskilled": 0.20588235294117646,
+     "coefficients": {
+      "impulsive": 1.4484568626945444,
+      "chasing": 1.043139662901516,
+      "persistence": 0.6289292851914184
+     }
+    }
+   },
+   "confound": {
+    "days_played": {
+     "at_risk_vs_healthy": 1.445698915285186,
+     "unskilled_vs_skilled": -0.24350169261116575,
+     "enthusiast_vs_casual": 1.5347503872586987
+    },
+    "daily_min_mean": {
+     "at_risk_vs_healthy": 1.0327008484964184,
+     "unskilled_vs_skilled": -0.6136242602152706,
+     "enthusiast_vs_casual": 0.9040526988897262
+    },
+    "daily_min_max": {
+     "at_risk_vs_healthy": 1.204010197499515,
+     "unskilled_vs_skilled": -0.6299497841704136,
+     "enthusiast_vs_casual": 1.3686897715213064
+    },
+    "sessions_per_day": {
+     "at_risk_vs_healthy": 1.1640369622368874,
+     "unskilled_vs_skilled": -0.14723632253921912,
+     "enthusiast_vs_casual": 0.7511820239613425
+    },
+    "session_min_mean": {
+     "at_risk_vs_healthy": 0.8866327825572121,
+     "unskilled_vs_skilled": -0.5551702443634823,
+     "enthusiast_vs_casual": 0.7455103373056596
+    },
+    "impulsive": {
+     "at_risk_vs_healthy": 1.7801493741555798,
+     "unskilled_vs_skilled": -0.28843136204355696,
+     "enthusiast_vs_casual": 1.5989937459958812
+    },
+    "chasing": {
+     "at_risk_vs_healthy": 1.8519280669053182,
+     "unskilled_vs_skilled": -0.11094163869320045,
+     "enthusiast_vs_casual": 1.0234993500053344
+    },
+    "persistence": {
+     "at_risk_vs_healthy": 0.7911977967936397,
+     "unskilled_vs_skilled": 0.11834677965481462,
+     "enthusiast_vs_casual": 0.5013660901458705
+    },
+    "rapid_returns": {
+     "at_risk_vs_healthy": 0.9784334563337199,
+     "unskilled_vs_skilled": -0.09913862629413066,
+     "enthusiast_vs_casual": 0.24539508048698025
+    },
+    "late_share": {
+     "at_risk_vs_healthy": 0.733085485529617,
+     "unskilled_vs_skilled": 0.15688336241946985,
+     "enthusiast_vs_casual": -0.12352397030707724
+    },
+    "escalation": {
+     "at_risk_vs_healthy": 0.3590420881634505,
+     "unskilled_vs_skilled": 0.24122147488716572,
+     "enthusiast_vs_casual": -0.08384326371809908
+    }
+   },
+   "calibration": {
+    "brier": 0.11179315964318175,
+    "brier_base": 0.13090552003121533,
+    "bins": [
+     {
+      "range": [
+       0,
+       0.02
+      ],
+      "n": 8289,
+      "predicted": 0.004946783017333513,
+      "observed": 0.039329231511641936
+     },
+     {
+      "range": [
+       0.02,
+       0.05
+      ],
+      "n": 3393,
+      "predicted": 0.03415473714544596,
+      "observed": 0.06749189507810198
+     },
+     {
+      "range": [
+       0.05,
+       0.1
+      ],
+      "n": 3290,
+      "predicted": 0.0732008151179349,
+      "observed": 0.09939209726443769
+     },
+     {
+      "range": [
+       0.1,
+       0.2
+      ],
+      "n": 3829,
+      "predicted": 0.14605388158932955,
+      "observed": 0.14337947244711413
+     },
+     {
+      "range": [
+       0.2,
+       0.4
+      ],
+      "n": 4944,
+      "predicted": 0.29010940373417177,
+      "observed": 0.23038025889967637
+     },
+     {
+      "range": [
+       0.4,
+       0.7
+      ],
+      "n": 2891,
+      "predicted": 0.5150056492917667,
+      "observed": 0.37184365271532344
+     },
+     {
+      "range": [
+       0.7,
+       1.0
+      ],
+      "n": 827,
+      "predicted": 0.8241986400414741,
+      "observed": 0.7363966142684402
+     }
+    ]
+   }
+  },
+  {
+   "world": "random-1",
+   "params": {
+    "k_comp": 1.0731301556778297,
+    "k_fat": 0.9582951866108536,
+    "k_lat": 1.0579730152622837,
+    "k_ret": 0.13027436201343945,
+    "k_burst": 0.41296322364169397,
+    "k_rebound": 0.206952109300433,
+    "k_habit": 1.6820593917559878,
+    "k_tau": 1.2033245256922354,
+    "beta_tempo": 0.40990585078652836,
+    "model": "event"
+   },
+   "population": {
+    "beta": {
+     "bias": 3.073508187977466,
+     "session_min": -0.38676851866525724,
+     "progress": 1.9954379367547137,
+     "improved": 0.7049366741570227,
+     "so_close": 1.192113699107664,
+     "jackpots": 0.5835233326372933,
+     "near_miss": 0.2709359801854763,
+     "delay": -0.18196556338846598,
+     "delay_x_close": -1.0102420126736724,
+     "delay_x_jackpots": -0.5380208290650016,
+     "delay_x_nm": -0.12118609051741397,
+     "prompt": -0.7415020443532885,
+     "early": -1.4370554225225913,
+     "late": -0.4533668373725154
+    },
+    "defaults": {
+     "prog": 0.3310974982110604,
+     "so_close": 0.134782237646858,
+     "nm": 0.8038589634196691,
+     "opps": 11.824805262723293,
+     "dur": 16.86428302735038,
+     "dur_q80": 32.6,
+     "lat": 2.1367847921735525,
+     "intercept_sd": 0.658702181559247
+    }
+   },
+   "control": [
+    {
+     "policy": "stock game, no limit",
+     "compliance": 0.8784213876511776,
+     "compliance_strict": 0.8746021642266073,
+     "overrun_mean_min": 15.07029050048041,
+     "overrun_max_min": 110.24696318064275,
+     "hard_stops_per_100_sessions": 0.0,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.0,
+     "minutes_per_day": 18.580641472812967,
+     "attempts_per_day": 52.05887969446213,
+     "enjoyment_per_day": 28.534126056681224,
+     "enjoyment_per_minute": 1.535691116931141,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.672081154701149,
+     "chasing": 0.8548637159289822,
+     "true_compulsive_pull": 1.4306553978647374,
+     "habit_at_risk_end": 0.5946611250559658,
+     "hard_stops_by_kind": {
+      "casual": 0.0,
+      "enthusiast": 0.0,
+      "at-risk": 0.0
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "hard timer",
+     "compliance": 1.0,
+     "compliance_strict": 0.9763578274760384,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 10.718954248366012,
+     "midrun_cuts_per_100_sessions": 10.718954248366012,
+     "blocked_per_100_days": 0.22364217252396165,
+     "minutes_per_day": 16.378693621293714,
+     "attempts_per_day": 46.39680511182109,
+     "enjoyment_per_day": 25.737068647043817,
+     "enjoyment_per_minute": 1.571374936373644,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.6615776260859754,
+     "chasing": 0.8465051308225434,
+     "true_compulsive_pull": 1.3917733087570658,
+     "habit_at_risk_end": 0.4024214691089219,
+     "hard_stops_by_kind": {
+      "casual": 4.378909740840036,
+      "enthusiast": 13.986784140969164,
+      "at-risk": 27.245949926362297
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "stop at life boundary",
+     "compliance": 1.0,
+     "compliance_strict": 0.9939219449776072,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 10.821382007822686,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.03198976327575176,
+     "minutes_per_day": 16.353505730186285,
+     "attempts_per_day": 46.71305182341651,
+     "enjoyment_per_day": 26.200114946570555,
+     "enjoyment_per_minute": 1.60210999273439,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.662496219873269,
+     "chasing": 0.8501964115086528,
+     "true_compulsive_pull": 1.4001255854732901,
+     "habit_at_risk_end": 0.3929163690688274,
+     "hard_stops_by_kind": {
+      "casual": 4.774654172244533,
+      "enthusiast": 13.303769401330378,
+      "at-risk": 27.167630057803468
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "one-size soft controls",
+     "compliance": 1.0,
+     "compliance_strict": 0.9961989230281914,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 6.734006734006734,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.06335128286347799,
+     "minutes_per_day": 14.08260544484373,
+     "attempts_per_day": 33.72220462464365,
+     "enjoyment_per_day": 19.727871175481194,
+     "enjoyment_per_minute": 1.4008679894319163,
+     "intervened_share": 1.0,
+     "delay_min_per_day": 1.6249604054482054,
+     "prompts_per_session": 2.341880341880342,
+     "impulsive": 0.523376965136792,
+     "chasing": 0.680032347193207,
+     "true_compulsive_pull": 0.6065316936532661,
+     "habit_at_risk_end": 0.33303803861498166,
+     "hard_stops_by_kind": {
+      "casual": 2.721999107541276,
+      "enthusiast": 9.586056644880175,
+      "at-risk": 15.811965811965813
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "safe-limit controller (session only)",
+     "compliance": 1.0,
+     "compliance_strict": 0.9968152866242038,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 5.143603133159269,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.0,
+     "minutes_per_day": 14.832686281393388,
+     "attempts_per_day": 39.70828025477707,
+     "enjoyment_per_day": 22.666264132606354,
+     "enjoyment_per_minute": 1.5281294097778948,
+     "intervened_share": 0.5816945237560553,
+     "delay_min_per_day": 0.4859076433121016,
+     "prompts_per_session": 0.2248041775456919,
+     "impulsive": 0.5738895876083935,
+     "chasing": 0.7686187713106418,
+     "true_compulsive_pull": 0.8934617643248417,
+     "habit_at_risk_end": 0.33436498820054544,
+     "hard_stops_by_kind": {
+      "casual": 1.7985611510791366,
+      "enthusiast": 8.95361380798274,
+      "at-risk": 10.89837997054492
+     },
+     "ladder": {
+      "safe": 49833,
+      "approaching": 73835,
+      "near": 1016,
+      "delay 0s / jackpots 0.05 / prompt 0": 19456,
+      "delay 0s / jackpots 0.0 / prompt 0": 44111,
+      "delay 10s / jackpots 0.0 / prompt 0": 5348,
+      "delay 3s / jackpots 0.0 / prompt 0": 568,
+      "delay 0s / jackpots 0.0 / prompt 1": 528,
+      "delay 10s / jackpots 0.0 / prompt 1": 153,
+      "delay 3s / jackpots 0.0 / prompt 1": 70,
+      "delay 10s / jackpots 0.15 / prompt 0": 3567,
+      "delay 10s / jackpots 0.05 / prompt 0": 244,
+      "delay 10s / jackpots 0.15 / prompt 1": 102,
+      "delay 3s / jackpots 0.15 / prompt 0": 498,
+      "delay 0s / jackpots 0.15 / prompt 0": 198,
+      "delay 0s / jackpots 0.05 / prompt 1": 1,
+      "delay 0s / jackpots 0.15 / prompt 1": 5,
+      "delay 3s / jackpots 0.15 / prompt 1": 2
+     }
+    },
+    {
+     "policy": "safe-limit controller (day-aware)",
+     "compliance": 1.0,
+     "compliance_strict": 0.9964811260396673,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 5.165180912427897,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.06397952655150352,
+     "minutes_per_day": 14.891697833109319,
+     "attempts_per_day": 40.00511836212412,
+     "enjoyment_per_day": 22.986965842072504,
+     "enjoyment_per_minute": 1.5436094728543743,
+     "intervened_share": 0.577933085977482,
+     "delay_min_per_day": 0.5163094476434207,
+     "prompts_per_session": 0.2372836916622968,
+     "impulsive": 0.5726598648994169,
+     "chasing": 0.7707521726101288,
+     "true_compulsive_pull": 0.8912242295826823,
+     "habit_at_risk_end": 0.32971958702637955,
+     "hard_stops_by_kind": {
+      "casual": 1.6787658802177858,
+      "enthusiast": 9.70873786407767,
+      "at-risk": 10.248901903367496
+     },
+     "ladder": {
+      "safe": 50521,
+      "approaching": 73469,
+      "near": 1066,
+      "delay 0s / jackpots 0.05 / prompt 0": 18697,
+      "delay 0s / jackpots 0.0 / prompt 0": 43965,
+      "delay 10s / jackpots 0.0 / prompt 0": 5641,
+      "delay 3s / jackpots 0.0 / prompt 0": 583,
+      "delay 0s / jackpots 0.0 / prompt 1": 536,
+      "delay 10s / jackpots 0.0 / prompt 1": 155,
+      "delay 3s / jackpots 0.0 / prompt 1": 72,
+      "delay 10s / jackpots 0.15 / prompt 0": 3748,
+      "delay 10s / jackpots 0.05 / prompt 0": 289,
+      "delay 10s / jackpots 0.15 / prompt 1": 130,
+      "delay 3s / jackpots 0.15 / prompt 0": 503,
+      "delay 0s / jackpots 0.15 / prompt 0": 204,
+      "delay 0s / jackpots 0.05 / prompt 1": 1,
+      "delay 0s / jackpots 0.15 / prompt 1": 8,
+      "delay 10s / jackpots 0.05 / prompt 1": 1,
+      "delay 3s / jackpots 0.15 / prompt 1": 2
+     }
+    }
+   ],
+   "detection": {
+    "all markers": {
+     "auc": 0.9732919254658385,
+     "recall": 0.7285714285714285,
+     "fpr": 0.013043478260869565,
+     "precision_at_3pct": 0.6333693304535638,
+     "precision_at_10pct": 0.8612334801762114,
+     "fpr_enthusiast": 0.08333333333333333,
+     "fpr_casual": 0.0,
+     "fpr_skilled": 0.007352941176470588,
+     "fpr_unskilled": 0.02127659574468085,
+     "coefficients": {
+      "days_played": 1.2663030839917846,
+      "daily_min_mean": 0.5243400938499854,
+      "daily_min_max": 0.18772711180024468,
+      "sessions_per_day": 0.08859842724400895,
+      "session_min_mean": 0.3029099732210571,
+      "impulsive": 1.284223027263702,
+      "chasing": 2.0699699011128825,
+      "persistence": 0.5167892127365109,
+      "rapid_returns": 0.9708168793183384,
+      "late_share": 0.8777456466856031,
+      "escalation": 0.21471857286506604
+     }
+    },
+    "time only": {
+     "auc": 0.9254658385093167,
+     "recall": 0.7571428571428571,
+     "fpr": 0.1,
+     "precision_at_3pct": 0.1897374701670644,
+     "precision_at_10pct": 0.4568965517241379,
+     "fpr_enthusiast": 0.4444444444444444,
+     "fpr_casual": 0.03608247422680412,
+     "fpr_skilled": 0.13970588235294118,
+     "fpr_unskilled": 0.0425531914893617,
+     "coefficients": {
+      "days_played": 1.2700104914715384,
+      "daily_min_mean": 0.7123387660663195,
+      "daily_min_max": 0.38259404102754935,
+      "sessions_per_day": 0.5183040227399177,
+      "session_min_mean": 0.412545497322892
+     }
+    },
+    "attempt markers only": {
+     "auc": 0.9077018633540372,
+     "recall": 0.9142857142857143,
+     "fpr": 0.21304347826086956,
+     "precision_at_3pct": 0.11717568392283811,
+     "precision_at_10pct": 0.322877824084229,
+     "fpr_enthusiast": 0.4722222222222222,
+     "fpr_casual": 0.16494845360824742,
+     "fpr_skilled": 0.2647058823529412,
+     "fpr_unskilled": 0.13829787234042554,
+     "coefficients": {
+      "impulsive": 1.981227172609564,
+      "chasing": 1.4116370214408946,
+      "persistence": 0.5842462260266719
+     }
+    }
+   },
+   "confound": {
+    "days_played": {
+     "at_risk_vs_healthy": 1.314665479284898,
+     "unskilled_vs_skilled": -0.12257314695520632,
+     "enthusiast_vs_casual": 1.5140836428076991
+    },
+    "daily_min_mean": {
+     "at_risk_vs_healthy": 1.3725365279803445,
+     "unskilled_vs_skilled": -0.6548291543332379,
+     "enthusiast_vs_casual": 0.8282593487995058
+    },
+    "daily_min_max": {
+     "at_risk_vs_healthy": 1.4647393205978665,
+     "unskilled_vs_skilled": -0.6335932792086146,
+     "enthusiast_vs_casual": 1.2374949643181505
+    },
+    "sessions_per_day": {
+     "at_risk_vs_healthy": 1.1242800007838316,
+     "unskilled_vs_skilled": -0.11490826045988299,
+     "enthusiast_vs_casual": 0.861037615208166
+    },
+    "session_min_mean": {
+     "at_risk_vs_healthy": 1.292347652728358,
+     "unskilled_vs_skilled": -0.6404527286020237,
+     "enthusiast_vs_casual": 0.6252880357187863
+    },
+    "impulsive": {
+     "at_risk_vs_healthy": 1.7588372137064239,
+     "unskilled_vs_skilled": -0.17381881127584214,
+     "enthusiast_vs_casual": 1.4317742275855414
+    },
+    "chasing": {
+     "at_risk_vs_healthy": 1.4294726550371157,
+     "unskilled_vs_skilled": 0.09380774269903751,
+     "enthusiast_vs_casual": 0.7489164250773895
+    },
+    "persistence": {
+     "at_risk_vs_healthy": 0.7512411623537019,
+     "unskilled_vs_skilled": 0.031715164637803696,
+     "enthusiast_vs_casual": 0.6771888476979222
+    },
+    "rapid_returns": {
+     "at_risk_vs_healthy": 1.1541438946479092,
+     "unskilled_vs_skilled": -0.083260005884018,
+     "enthusiast_vs_casual": 0.5214905421367175
+    },
+    "late_share": {
+     "at_risk_vs_healthy": 0.9996765668170902,
+     "unskilled_vs_skilled": -0.11168850757185038,
+     "enthusiast_vs_casual": -0.2506227941996206
+    },
+    "escalation": {
+     "at_risk_vs_healthy": 0.5488514529475365,
+     "unskilled_vs_skilled": -0.14783486618812341,
+     "enthusiast_vs_casual": 0.22130402577470185
+    }
+   },
+   "calibration": {
+    "brier": 0.13364263743499946,
+    "brier_base": 0.17238280524821958,
+    "bins": [
+     {
+      "range": [
+       0,
+       0.02
+      ],
+      "n": 7139,
+      "predicted": 0.005018336775915875,
+      "observed": 0.031236867908670682
+     },
+     {
+      "range": [
+       0.02,
+       0.05
+      ],
+      "n": 2904,
+      "predicted": 0.03401383226474597,
+      "observed": 0.07747933884297521
+     },
+     {
+      "range": [
+       0.05,
+       0.1
+      ],
+      "n": 3040,
+      "predicted": 0.07310573990599473,
+      "observed": 0.10460526315789474
+     },
+     {
+      "range": [
+       0.1,
+       0.2
+      ],
+      "n": 4521,
+      "predicted": 0.1457500329786294,
+      "observed": 0.14134041141340412
+     },
+     {
+      "range": [
+       0.2,
+       0.4
+      ],
+      "n": 5582,
+      "predicted": 0.2935043165849731,
+      "observed": 0.24937298459333573
+     },
+     {
+      "range": [
+       0.4,
+       0.7
+      ],
+      "n": 5036,
+      "predicted": 0.5372948178700767,
+      "observed": 0.44479745830023826
+     },
+     {
+      "range": [
+       0.7,
+       1.0
+      ],
+      "n": 2505,
+      "predicted": 0.8231608167348412,
+      "observed": 0.7049900199600798
+     }
+    ]
+   }
+  },
+  {
+   "world": "random-2",
+   "params": {
+    "k_comp": 1.190041861581795,
+    "k_fat": 1.0843526882090184,
+    "k_lat": 1.3866395475081137,
+    "k_ret": -0.2363924309359641,
+    "k_burst": 0.8305955442978417,
+    "k_rebound": 0.7254370453850816,
+    "k_habit": 1.0299122825906721,
+    "k_tau": 1.132435773554139,
+    "beta_tempo": 0.18824098533406444,
+    "model": "event"
+   },
+   "population": {
+    "beta": {
+     "bias": 3.1918392904902344,
+     "session_min": -0.5093292827853213,
+     "progress": 2.007038199771201,
+     "improved": 1.121694580024292,
+     "so_close": 0.5858206545007202,
+     "jackpots": 0.508894565494783,
+     "near_miss": 0.6376379713626682,
+     "delay": -0.11102555600383623,
+     "delay_x_close": -0.3491883140195115,
+     "delay_x_jackpots": -0.3557732601654557,
+     "delay_x_nm": -0.5218983455005527,
+     "prompt": -0.7016624327213252,
+     "early": -1.3879641184249079,
+     "late": -0.9535718282189447
+    },
+    "defaults": {
+     "prog": 0.334941389450788,
+     "so_close": 0.1405727138076691,
+     "nm": 0.7934736281299947,
+     "opps": 11.950186467767715,
+     "dur": 16.456542354821522,
+     "dur_q80": 28.533333333333335,
+     "lat": 2.841456182369673,
+     "intercept_sd": 0.7406282925466432
+    }
+   },
+   "control": [
+    {
+     "policy": "stock game, no limit",
+     "compliance": 0.8936831204694512,
+     "compliance_strict": 0.8867794269934415,
+     "overrun_mean_min": 14.176046828710215,
+     "overrun_max_min": 128.2925658196948,
+     "hard_stops_per_100_sessions": 0.0,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.0,
+     "minutes_per_day": 16.874712101010708,
+     "attempts_per_day": 48.81601656886434,
+     "enjoyment_per_day": 25.654527914441438,
+     "enjoyment_per_minute": 1.5202942581109198,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.6049935191420648,
+     "chasing": 0.8382178003676868,
+     "true_compulsive_pull": 1.591498264880605,
+     "habit_at_risk_end": 0.44481808574492987,
+     "hard_stops_by_kind": {
+      "casual": 0.0,
+      "enthusiast": 0.0,
+      "at-risk": 0.0
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "hard timer",
+     "compliance": 1.0,
+     "compliance_strict": 0.9728708791208791,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 10.473073490032728,
+     "midrun_cuts_per_100_sessions": 10.473073490032728,
+     "blocked_per_100_days": 0.10302197802197802,
+     "minutes_per_day": 15.505851697805385,
+     "attempts_per_day": 44.9529532967033,
+     "enjoyment_per_day": 23.920261922881874,
+     "enjoyment_per_minute": 1.5426603058681012,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.5957450135656036,
+     "chasing": 0.8291900561347233,
+     "true_compulsive_pull": 1.5512128268835417,
+     "habit_at_risk_end": 0.3491332412072037,
+     "hard_stops_by_kind": {
+      "casual": 4.573712255772646,
+      "enthusiast": 16.72077922077922,
+      "at-risk": 29.614604462474645
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "stop at life boundary",
+     "compliance": 1.0,
+     "compliance_strict": 0.9972356599861782,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 11.000602772754672,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.10366275051831375,
+     "minutes_per_day": 15.432064959610218,
+     "attempts_per_day": 44.59087767795439,
+     "enjoyment_per_day": 23.84278245423341,
+     "enjoyment_per_minute": 1.545015687572354,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.5926223445291933,
+     "chasing": 0.8299193407996286,
+     "true_compulsive_pull": 1.531000628277792,
+     "habit_at_risk_end": 0.34669699064193793,
+     "hard_stops_by_kind": {
+      "casual": 4.634581105169341,
+      "enthusiast": 18.927973199329983,
+      "at-risk": 31.0272536687631
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "one-size soft controls",
+     "compliance": 1.0,
+     "compliance_strict": 0.9979777553083923,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 6.943218593704031,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.0,
+     "minutes_per_day": 13.630441669718195,
+     "attempts_per_day": 32.599595551061675,
+     "enjoyment_per_day": 18.64837623500976,
+     "enjoyment_per_minute": 1.3681417438174115,
+     "intervened_share": 1.0,
+     "delay_min_per_day": 1.5726996966632905,
+     "prompts_per_session": 2.4327743453957047,
+     "impulsive": 0.42567372086793465,
+     "chasing": 0.5883215757491095,
+     "true_compulsive_pull": 0.6190115295821926,
+     "habit_at_risk_end": 0.26161443999993095,
+     "hard_stops_by_kind": {
+      "casual": 2.1066208082545144,
+      "enthusiast": 15.698587127158556,
+      "at-risk": 19.954128440366972
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "safe-limit controller (session only)",
+     "compliance": 1.0,
+     "compliance_strict": 0.9968836565096952,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 4.239854633555421,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.0,
+     "minutes_per_day": 14.025154454722509,
+     "attempts_per_day": 37.430747922437675,
+     "enjoyment_per_day": 20.389498123745273,
+     "enjoyment_per_minute": 1.4537806474480413,
+     "intervened_share": 0.48200740055504165,
+     "delay_min_per_day": 0.7527354570637116,
+     "prompts_per_session": 0.18110236220472442,
+     "impulsive": 0.49885020181105144,
+     "chasing": 0.7260652288269331,
+     "true_compulsive_pull": 1.028311203312706,
+     "habit_at_risk_end": 0.26493524186096307,
+     "hard_stops_by_kind": {
+      "casual": 1.2080536912751678,
+      "enthusiast": 9.395973154362416,
+      "at-risk": 12.101910828025478
+     },
+     "ladder": {
+      "safe": 54474,
+      "approaching": 52924,
+      "near": 702,
+      "delay 0s / jackpots 0.05 / prompt 0": 11614,
+      "delay 0s / jackpots 0.0 / prompt 0": 26661,
+      "delay 10s / jackpots 0.05 / prompt 0": 874,
+      "delay 10s / jackpots 0.0 / prompt 0": 6858,
+      "delay 3s / jackpots 0.0 / prompt 0": 338,
+      "delay 10s / jackpots 0.0 / prompt 1": 170,
+      "delay 10s / jackpots 0.15 / prompt 0": 5364,
+      "delay 0s / jackpots 0.0 / prompt 1": 298,
+      "delay 3s / jackpots 0.15 / prompt 0": 1202,
+      "delay 10s / jackpots 0.15 / prompt 1": 89,
+      "delay 3s / jackpots 0.0 / prompt 1": 28,
+      "delay 0s / jackpots 0.15 / prompt 0": 117,
+      "delay 0s / jackpots 0.15 / prompt 1": 10,
+      "delay 10s / jackpots 0.05 / prompt 1": 2,
+      "delay 3s / jackpots 0.15 / prompt 1": 1
+     }
+    },
+    {
+     "policy": "safe-limit controller (day-aware)",
+     "compliance": 1.0,
+     "compliance_strict": 0.9958691910499139,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 4.44044404440444,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.03442340791738382,
+     "minutes_per_day": 14.18171865581793,
+     "attempts_per_day": 37.55972461273666,
+     "enjoyment_per_day": 20.370488486822598,
+     "enjoyment_per_minute": 1.4363906788170402,
+     "intervened_share": 0.4916277918816618,
+     "delay_min_per_day": 0.8591910499139417,
+     "prompts_per_session": 0.19921992199219923,
+     "impulsive": 0.4967810854501281,
+     "chasing": 0.7209347614410906,
+     "true_compulsive_pull": 1.0176495508918002,
+     "habit_at_risk_end": 0.2893675436105606,
+     "hard_stops_by_kind": {
+      "casual": 1.247216035634744,
+      "enthusiast": 9.899328859060402,
+      "at-risk": 12.398373983739837
+     },
+     "ladder": {
+      "safe": 53948,
+      "approaching": 54385,
+      "near": 778,
+      "delay 0s / jackpots 0.05 / prompt 0": 12060,
+      "delay 0s / jackpots 0.0 / prompt 0": 25590,
+      "delay 10s / jackpots 0.05 / prompt 0": 971,
+      "delay 10s / jackpots 0.0 / prompt 0": 8260,
+      "delay 3s / jackpots 0.0 / prompt 0": 355,
+      "delay 10s / jackpots 0.0 / prompt 1": 196,
+      "delay 10s / jackpots 0.15 / prompt 0": 5775,
+      "delay 3s / jackpots 0.15 / prompt 0": 1357,
+      "delay 10s / jackpots 0.15 / prompt 1": 118,
+      "delay 0s / jackpots 0.0 / prompt 1": 307,
+      "delay 3s / jackpots 0.0 / prompt 1": 26,
+      "delay 0s / jackpots 0.15 / prompt 0": 131,
+      "delay 0s / jackpots 0.15 / prompt 1": 14,
+      "delay 10s / jackpots 0.05 / prompt 1": 2,
+      "delay 3s / jackpots 0.15 / prompt 1": 1
+     }
+    }
+   ],
+   "detection": {
+    "all markers": {
+     "auc": 0.962022645755679,
+     "recall": 0.6440677966101694,
+     "fpr": 0.024896265560165973,
+     "precision_at_3pct": 0.4444768006212386,
+     "precision_at_10pct": 0.741898898250162,
+     "fpr_enthusiast": 0.10714285714285714,
+     "fpr_casual": 0.0,
+     "fpr_skilled": 0.03355704697986577,
+     "fpr_unskilled": 0.010869565217391304,
+     "coefficients": {
+      "days_played": 0.5364913371074637,
+      "daily_min_mean": 0.907823636230265,
+      "daily_min_max": 0.49777932090937943,
+      "sessions_per_day": -0.16103782677180087,
+      "session_min_mean": -0.29258296183273724,
+      "impulsive": 1.468788819290351,
+      "chasing": 1.8827516694265483,
+      "persistence": 0.1899959771057972,
+      "rapid_returns": 0.7730676811094074,
+      "late_share": 0.5775500263581508,
+      "escalation": 0.12345687348449876
+     }
+    },
+    "time only": {
+     "auc": 0.8998523102890499,
+     "recall": 0.6271186440677966,
+     "fpr": 0.05394190871369295,
+     "precision_at_3pct": 0.26446861097380125,
+     "precision_at_10pct": 0.5636536030341339,
+     "fpr_enthusiast": 0.21428571428571427,
+     "fpr_casual": 0.005405405405405406,
+     "fpr_skilled": 0.087248322147651,
+     "fpr_unskilled": 0.0,
+     "coefficients": {
+      "days_played": 0.8371031505734485,
+      "daily_min_mean": 0.852689928839091,
+      "daily_min_max": 0.6910672519826837,
+      "sessions_per_day": 0.3073648441685771,
+      "session_min_mean": 0.08443132238621374
+     }
+    },
+    "attempt markers only": {
+     "auc": 0.8812856037696041,
+     "recall": 0.6610169491525424,
+     "fpr": 0.0912863070539419,
+     "precision_at_3pct": 0.18297502319876965,
+     "precision_at_10pct": 0.44585171481428776,
+     "fpr_enthusiast": 0.25,
+     "fpr_casual": 0.043243243243243246,
+     "fpr_skilled": 0.10067114093959731,
+     "fpr_unskilled": 0.07608695652173914,
+     "coefficients": {
+      "impulsive": 2.0191113740692956,
+      "chasing": 1.5975871240954673,
+      "persistence": 0.5445281461077098
+     }
+    }
+   },
+   "confound": {
+    "days_played": {
+     "at_risk_vs_healthy": 1.4774235762149828,
+     "unskilled_vs_skilled": -0.48411537250031306,
+     "enthusiast_vs_casual": 1.6363067488396503
+    },
+    "daily_min_mean": {
+     "at_risk_vs_healthy": 0.8861422836639206,
+     "unskilled_vs_skilled": -0.8880778102214514,
+     "enthusiast_vs_casual": 0.8764373522010886
+    },
+    "daily_min_max": {
+     "at_risk_vs_healthy": 1.0428788052931128,
+     "unskilled_vs_skilled": -0.8495662633500057,
+     "enthusiast_vs_casual": 1.2103739306166208
+    },
+    "sessions_per_day": {
+     "at_risk_vs_healthy": 1.0729862773504906,
+     "unskilled_vs_skilled": -0.3316026121166958,
+     "enthusiast_vs_casual": 0.7120450348119395
+    },
+    "session_min_mean": {
+     "at_risk_vs_healthy": 0.9901260913643138,
+     "unskilled_vs_skilled": -0.8497400104758784,
+     "enthusiast_vs_casual": 0.7751771907700071
+    },
+    "impulsive": {
+     "at_risk_vs_healthy": 1.6510549171295212,
+     "unskilled_vs_skilled": -0.1424598417619075,
+     "enthusiast_vs_casual": 1.3849164087044503
+    },
+    "chasing": {
+     "at_risk_vs_healthy": 1.6235877567814578,
+     "unskilled_vs_skilled": -0.07281198668540849,
+     "enthusiast_vs_casual": 0.9315843290817497
+    },
+    "persistence": {
+     "at_risk_vs_healthy": 0.8741192271742227,
+     "unskilled_vs_skilled": -0.08644316748104658,
+     "enthusiast_vs_casual": 0.2249890196907149
+    },
+    "rapid_returns": {
+     "at_risk_vs_healthy": 0.9958567131238536,
+     "unskilled_vs_skilled": -0.33477470945005355,
+     "enthusiast_vs_casual": 0.17941509599527847
+    },
+    "late_share": {
+     "at_risk_vs_healthy": 0.9554240488885678,
+     "unskilled_vs_skilled": 0.031161895867992204,
+     "enthusiast_vs_casual": 0.3790564789299914
+    },
+    "escalation": {
+     "at_risk_vs_healthy": 0.46437677167415514,
+     "unskilled_vs_skilled": 0.024396903473274462,
+     "enthusiast_vs_casual": 0.20042660598275872
+    }
+   },
+   "calibration": {
+    "brier": 0.12468085121104377,
+    "brier_base": 0.17484457039608348,
+    "bins": [
+     {
+      "range": [
+       0,
+       0.02
+      ],
+      "n": 8168,
+      "predicted": 0.004197142279240539,
+      "observed": 0.021057786483839373
+     },
+     {
+      "range": [
+       0.02,
+       0.05
+      ],
+      "n": 2241,
+      "predicted": 0.03296478622136377,
+      "observed": 0.06648817492190987
+     },
+     {
+      "range": [
+       0.05,
+       0.1
+      ],
+      "n": 2293,
+      "predicted": 0.07332646521898602,
+      "observed": 0.11208024422154383
+     },
+     {
+      "range": [
+       0.1,
+       0.2
+      ],
+      "n": 3198,
+      "predicted": 0.14561712204273045,
+      "observed": 0.15103189493433397
+     },
+     {
+      "range": [
+       0.2,
+       0.4
+      ],
+      "n": 4275,
+      "predicted": 0.2962296753149982,
+      "observed": 0.27087719298245616
+     },
+     {
+      "range": [
+       0.4,
+       0.7
+      ],
+      "n": 4461,
+      "predicted": 0.541171250865817,
+      "observed": 0.45595158036314726
+     },
+     {
+      "range": [
+       0.7,
+       1.0
+      ],
+      "n": 2554,
+      "predicted": 0.8354641197836808,
+      "observed": 0.7392325763508223
+     }
+    ]
+   }
+  },
+  {
+   "world": "random-3",
+   "params": {
+    "k_comp": 1.18132161026709,
+    "k_fat": 1.3071334862896902,
+    "k_lat": 0.7901317698594956,
+    "k_ret": -0.026341434609383096,
+    "k_burst": 0.4157173388005565,
+    "k_rebound": 0.12467549660286359,
+    "k_habit": 1.8439164623755513,
+    "k_tau": 0.9869538228430519,
+    "beta_tempo": 0.11815303996967526,
+    "model": "event"
+   },
+   "population": {
+    "beta": {
+     "bias": 3.148565442864807,
+     "session_min": -0.6465631699109643,
+     "progress": 1.2834893532449272,
+     "improved": 0.9939417416517315,
+     "so_close": 0.7540730433110748,
+     "jackpots": 0.7183273683054681,
+     "near_miss": 0.6179546613233193,
+     "delay": -0.06887752560196361,
+     "delay_x_close": -0.5038991943176048,
+     "delay_x_jackpots": -0.5716239655676676,
+     "delay_x_nm": -0.44072712900893407,
+     "prompt": -0.8143605493749796,
+     "early": -1.6266385367355103,
+     "late": -0.7082767608252669
+    },
+    "defaults": {
+     "prog": 0.3344265310421207,
+     "so_close": 0.14949895887558562,
+     "nm": 0.7775825279277018,
+     "opps": 11.895443705284297,
+     "dur": 16.25549140203339,
+     "dur_q80": 28.533333333333335,
+     "lat": 1.9802076881877895,
+     "intercept_sd": 0.7081229273853653
+    }
+   },
+   "control": [
+    {
+     "policy": "stock game, no limit",
+     "compliance": 0.9129720853858785,
+     "compliance_strict": 0.9077175697865353,
+     "overrun_mean_min": 16.140259108758535,
+     "overrun_max_min": 184.82581205241172,
+     "hard_stops_per_100_sessions": 0.0,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.0,
+     "minutes_per_day": 16.605595326975507,
+     "attempts_per_day": 46.63776683087028,
+     "enjoyment_per_day": 24.92090181397012,
+     "enjoyment_per_minute": 1.500753289674989,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.7489736918184446,
+     "chasing": 0.9253410313012962,
+     "true_compulsive_pull": 1.511455293850736,
+     "habit_at_risk_end": 0.5063729297749654,
+     "hard_stops_by_kind": {
+      "casual": 0.0,
+      "at-risk": 0.0,
+      "enthusiast": 0.0
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "hard timer",
+     "compliance": 1.0,
+     "compliance_strict": 0.9831571994715984,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 8.146300914380715,
+     "midrun_cuts_per_100_sessions": 8.146300914380715,
+     "blocked_per_100_days": 0.16512549537648613,
+     "minutes_per_day": 15.11655240122149,
+     "attempts_per_day": 43.14233817701453,
+     "enjoyment_per_day": 23.445986974572094,
+     "enjoyment_per_minute": 1.5510141699159885,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.7431199145487104,
+     "chasing": 0.921837037037037,
+     "true_compulsive_pull": 1.4838100961217666,
+     "habit_at_risk_end": 0.3453178097441256,
+     "hard_stops_by_kind": {
+      "casual": 2.846648301193756,
+      "at-risk": 18.939393939393938,
+      "enthusiast": 13.878080415045396
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "stop at life boundary",
+     "compliance": 1.0,
+     "compliance_strict": 0.998674618952949,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 8.398220244716352,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.06626905235255136,
+     "minutes_per_day": 15.10080564661747,
+     "attempts_per_day": 43.31345261762757,
+     "enjoyment_per_day": 23.535369131790716,
+     "enjoyment_per_minute": 1.5585505623047708,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.7431841422166287,
+     "chasing": 0.9237921497087036,
+     "true_compulsive_pull": 1.4907306902773791,
+     "habit_at_risk_end": 0.36086743931386633,
+     "hard_stops_by_kind": {
+      "casual": 2.952029520295203,
+      "at-risk": 19.883040935672515,
+      "enthusiast": 13.709677419354838
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "one-size soft controls",
+     "compliance": 1.0,
+     "compliance_strict": 0.9990205680705191,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 3.836599503174165,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.0,
+     "minutes_per_day": 12.17624524250573,
+     "attempts_per_day": 29.698008488410057,
+     "enjoyment_per_day": 16.990038421413853,
+     "enjoyment_per_minute": 1.395342988173709,
+     "intervened_share": 1.0,
+     "delay_min_per_day": 1.4257590597453467,
+     "prompts_per_session": 2.105713497101849,
+     "impulsive": 0.5905089014826264,
+     "chasing": 0.7408113466524325,
+     "true_compulsive_pull": 0.5916585608058773,
+     "habit_at_risk_end": 0.2694996982511099,
+     "hard_stops_by_kind": {
+      "casual": 1.3134057971014492,
+      "at-risk": 9.319526627218934,
+      "enthusiast": 6.359945872801083
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "safe-limit controller (session only)",
+     "compliance": 1.0,
+     "compliance_strict": 0.9980139026812314,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 4.174730439590821,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.066203243958954,
+     "minutes_per_day": 14.017658787233042,
+     "attempts_per_day": 38.90930155577623,
+     "enjoyment_per_day": 21.117894142498333,
+     "enjoyment_per_minute": 1.5065207723369625,
+     "intervened_share": 0.35509804755625507,
+     "delay_min_per_day": 0.43660487697230443,
+     "prompts_per_session": 0.15123030135471385,
+     "impulsive": 0.6898385865128894,
+     "chasing": 0.8781100779090224,
+     "true_compulsive_pull": 1.2010516777613356,
+     "habit_at_risk_end": 0.3029243472512385,
+     "hard_stops_by_kind": {
+      "casual": 1.3211845102505695,
+      "at-risk": 9.848484848484848,
+      "enthusiast": 7.480314960629921
+     },
+     "ladder": {
+      "safe": 74372,
+      "approaching": 42429,
+      "near": 744,
+      "delay 0s / jackpots 0.05 / prompt 0": 12444,
+      "delay 0s / jackpots 0.0 / prompt 0": 21054,
+      "delay 10s / jackpots 0.0 / prompt 1": 151,
+      "delay 10s / jackpots 0.15 / prompt 0": 3141,
+      "delay 3s / jackpots 0.15 / prompt 0": 789,
+      "delay 3s / jackpots 0.0 / prompt 0": 413,
+      "delay 10s / jackpots 0.0 / prompt 0": 4122,
+      "delay 0s / jackpots 0.0 / prompt 1": 246,
+      "delay 10s / jackpots 0.15 / prompt 1": 65,
+      "delay 10s / jackpots 0.05 / prompt 0": 581,
+      "delay 0s / jackpots 0.15 / prompt 1": 6,
+      "delay 0s / jackpots 0.15 / prompt 0": 82,
+      "delay 3s / jackpots 0.15 / prompt 1": 4,
+      "delay 10s / jackpots 0.05 / prompt 1": 2,
+      "delay 3s / jackpots 0.0 / prompt 1": 72,
+      "delay 0s / jackpots 0.05 / prompt 1": 1
+     }
+    },
+    {
+     "policy": "safe-limit controller (day-aware)",
+     "compliance": 1.0,
+     "compliance_strict": 0.9983530961791831,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 3.6488340192043895,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.0,
+     "minutes_per_day": 13.948194597906976,
+     "attempts_per_day": 38.47167325428195,
+     "enjoyment_per_day": 21.036517378269796,
+     "enjoyment_per_minute": 1.5081892664034433,
+     "intervened_share": 0.35683219178082193,
+     "delay_min_per_day": 0.49654150197628416,
+     "prompts_per_session": 0.14732510288065845,
+     "impulsive": 0.6888217255671324,
+     "chasing": 0.8760189573459716,
+     "true_compulsive_pull": 1.1820857092586623,
+     "habit_at_risk_end": 0.29594573065482876,
+     "hard_stops_by_kind": {
+      "casual": 0.9990917347865577,
+      "at-risk": 7.957957957957958,
+      "enthusiast": 7.4646074646074645
+     },
+     "ladder": {
+      "safe": 73725,
+      "approaching": 42337,
+      "near": 738,
+      "delay 0s / jackpots 0.05 / prompt 0": 12211,
+      "delay 0s / jackpots 0.0 / prompt 0": 20021,
+      "delay 10s / jackpots 0.0 / prompt 1": 170,
+      "delay 10s / jackpots 0.15 / prompt 0": 2964,
+      "delay 3s / jackpots 0.15 / prompt 0": 868,
+      "delay 3s / jackpots 0.0 / prompt 0": 402,
+      "delay 10s / jackpots 0.0 / prompt 0": 5279,
+      "delay 0s / jackpots 0.0 / prompt 1": 219,
+      "delay 10s / jackpots 0.15 / prompt 1": 74,
+      "delay 10s / jackpots 0.05 / prompt 0": 709,
+      "delay 0s / jackpots 0.15 / prompt 1": 5,
+      "delay 3s / jackpots 0.0 / prompt 1": 63,
+      "delay 3s / jackpots 0.15 / prompt 1": 4,
+      "delay 0s / jackpots 0.15 / prompt 0": 84,
+      "delay 10s / jackpots 0.05 / prompt 1": 1,
+      "delay 0s / jackpots 0.05 / prompt 1": 1
+     }
+    }
+   ],
+   "detection": {
+    "all markers": {
+     "auc": 0.976280834914611,
+     "recall": 0.9032258064516129,
+     "fpr": 0.10084033613445378,
+     "precision_at_3pct": 0.21692708333333333,
+     "precision_at_10pct": 0.4988023952095808,
+     "fpr_enthusiast": 0.5,
+     "fpr_casual": 0.0,
+     "fpr_skilled": 0.16,
+     "fpr_unskilled": 0.0,
+     "coefficients": {
+      "days_played": 0.9463883819540531,
+      "daily_min_mean": -0.3020378115204995,
+      "daily_min_max": 0.016272429609675645,
+      "sessions_per_day": 0.4867820423955184,
+      "session_min_mean": 0.9575843067799001,
+      "impulsive": 0.8522708358537555,
+      "chasing": 2.9653936466387885,
+      "persistence": -0.06841145144947315,
+      "rapid_returns": 0.4802843070762236,
+      "late_share": 0.47074322731866614,
+      "escalation": 0.10139387505428178
+     }
+    },
+    "time only": {
+     "auc": 0.9348061805367308,
+     "recall": 0.8387096774193549,
+     "fpr": 0.13445378151260504,
+     "precision_at_3pct": 0.16172422204411613,
+     "precision_at_10pct": 0.4093675575549087,
+     "fpr_enthusiast": 0.5833333333333334,
+     "fpr_casual": 0.021052631578947368,
+     "fpr_skilled": 0.19333333333333333,
+     "fpr_unskilled": 0.03409090909090909,
+     "coefficients": {
+      "days_played": 0.9969498328384474,
+      "daily_min_mean": -0.43337028003855393,
+      "daily_min_max": 0.24943176025970398,
+      "sessions_per_day": 0.9410430750842128,
+      "session_min_mean": 1.1654358427071874
+     }
+    },
+    "attempt markers only": {
+     "auc": 0.9093250203307129,
+     "recall": 0.8870967741935484,
+     "fpr": 0.23109243697478993,
+     "precision_at_3pct": 0.10612366230677765,
+     "precision_at_10pct": 0.2989949748743719,
+     "fpr_enthusiast": 0.6875,
+     "fpr_casual": 0.11578947368421053,
+     "fpr_skilled": 0.31333333333333335,
+     "fpr_unskilled": 0.09090909090909091,
+     "coefficients": {
+      "impulsive": 1.8403196417505865,
+      "chasing": 2.4263257436677472,
+      "persistence": 0.4102216160348773
+     }
+    }
+   },
+   "confound": {
+    "days_played": {
+     "at_risk_vs_healthy": 1.4813802887773364,
+     "unskilled_vs_skilled": -0.4331355818020776,
+     "enthusiast_vs_casual": 1.47646823104414
+    },
+    "daily_min_mean": {
+     "at_risk_vs_healthy": 1.2682679671924286,
+     "unskilled_vs_skilled": -0.9013847539312789,
+     "enthusiast_vs_casual": 1.2954952547790173
+    },
+    "daily_min_max": {
+     "at_risk_vs_healthy": 1.5579925991009687,
+     "unskilled_vs_skilled": -0.8709168995982993,
+     "enthusiast_vs_casual": 1.634513743565725
+    },
+    "sessions_per_day": {
+     "at_risk_vs_healthy": 1.4393704841381103,
+     "unskilled_vs_skilled": -0.11772299960752541,
+     "enthusiast_vs_casual": 1.0348331534072541
+    },
+    "session_min_mean": {
+     "at_risk_vs_healthy": 1.15209044917193,
+     "unskilled_vs_skilled": -0.9595087272500148,
+     "enthusiast_vs_casual": 1.0929034170358265
+    },
+    "impulsive": {
+     "at_risk_vs_healthy": 1.7857624038526507,
+     "unskilled_vs_skilled": -0.322765898739034,
+     "enthusiast_vs_casual": 1.7985088973343455
+    },
+    "chasing": {
+     "at_risk_vs_healthy": 1.2470937149520558,
+     "unskilled_vs_skilled": 0.048250611521273454,
+     "enthusiast_vs_casual": 1.1847357463230515
+    },
+    "persistence": {
+     "at_risk_vs_healthy": 0.9660493865806178,
+     "unskilled_vs_skilled": -0.3222907123997195,
+     "enthusiast_vs_casual": 0.7382115715856068
+    },
+    "rapid_returns": {
+     "at_risk_vs_healthy": 1.066802936360072,
+     "unskilled_vs_skilled": -0.19960327126419952,
+     "enthusiast_vs_casual": 0.27826151616874767
+    },
+    "late_share": {
+     "at_risk_vs_healthy": 1.0418743855307078,
+     "unskilled_vs_skilled": -0.1310687662814241,
+     "enthusiast_vs_casual": 0.3314504286279047
+    },
+    "escalation": {
+     "at_risk_vs_healthy": 0.3596488872634464,
+     "unskilled_vs_skilled": -0.29750283697654456,
+     "enthusiast_vs_casual": 0.4998675675455438
+    }
+   },
+   "calibration": {
+    "brier": 0.09785665869409108,
+    "brier_base": 0.13390124047351884,
+    "bins": [
+     {
+      "range": [
+       0,
+       0.02
+      ],
+      "n": 11348,
+      "predicted": 0.0037715791021649945,
+      "observed": 0.027229467747620726
+     },
+     {
+      "range": [
+       0.02,
+       0.05
+      ],
+      "n": 3098,
+      "predicted": 0.03246861913951438,
+      "observed": 0.06197546804389929
+     },
+     {
+      "range": [
+       0.05,
+       0.1
+      ],
+      "n": 2386,
+      "predicted": 0.0725429529080418,
+      "observed": 0.08340318524727577
+     },
+     {
+      "range": [
+       0.1,
+       0.2
+      ],
+      "n": 2987,
+      "predicted": 0.14557844039817527,
+      "observed": 0.16538332775359893
+     },
+     {
+      "range": [
+       0.2,
+       0.4
+      ],
+      "n": 3858,
+      "predicted": 0.2906303878919046,
+      "observed": 0.2641264904095386
+     },
+     {
+      "range": [
+       0.4,
+       0.7
+      ],
+      "n": 2543,
+      "predicted": 0.5298794692579932,
+      "observed": 0.45340149429807314
+     },
+     {
+      "range": [
+       0.7,
+       1.0
+      ],
+      "n": 1350,
+      "predicted": 0.8279521949138436,
+      "observed": 0.7592592592592593
+     }
+    ]
+   }
+  },
+  {
+   "world": "random-4",
+   "params": {
+    "k_comp": 1.1040174143655466,
+    "k_fat": 0.8415512194516266,
+    "k_lat": 1.331001755081724,
+    "k_ret": -0.22628139406517747,
+    "k_burst": 0.049612031066143036,
+    "k_rebound": 0.301153431241829,
+    "k_habit": 1.0186218106334592,
+    "k_tau": 1.022017347080236,
+    "beta_tempo": 0.7249074711164485,
+    "model": "event"
+   },
+   "population": {
+    "beta": {
+     "bias": 2.9112661074298565,
+     "session_min": -0.5315062396122655,
+     "progress": 1.795461651717318,
+     "improved": 1.3273084464253788,
+     "so_close": 0.9843232488726893,
+     "jackpots": 0.6293445480033685,
+     "near_miss": 0.5247266650689345,
+     "delay": 0.012835636628922264,
+     "delay_x_close": -1.2397579454401684,
+     "delay_x_jackpots": -0.4633901227817931,
+     "delay_x_nm": -0.5087713539177209,
+     "prompt": -0.6272546140996632,
+     "early": -1.5463121197654959,
+     "late": -0.6005995175095264
+    },
+    "defaults": {
+     "prog": 0.34237661962543836,
+     "so_close": 0.15356037151702787,
+     "nm": 0.7847071988064155,
+     "opps": 12.178440880268557,
+     "dur": 15.569220440134277,
+     "dur_q80": 26.066666666666666,
+     "lat": 3.4425635306942,
+     "intercept_sd": 0.6562364032117772
+    }
+   },
+   "control": [
+    {
+     "policy": "stock game, no limit",
+     "compliance": 0.8707976268951878,
+     "compliance_strict": 0.8645352669742914,
+     "overrun_mean_min": 14.211471531412052,
+     "overrun_max_min": 82.62438891556619,
+     "hard_stops_per_100_sessions": 0.0,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.0,
+     "minutes_per_day": 18.19700653091775,
+     "attempts_per_day": 53.40079103493738,
+     "enjoyment_per_day": 31.0112628918321,
+     "enjoyment_per_minute": 1.70419584337359,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.6042864082876449,
+     "chasing": 0.8075184275184275,
+     "true_compulsive_pull": 1.4805947365444339,
+     "habit_at_risk_end": 0.5578204335315273,
+     "hard_stops_by_kind": {
+      "casual": 0.0,
+      "enthusiast": 0.0,
+      "at-risk": 0.0
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "hard timer",
+     "compliance": 0.9993487463366981,
+     "compliance_strict": 0.9664604363399544,
+     "overrun_mean_min": 0.6077278010822234,
+     "overrun_max_min": 0.6305888947308453,
+     "hard_stops_per_100_sessions": 12.132249929952367,
+     "midrun_cuts_per_100_sessions": 12.132249929952367,
+     "blocked_per_100_days": 0.19537609899055683,
+     "minutes_per_day": 16.18101812701779,
+     "attempts_per_day": 47.036144578313255,
+     "enjoyment_per_day": 28.130119314600112,
+     "enjoyment_per_minute": 1.7384641123187827,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.5908798199741,
+     "chasing": 0.7987817576009996,
+     "true_compulsive_pull": 1.4123975385160172,
+     "habit_at_risk_end": 0.3936268343332862,
+     "hard_stops_by_kind": {
+      "casual": 6.504809894640403,
+      "enthusiast": 14.41326530612245,
+      "at-risk": 29.568106312292358
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "stop at life boundary",
+     "compliance": 1.0,
+     "compliance_strict": 0.9951628506933248,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 13.181944059817225,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.06449532408900355,
+     "minutes_per_day": 16.405310331783536,
+     "attempts_per_day": 48.033537568526285,
+     "enjoyment_per_day": 28.72797408862493,
+     "enjoyment_per_minute": 1.7511387171364596,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.5897181858212242,
+     "chasing": 0.7973386356684001,
+     "true_compulsive_pull": 1.412322244131526,
+     "habit_at_risk_end": 0.4241421541444984,
+     "hard_stops_by_kind": {
+      "casual": 6.912232833105957,
+      "enthusiast": 15.194805194805195,
+      "at-risk": 32.242990654205606
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "one-size soft controls",
+     "compliance": 1.0,
+     "compliance_strict": 0.997708674304419,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 6.60879305516662,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.0,
+     "minutes_per_day": 13.577664045976164,
+     "attempts_per_day": 33.19050736497545,
+     "enjoyment_per_day": 20.832701147334195,
+     "enjoyment_per_minute": 1.534336177179764,
+     "intervened_share": 1.0,
+     "delay_min_per_day": 1.6010801963993373,
+     "prompts_per_session": 2.425371044525343,
+     "impulsive": 0.43379060781387363,
+     "chasing": 0.57182246133154,
+     "true_compulsive_pull": 0.5664727543074874,
+     "habit_at_risk_end": 0.3410799067760979,
+     "hard_stops_by_kind": {
+      "casual": 3.212482790270766,
+      "enthusiast": 9.395109395109396,
+      "at-risk": 15.121951219512194
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "safe-limit controller (session only)",
+     "compliance": 1.0,
+     "compliance_strict": 0.9947882736156352,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 5.925097820011179,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.06514657980456026,
+     "minutes_per_day": 14.53833840149679,
+     "attempts_per_day": 39.481758957654726,
+     "enjoyment_per_day": 24.114137106859133,
+     "enjoyment_per_minute": 1.658658399668044,
+     "intervened_share": 0.5638690196272554,
+     "delay_min_per_day": 0.6422366992399565,
+     "prompts_per_session": 0.2674678591391839,
+     "impulsive": 0.4951585891474186,
+     "chasing": 0.7043939840754939,
+     "true_compulsive_pull": 0.8898556173876445,
+     "habit_at_risk_end": 0.3302874618831322,
+     "hard_stops_by_kind": {
+      "casual": 2.601551802829758,
+      "enthusiast": 8.26972010178117,
+      "at-risk": 14.97504159733777
+     },
+     "ladder": {
+      "safe": 51053,
+      "approaching": 69025,
+      "near": 1131,
+      "delay 0s / jackpots 0.05 / prompt 0": 14621,
+      "delay 0s / jackpots 0.0 / prompt 0": 41619,
+      "delay 10s / jackpots 0.0 / prompt 0": 6975,
+      "delay 10s / jackpots 0.15 / prompt 0": 3953,
+      "delay 3s / jackpots 0.15 / prompt 0": 621,
+      "delay 10s / jackpots 0.05 / prompt 0": 1016,
+      "delay 10s / jackpots 0.0 / prompt 1": 231,
+      "delay 10s / jackpots 0.15 / prompt 1": 98,
+      "delay 3s / jackpots 0.0 / prompt 0": 361,
+      "delay 0s / jackpots 0.0 / prompt 1": 560,
+      "delay 3s / jackpots 0.0 / prompt 1": 59,
+      "delay 0s / jackpots 0.15 / prompt 0": 33,
+      "delay 0s / jackpots 0.15 / prompt 1": 6,
+      "delay 10s / jackpots 0.05 / prompt 1": 3
+     }
+    },
+    {
+     "policy": "safe-limit controller (day-aware)",
+     "compliance": 1.0,
+     "compliance_strict": 0.9957627118644068,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 5.696732756213348,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.03259452411994785,
+     "minutes_per_day": 14.443765620838736,
+     "attempts_per_day": 39.3145371577575,
+     "enjoyment_per_day": 23.919660845858775,
+     "enjoyment_per_minute": 1.6560543471675209,
+     "intervened_share": 0.5635358199922067,
+     "delay_min_per_day": 0.6328933072577145,
+     "prompts_per_session": 0.27338732197710136,
+     "impulsive": 0.4964199049864999,
+     "chasing": 0.7043267811817484,
+     "true_compulsive_pull": 0.892174251310408,
+     "habit_at_risk_end": 0.3106665763882766,
+     "hard_stops_by_kind": {
+      "casual": 2.4819494584837547,
+      "enthusiast": 8.290155440414507,
+      "at-risk": 14.33389544688027
+     },
+     "ladder": {
+      "safe": 50805,
+      "approaching": 68659,
+      "near": 1153,
+      "delay 0s / jackpots 0.05 / prompt 0": 14688,
+      "delay 0s / jackpots 0.0 / prompt 0": 41354,
+      "delay 10s / jackpots 0.0 / prompt 0": 6383,
+      "delay 10s / jackpots 0.15 / prompt 0": 4316,
+      "delay 3s / jackpots 0.15 / prompt 0": 639,
+      "delay 10s / jackpots 0.05 / prompt 0": 1061,
+      "delay 10s / jackpots 0.0 / prompt 1": 217,
+      "delay 10s / jackpots 0.15 / prompt 1": 121,
+      "delay 3s / jackpots 0.0 / prompt 0": 351,
+      "delay 0s / jackpots 0.0 / prompt 1": 573,
+      "delay 3s / jackpots 0.0 / prompt 1": 54,
+      "delay 0s / jackpots 0.15 / prompt 0": 41,
+      "delay 0s / jackpots 0.15 / prompt 1": 11,
+      "delay 10s / jackpots 0.05 / prompt 1": 3
+     }
+    }
+   ],
+   "detection": {
+    "all markers": {
+     "auc": 0.9649202047576031,
+     "recall": 0.8148148148148148,
+     "fpr": 0.032520325203252036,
+     "precision_at_3pct": 0.4365924491771539,
+     "precision_at_10pct": 0.7357259380097879,
+     "fpr_enthusiast": 0.16326530612244897,
+     "fpr_casual": 0.0,
+     "fpr_skilled": 0.0410958904109589,
+     "fpr_unskilled": 0.02,
+     "coefficients": {
+      "days_played": 0.8681142117512752,
+      "daily_min_mean": 0.8202459373521847,
+      "daily_min_max": 0.216500861121585,
+      "sessions_per_day": -0.3196156721969863,
+      "session_min_mean": -0.4018319843055759,
+      "impulsive": 1.3232030767576355,
+      "chasing": 2.1791097444328265,
+      "persistence": 0.18424921963822688,
+      "rapid_returns": 0.39086608806695833,
+      "late_share": 0.5063732508147027,
+      "escalation": 0.06969071185555727
+     }
+    },
+    "time only": {
+     "auc": 0.8979223125564589,
+     "recall": 0.7407407407407407,
+     "fpr": 0.14634146341463414,
+     "precision_at_3pct": 0.1353582040277319,
+     "precision_at_10pct": 0.359964881474978,
+     "fpr_enthusiast": 0.5102040816326531,
+     "fpr_casual": 0.05583756345177665,
+     "fpr_skilled": 0.21232876712328766,
+     "fpr_unskilled": 0.05,
+     "coefficients": {
+      "days_played": 1.02880220796039,
+      "daily_min_mean": 1.1030716385472012,
+      "daily_min_max": 0.4071135437020609,
+      "sessions_per_day": 0.06905905383746645,
+      "session_min_mean": -0.4827264757141165
+     }
+    },
+    "attempt markers only": {
+     "auc": 0.9152363745859681,
+     "recall": 0.7962962962962963,
+     "fpr": 0.15853658536585366,
+     "precision_at_3pct": 0.13445698596705308,
+     "precision_at_10pct": 0.3581877285656237,
+     "fpr_enthusiast": 0.46938775510204084,
+     "fpr_casual": 0.08121827411167512,
+     "fpr_skilled": 0.22602739726027396,
+     "fpr_unskilled": 0.06,
+     "coefficients": {
+      "impulsive": 1.8102147272840323,
+      "chasing": 1.6267611757372522,
+      "persistence": 0.5106778757209959
+     }
+    }
+   },
+   "confound": {
+    "days_played": {
+     "at_risk_vs_healthy": 1.6233462515862336,
+     "unskilled_vs_skilled": -0.3861811001741029,
+     "enthusiast_vs_casual": 1.5875034576846578
+    },
+    "daily_min_mean": {
+     "at_risk_vs_healthy": 0.9199020600460006,
+     "unskilled_vs_skilled": -0.7538580458323663,
+     "enthusiast_vs_casual": 0.8966750912228395
+    },
+    "daily_min_max": {
+     "at_risk_vs_healthy": 1.083526458336882,
+     "unskilled_vs_skilled": -0.6946229043974465,
+     "enthusiast_vs_casual": 1.1465614844450034
+    },
+    "sessions_per_day": {
+     "at_risk_vs_healthy": 1.068256463332943,
+     "unskilled_vs_skilled": -0.12367152715512282,
+     "enthusiast_vs_casual": 0.8350427017367107
+    },
+    "session_min_mean": {
+     "at_risk_vs_healthy": 0.980654202957523,
+     "unskilled_vs_skilled": -0.7883547931990305,
+     "enthusiast_vs_casual": 0.7736628794813843
+    },
+    "impulsive": {
+     "at_risk_vs_healthy": 1.9988512867036778,
+     "unskilled_vs_skilled": -0.5656819840640971,
+     "enthusiast_vs_casual": 1.4259682719609739
+    },
+    "chasing": {
+     "at_risk_vs_healthy": 1.6173891695598948,
+     "unskilled_vs_skilled": -0.24030991213409902,
+     "enthusiast_vs_casual": 0.8984694060990691
+    },
+    "persistence": {
+     "at_risk_vs_healthy": 0.95471678941195,
+     "unskilled_vs_skilled": -0.060437505972424886,
+     "enthusiast_vs_casual": 0.30287252380669527
+    },
+    "rapid_returns": {
+     "at_risk_vs_healthy": 0.8758826518977462,
+     "unskilled_vs_skilled": -0.2923281391191776,
+     "enthusiast_vs_casual": 0.4736327489182341
+    },
+    "late_share": {
+     "at_risk_vs_healthy": 0.9803386714963778,
+     "unskilled_vs_skilled": 0.17895178557462205,
+     "enthusiast_vs_casual": -0.019489298010152898
+    },
+    "escalation": {
+     "at_risk_vs_healthy": 0.3538982067115709,
+     "unskilled_vs_skilled": -0.2282762379125956,
+     "enthusiast_vs_casual": 0.20138966555742854
+    }
+   },
+   "calibration": {
+    "brier": 0.14934701539093617,
+    "brier_base": 0.1974258192790643,
+    "bins": [
+     {
+      "range": [
+       0,
+       0.02
+      ],
+      "n": 6611,
+      "predicted": 0.004668579416804269,
+      "observed": 0.04008470730600514
+     },
+     {
+      "range": [
+       0.02,
+       0.05
+      ],
+      "n": 2761,
+      "predicted": 0.03535185511304244,
+      "observed": 0.09597971749366171
+     },
+     {
+      "range": [
+       0.05,
+       0.1
+      ],
+      "n": 2811,
+      "predicted": 0.07272287497507009,
+      "observed": 0.1326929918178584
+     },
+     {
+      "range": [
+       0.1,
+       0.2
+      ],
+      "n": 4090,
+      "predicted": 0.1474099343133424,
+      "observed": 0.17872860635696822
+     },
+     {
+      "range": [
+       0.2,
+       0.4
+      ],
+      "n": 5708,
+      "predicted": 0.2933124817234655,
+      "observed": 0.2775052557813595
+     },
+     {
+      "range": [
+       0.4,
+       0.7
+      ],
+      "n": 5701,
+      "predicted": 0.5395478144331286,
+      "observed": 0.4490440273636204
+     },
+     {
+      "range": [
+       0.7,
+       1.0
+      ],
+      "n": 3584,
+      "predicted": 0.8382997009508207,
+      "observed": 0.7494419642857143
+     }
+    ]
+   }
+  },
+  {
+   "world": "random-5",
+   "params": {
+    "k_comp": 1.1184166532417787,
+    "k_fat": 0.9375244625197117,
+    "k_lat": 0.7118140505682484,
+    "k_ret": -0.2721410447160152,
+    "k_burst": 1.4946538133095058,
+    "k_rebound": 0.6895739698397769,
+    "k_habit": 1.5365598744781388,
+    "k_tau": 0.6492012552616542,
+    "beta_tempo": 0.027240223157630084,
+    "model": "event"
+   },
+   "population": {
+    "beta": {
+     "bias": 3.315669205618783,
+     "session_min": -0.543808073084468,
+     "progress": 2.271836960842655,
+     "improved": 0.5169910971197275,
+     "so_close": 0.8147702380812601,
+     "jackpots": 0.06221334315741882,
+     "near_miss": 0.36896033602307593,
+     "delay": -0.07711140314434604,
+     "delay_x_close": -0.8478078056598385,
+     "delay_x_jackpots": -0.44017540332725097,
+     "delay_x_nm": -0.39745852315635055,
+     "prompt": -0.9073750307294169,
+     "early": -1.4801377395669253,
+     "late": -0.3261688772727468
+    },
+    "defaults": {
+     "prog": 0.32246632549357007,
+     "so_close": 0.14276358873608383,
+     "nm": 0.7768656541508461,
+     "opps": 11.5011250175784,
+     "dur": 17.419422959733744,
+     "dur_q80": 38.2,
+     "lat": 1.7962602822129465,
+     "intercept_sd": 0.7166905764271685
+    }
+   },
+   "control": [
+    {
+     "policy": "stock game, no limit",
+     "compliance": 0.849426063470628,
+     "compliance_strict": 0.8433490884537475,
+     "overrun_mean_min": 15.00061995190403,
+     "overrun_max_min": 117.80448013683252,
+     "hard_stops_per_100_sessions": 0.0,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.0,
+     "minutes_per_day": 19.0935964087126,
+     "attempts_per_day": 57.419311276164755,
+     "enjoyment_per_day": 32.187878444014075,
+     "enjoyment_per_minute": 1.6857944284046151,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.7648082369317909,
+     "chasing": 0.9238912732474964,
+     "true_compulsive_pull": 1.4246352440676386,
+     "habit_at_risk_end": 0.6444308915516201,
+     "hard_stops_by_kind": {
+      "casual": 0.0,
+      "at-risk": 0.0,
+      "enthusiast": 0.0
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "hard timer",
+     "compliance": 1.0,
+     "compliance_strict": 0.9687709872397582,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 14.231554389034704,
+     "midrun_cuts_per_100_sessions": 14.231554389034704,
+     "blocked_per_100_days": 0.40295500335795836,
+     "minutes_per_day": 16.844863694069815,
+     "attempts_per_day": 51.099395567494966,
+     "enjoyment_per_day": 29.1721743011832,
+     "enjoyment_per_minute": 1.7318142094229698,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.7503551421908923,
+     "chasing": 0.9195185392971897,
+     "true_compulsive_pull": 1.3852997052588576,
+     "habit_at_risk_end": 0.44538118599711346,
+     "hard_stops_by_kind": {
+      "casual": 7.2703526338702655,
+      "at-risk": 36.10619469026549,
+      "enthusiast": 20.634920634920636
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "stop at life boundary",
+     "compliance": 1.0,
+     "compliance_strict": 0.9963149078726968,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 15.235617230413414,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.03350083752093802,
+     "minutes_per_day": 17.08259722562265,
+     "attempts_per_day": 51.97721943048576,
+     "enjoyment_per_day": 29.98786033719305,
+     "enjoyment_per_minute": 1.7554625881018522,
+     "intervened_share": 0.0,
+     "delay_min_per_day": 0.0,
+     "prompts_per_session": 0.0,
+     "impulsive": 0.7545156101677039,
+     "chasing": 0.9210114571241105,
+     "true_compulsive_pull": 1.3836604841664273,
+     "habit_at_risk_end": 0.44901329256952865,
+     "hard_stops_by_kind": {
+      "casual": 7.229437229437229,
+      "at-risk": 39.96383363471971,
+      "enthusiast": 23.322147651006713
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "one-size soft controls",
+     "compliance": 1.0,
+     "compliance_strict": 0.9976643309976644,
+     "overrun_mean_min": 0.0,
+     "overrun_max_min": 0.0,
+     "hard_stops_per_100_sessions": 9.294871794871796,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.0,
+     "minutes_per_day": 14.233929053914336,
+     "attempts_per_day": 35.82849516182849,
+     "enjoyment_per_day": 20.798694950974628,
+     "enjoyment_per_minute": 1.461205467035469,
+     "intervened_share": 1.0,
+     "delay_min_per_day": 1.734167500834163,
+     "prompts_per_session": 2.7144522144522143,
+     "impulsive": 0.5918518518518519,
+     "chasing": 0.7046483750665956,
+     "true_compulsive_pull": 0.4362486017529178,
+     "habit_at_risk_end": 0.37106205108788953,
+     "hard_stops_by_kind": {
+      "casual": 4.5021645021645025,
+      "at-risk": 25.40834845735027,
+      "enthusiast": 13.134851138353765
+     },
+     "ladder": {}
+    },
+    {
+     "policy": "safe-limit controller (session only)",
+     "compliance": 0.9996662216288384,
+     "compliance_strict": 0.9963284379172229,
+     "overrun_mean_min": 0.5278656492313374,
+     "overrun_max_min": 0.5278656492313374,
+     "hard_stops_per_100_sessions": 6.416184971098266,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.0,
+     "minutes_per_day": 15.20951861969293,
+     "attempts_per_day": 41.99499332443258,
+     "enjoyment_per_day": 24.520053444010962,
+     "enjoyment_per_minute": 1.6121518410361106,
+     "intervened_share": 0.46657446926885876,
+     "delay_min_per_day": 1.155429461504228,
+     "prompts_per_session": 0.26271676300578034,
+     "impulsive": 0.6695815626021576,
+     "chasing": 0.8415239220318961,
+     "true_compulsive_pull": 0.8959682152767484,
+     "habit_at_risk_end": 0.35588272333229287,
+     "hard_stops_by_kind": {
+      "casual": 3.0303030303030303,
+      "at-risk": 15.916955017301039,
+      "enthusiast": 10.48951048951049
+     },
+     "ladder": {
+      "safe": 63650,
+      "approaching": 61145,
+      "near": 1022,
+      "delay 10s / jackpots 0.15 / prompt 0": 16371,
+      "delay 10s / jackpots 0.15 / prompt 1": 353,
+      "delay 3s / jackpots 0.15 / prompt 0": 3300,
+      "delay 0s / jackpots 0.0 / prompt 0": 28134,
+      "delay 0s / jackpots 0.0 / prompt 1": 360,
+      "delay 3s / jackpots 0.0 / prompt 0": 207,
+      "delay 3s / jackpots 0.0 / prompt 1": 37,
+      "delay 0s / jackpots 0.05 / prompt 0": 6938,
+      "delay 10s / jackpots 0.0 / prompt 0": 3634,
+      "delay 0s / jackpots 0.15 / prompt 0": 2377,
+      "delay 3s / jackpots 0.15 / prompt 1": 8,
+      "delay 0s / jackpots 0.15 / prompt 1": 53,
+      "delay 10s / jackpots 0.05 / prompt 0": 296,
+      "delay 10s / jackpots 0.0 / prompt 1": 95,
+      "delay 3s / jackpots 0.05 / prompt 0": 1,
+      "delay 0s / jackpots 0.05 / prompt 1": 2,
+      "delay 10s / jackpots 0.05 / prompt 1": 1
+     }
+    },
+    {
+     "policy": "safe-limit controller (day-aware)",
+     "compliance": 0.9996663329996663,
+     "compliance_strict": 0.995995995995996,
+     "overrun_mean_min": 0.5278656492313374,
+     "overrun_max_min": 0.5278656492313374,
+     "hard_stops_per_100_sessions": 6.809001731102135,
+     "midrun_cuts_per_100_sessions": 0.0,
+     "blocked_per_100_days": 0.0,
+     "minutes_per_day": 15.226043639038584,
+     "attempts_per_day": 41.68935602268935,
+     "enjoyment_per_day": 24.137004515209185,
+     "enjoyment_per_minute": 1.5852446694243987,
+     "intervened_share": 0.4700703520805487,
+     "delay_min_per_day": 1.276026026026026,
+     "prompts_per_session": 0.28447778418926717,
+     "impulsive": 0.6684804082976622,
+     "chasing": 0.8417150990392599,
+     "true_compulsive_pull": 0.8812257060645386,
+     "habit_at_risk_end": 0.3595725113811402,
+     "hard_stops_by_kind": {
+      "casual": 3.115534400692341,
+      "at-risk": 17.94871794871795,
+      "enthusiast": 10.350877192982455
+     },
+     "ladder": {
+      "safe": 63108,
+      "approaching": 60735,
+      "near": 1100,
+      "delay 10s / jackpots 0.15 / prompt 0": 19430,
+      "delay 10s / jackpots 0.15 / prompt 1": 451,
+      "delay 3s / jackpots 0.15 / prompt 0": 3363,
+      "delay 0s / jackpots 0.0 / prompt 0": 26441,
+      "delay 0s / jackpots 0.0 / prompt 1": 341,
+      "delay 3s / jackpots 0.0 / prompt 0": 164,
+      "delay 3s / jackpots 0.0 / prompt 1": 31,
+      "delay 0s / jackpots 0.05 / prompt 0": 6434,
+      "delay 10s / jackpots 0.0 / prompt 0": 2756,
+      "delay 10s / jackpots 0.05 / prompt 0": 264,
+      "delay 10s / jackpots 0.0 / prompt 1": 98,
+      "delay 3s / jackpots 0.15 / prompt 1": 15,
+      "delay 0s / jackpots 0.15 / prompt 0": 1996,
+      "delay 0s / jackpots 0.15 / prompt 1": 48,
+      "delay 3s / jackpots 0.05 / prompt 0": 1,
+      "delay 0s / jackpots 0.05 / prompt 1": 2
+     }
+    }
+   ],
+   "detection": {
+    "all markers": {
+     "auc": 0.9408735795454546,
+     "recall": 0.5454545454545454,
+     "fpr": 0.0234375,
+     "precision_at_3pct": 0.41852861035422345,
+     "precision_at_10pct": 0.7211267605633802,
+     "fpr_enthusiast": 0.13636363636363635,
+     "fpr_casual": 0.0,
+     "fpr_skilled": 0.03821656050955414,
+     "fpr_unskilled": 0.0,
+     "coefficients": {
+      "days_played": 1.2895830917647142,
+      "daily_min_mean": -0.20995467526288142,
+      "daily_min_max": 0.047410699895903255,
+      "sessions_per_day": 0.2134033885198359,
+      "session_min_mean": 1.4282468106832762,
+      "impulsive": 2.3631186756987934,
+      "chasing": 2.5046606038959216,
+      "persistence": -0.07671785521143333,
+      "rapid_returns": 0.6055244383695217,
+      "late_share": 0.8201889894336424,
+      "escalation": 0.23391114888167724
+     }
+    },
+    "time only": {
+     "auc": 0.900390625,
+     "recall": 0.5909090909090909,
+     "fpr": 0.06640625,
+     "precision_at_3pct": 0.21581427521507934,
+     "precision_at_10pct": 0.4971616372871228,
+     "fpr_enthusiast": 0.29545454545454547,
+     "fpr_casual": 0.018867924528301886,
+     "fpr_skilled": 0.08280254777070063,
+     "fpr_unskilled": 0.04040404040404041,
+     "coefficients": {
+      "days_played": 1.4014250983585794,
+      "daily_min_mean": -0.2931286382502603,
+      "daily_min_max": 0.5574349891497554,
+      "sessions_per_day": 0.7513055536309348,
+      "session_min_mean": 1.5660466063667706
+     }
+    },
+    "attempt markers only": {
+     "auc": 0.8948863636363636,
+     "recall": 0.7045454545454546,
+     "fpr": 0.07421875,
+     "precision_at_3pct": 0.22695900857959964,
+     "precision_at_10pct": 0.5133247089262614,
+     "fpr_enthusiast": 0.36363636363636365,
+     "fpr_casual": 0.014150943396226415,
+     "fpr_skilled": 0.11464968152866242,
+     "fpr_unskilled": 0.010101010101010102,
+     "coefficients": {
+      "impulsive": 2.9789327786274864,
+      "chasing": 2.737644511486473,
+      "persistence": 0.607570046085219
+     }
+    }
+   },
+   "confound": {
+    "days_played": {
+     "at_risk_vs_healthy": 1.431828013016448,
+     "unskilled_vs_skilled": -0.2704173884633993,
+     "enthusiast_vs_casual": 1.2762470395771697
+    },
+    "daily_min_mean": {
+     "at_risk_vs_healthy": 1.3606197932340751,
+     "unskilled_vs_skilled": -0.8730339838114408,
+     "enthusiast_vs_casual": 0.8788278254704837
+    },
+    "daily_min_max": {
+     "at_risk_vs_healthy": 1.418596954819726,
+     "unskilled_vs_skilled": -0.8315158301560882,
+     "enthusiast_vs_casual": 1.2480380729847345
+    },
+    "sessions_per_day": {
+     "at_risk_vs_healthy": 1.2833498884513779,
+     "unskilled_vs_skilled": -0.18665187012078752,
+     "enthusiast_vs_casual": 0.6775618441396073
+    },
+    "session_min_mean": {
+     "at_risk_vs_healthy": 1.2210069620886954,
+     "unskilled_vs_skilled": -0.8557157747197821,
+     "enthusiast_vs_casual": 0.6853289757215875
+    },
+    "impulsive": {
+     "at_risk_vs_healthy": 1.7066026015171212,
+     "unskilled_vs_skilled": -0.3535484002836226,
+     "enthusiast_vs_casual": 1.340187478494181
+    },
+    "chasing": {
+     "at_risk_vs_healthy": 1.281320266505534,
+     "unskilled_vs_skilled": -0.033654017381478066,
+     "enthusiast_vs_casual": 0.76947421245111
+    },
+    "persistence": {
+     "at_risk_vs_healthy": 1.1521815285046662,
+     "unskilled_vs_skilled": -0.16612235198333658,
+     "enthusiast_vs_casual": 0.6543172893792727
+    },
+    "rapid_returns": {
+     "at_risk_vs_healthy": 0.9556075870233042,
+     "unskilled_vs_skilled": -0.34423441318499215,
+     "enthusiast_vs_casual": 0.38754208507872295
+    },
+    "late_share": {
+     "at_risk_vs_healthy": 0.8323201073240251,
+     "unskilled_vs_skilled": 0.08397471630796197,
+     "enthusiast_vs_casual": 0.009047864436595573
+    },
+    "escalation": {
+     "at_risk_vs_healthy": 0.5634849107352377,
+     "unskilled_vs_skilled": -0.060941672794588606,
+     "enthusiast_vs_casual": -0.18802947417958885
+    }
+   },
+   "calibration": {
+    "brier": 0.16008982585101988,
+    "brier_base": 0.19963385925340763,
+    "bins": [
+     {
+      "range": [
+       0,
+       0.02
+      ],
+      "n": 8927,
+      "predicted": 0.00454459093198499,
+      "observed": 0.059482468914528956
+     },
+     {
+      "range": [
+       0.02,
+       0.05
+      ],
+      "n": 2304,
+      "predicted": 0.033426502920987915,
+      "observed": 0.14149305555555555
+     },
+     {
+      "range": [
+       0.05,
+       0.1
+      ],
+      "n": 2502,
+      "predicted": 0.07327203652105785,
+      "observed": 0.16786570743405277
+     },
+     {
+      "range": [
+       0.1,
+       0.2
+      ],
+      "n": 3824,
+      "predicted": 0.14811994088001476,
+      "observed": 0.2178347280334728
+     },
+     {
+      "range": [
+       0.2,
+       0.4
+      ],
+      "n": 5658,
+      "predicted": 0.2967378873467945,
+      "observed": 0.295864262990456
+     },
+     {
+      "range": [
+       0.4,
+       0.7
+      ],
+      "n": 6207,
+      "predicted": 0.5389442059218602,
+      "observed": 0.4770420492991784
+     },
+     {
+      "range": [
+       0.7,
+       1.0
+      ],
+      "n": 3001,
+      "predicted": 0.8256456721819161,
+      "observed": 0.7297567477507497
+     }
+    ]
+   }
+  }
+ ]
+}
